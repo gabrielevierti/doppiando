@@ -1,0 +1,19 @@
+[
+  {
+    "id": "sintel-guardiano",
+    "path": "packs/sintel-guardiano/",
+    "title": "Sintel, il guardiano",
+    "film": "Sintel",
+    "kind": "animazione",
+    "level": "base",
+    "duration": 52,
+    "lines": 12,
+    "characters": [
+      "Sciamano",
+      "Sintel"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/sintel-guardiano/poster.jpg",
+    "summary": "Una cacciatrice ferita si risveglia nella capanna di un vecchio sciamano. Dodici battute, due voci, ritmo lento: la scena ideale per cominciare."
+  }
+]

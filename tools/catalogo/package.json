@@ -1,0 +1,12 @@
+{
+  "name": "doppiando-catalogo",
+  "private": true,
+  "type": "module",
+  "description": "Costruisce le scene del catalogo di Doppiando dai film con licenza libera.",
+  "scripts": {
+    "costruisci": "node costruisci.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-node": "1.24.1"
+  }
+}

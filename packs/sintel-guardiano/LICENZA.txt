@@ -1,0 +1,7 @@
+Sintel (2010), regia di Colin Levy.
+© copyright Blender Foundation | www.sintel.org | durian.blender.org
+Licenza Creative Commons Attribuzione 3.0: https://creativecommons.org/licenses/by/3.0/deed.it
+
+Il video è un estratto di 52 secondi, ricodificato. colonna.flac e voce-originale.flac
+sono state ottenute separando l'audio originale con il modello UVR-MDX-NET Inst HQ 3.
+L'adattamento italiano delle battute (pack.json) è di Doppiando, CC BY-SA 4.0.

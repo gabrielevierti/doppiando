@@ -1,0 +1,37 @@
+{
+  "_nota": "Film da cui la procedura «Costruisci il catalogo» ricava le scene. Solo opere con licenza libera. video = file del film; colonna = traccia ufficiale senza voci (facoltativa).",
+  "film": [
+    {
+      "id": "sintel",
+      "title": "Sintel",
+      "year": 2010,
+      "kind": "animazione",
+      "originalLanguage": "en",
+      "credits": "Sintel (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+      "source": "https://durian.blender.org/",
+      "video": [
+        "http://ftp.nluug.nl/pub/graphics/blender/demo/movies/Sintel.2010.720p.mkv",
+        "http://ftp.halifax.rwth-aachen.de/blender/demo/movies/Sintel.2010.720p.mkv"
+      ],
+      "colonna": ["https://download.blender.org/durian/movies/sintel-m%2Be-st.flac"],
+      "sottotitoli": "https://durian.blender.org/wp-content/content/subtitles/sintel_en.srt"
+    },
+    {
+      "id": "tears-of-steel",
+      "title": "Tears of Steel",
+      "year": 2012,
+      "kind": "attori",
+      "originalLanguage": "en",
+      "credits": "Tears of Steel (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+      "licenseNote": "La colonna sonora pubblicata a parte (Joram Letwory) ha licenza CC BY-ND 3.0: nel pack resta com'è nel film, senza modifiche.",
+      "source": "https://mango.blender.org/",
+      "video": ["https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov"],
+      "colonna": ["https://download.blender.org/demo/movies/ToS/TOS_MUSIC%2BFX_NO_DIALOGUE.aif"],
+      "sottotitoli": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt"
+    }
+  ]
+}

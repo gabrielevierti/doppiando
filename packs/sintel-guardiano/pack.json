@@ -1,0 +1,169 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sintel-guardiano",
+  "title": "Sintel, il guardiano",
+  "summary": "Una cacciatrice ferita si risveglia nella capanna di un vecchio sciamano. Dodici battute, due voci, ritmo lento: la scena ideale per cominciare.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "duration": 52,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sintel (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org. Adattamento italiano e separazione della colonna a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://durian.blender.org/",
+  "characters": [
+    {
+      "id": "sciamano",
+      "name": "Sciamano",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "sintel",
+      "name": "Sintel",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.91,
+      "end": 5.2,
+      "char": "sciamano",
+      "note": "FC",
+      "text": "Questa lama / ha un passato oscuro.",
+      "original": "This blade has a dark past.",
+      "dir": "Voce bassa e lenta: sta esaminando la lama, parla quasi a se stesso."
+    },
+    {
+      "id": "l02",
+      "start": 7.5,
+      "end": 10.0,
+      "char": "sciamano",
+      "note": "FC",
+      "text": "Ha versato / molto sangue innocente.",
+      "original": "It has shed much innocent blood.",
+      "dir": "Grave, senza drammatizzare."
+    },
+    {
+      "id": "l03",
+      "start": 13.22,
+      "end": 16.3,
+      "char": "sciamano",
+      "note": "FC",
+      "text": "Che follia viaggiare da sola, / così impreparata.",
+      "original": "You're a fool for traveling alone, so completely unprepared.",
+      "dir": "Un rimprovero da nonno: severo ma affettuoso."
+    },
+    {
+      "id": "l04",
+      "start": 17.3,
+      "end": 18.95,
+      "char": "sciamano",
+      "note": "IC",
+      "text": "Sei fortunata a essere viva.",
+      "original": "You're lucky your blood's still flowing.",
+      "dir": "Asciutto. È in campo: guarda il labiale."
+    },
+    {
+      "id": "l05",
+      "start": 20.85,
+      "end": 21.35,
+      "char": "sintel",
+      "note": "IC",
+      "text": "Grazie.",
+      "original": "Thank you.",
+      "dir": "Debole, appena sveglia."
+    },
+    {
+      "id": "l06",
+      "start": 23.3,
+      "end": 23.82,
+      "char": "sciamano",
+      "note": "IC",
+      "text": "Allora…",
+      "original": "So...",
+      "dir": "Cambia argomento: prendi un respiro prima."
+    },
+    {
+      "id": "l07",
+      "start": 24.85,
+      "end": 27.3,
+      "char": "sciamano",
+      "note": "FC",
+      "text": "Cosa ti porta / nella terra dei guardiani?",
+      "original": "What brings you to the land of the gatekeepers?",
+      "dir": "Curioso, un po’ sospettoso."
+    },
+    {
+      "id": "l08",
+      "start": 31.03,
+      "end": 32.36,
+      "char": "sintel",
+      "note": "FC",
+      "text": "Sto cercando qualcuno.",
+      "original": "I'm searching for someone.",
+      "dir": "Determinata, ma senza dire troppo."
+    },
+    {
+      "id": "l09",
+      "start": 33.59,
+      "end": 36.63,
+      "char": "sciamano",
+      "note": "IC",
+      "text": "Qualcuno di molto caro? / Un’anima gemella?",
+      "original": "Someone very dear? A kindred spirit?",
+      "dir": "Indaga con dolcezza; la seconda domanda è più leggera."
+    },
+    {
+      "id": "l10",
+      "start": 39.25,
+      "end": 39.95,
+      "char": "sintel",
+      "note": "IC",
+      "text": "Un drago.",
+      "original": "A dragon.",
+      "dir": "Secca. Sa che sembra assurdo."
+    },
+    {
+      "id": "l11",
+      "start": 44.9,
+      "end": 46.86,
+      "char": "sciamano",
+      "note": "FC",
+      "text": "Un’impresa pericolosa, / da sola.",
+      "original": "A dangerous quest for a lone hunter.",
+      "dir": "Preoccupato, quasi tra sé."
+    },
+    {
+      "id": "l12",
+      "start": 47.64,
+      "end": 50.9,
+      "char": "sintel",
+      "note": "FC",
+      "text": "Sono sola / da che ho memoria.",
+      "original": "I've been alone for as long as I can remember.",
+      "dir": "Voce interiore: intima, senza autocommiserazione."
+    }
+  ],
+  "zones": [
+    {
+      "id": "z1",
+      "start": 47.2,
+      "end": 51.6,
+      "preset": "pensiero",
+      "mix": 0.7,
+      "fadeIn": 0.3,
+      "fadeOut": 0.6
+    }
+  ],
+  "levelKey": "base",
+  "film": "Sintel",
+  "kind": "animazione"
+}

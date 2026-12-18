@@ -1,0 +1,171 @@
+{
+  "_nota": "Scene del catalogo. Tempi in secondi del film intero (in = inizio scena, out = fine). Le battute partono dai sottotitoli ufficiali: la procedura le rimette a tempo sulla voce vera. char null = il personaggio lo riconosce la procedura dalla voce. dir = indicazione del direttore. Adattamenti italiani di Doppiando, CC BY-SA 4.0.",
+  "scene": [
+    {
+      "id": "sintel-guardiano", "film": "sintel", "title": "Sintel, il guardiano", "level": "base", "in": 104.05, "out": 156.05, "preparata": true,
+      "summary": "Una cacciatrice ferita si risveglia nella capanna di un vecchio sciamano. Dodici battute, due voci, ritmo lento: la scena ideale per cominciare.",
+      "characters": [{ "id": "sciamano", "name": "Sciamano" }, { "id": "sintel", "name": "Sintel" }],
+      "lines": []
+    },
+    {
+      "id": "sintel-cucciolo", "film": "sintel", "title": "Sintel, il cucciolo", "level": "base", "in": 200, "out": 236,
+      "summary": "Sintel cura un cucciolo di drago ferito. Tre battute, tutte sottovoce: la scena per imparare a stare piccoli al microfono.",
+      "characters": [{ "id": "sintel", "name": "Sintel" }],
+      "lines": [
+        { "start": 207.25, "end": 210.5, "char": "sintel", "text": "Abbiamo quasi finito. / Shhh…", "original": "We're almost done. Shhh...", "dir": "Sottovoce e tenera: il cucciolo ha paura." },
+        { "start": 210.75, "end": 213.5, "char": "sintel", "text": "Ehi, sta’ fermo.", "original": "Hey, sit still.", "dir": "Un rimprovero col sorriso." },
+        { "start": 228.25, "end": 232.25, "char": "sintel", "text": "Buonanotte, Squama.", "original": "Good night, Scales.", "dir": "Quasi un sussurro: si sta addormentando. Avvicinati al microfono." }
+      ]
+    },
+    {
+      "id": "sintel-caccia", "film": "sintel", "title": "Sintel, la caccia", "level": "avanzato", "in": 245, "out": 272,
+      "summary": "Sintel insegna al drago a cacciare, poi lo perde di vista. Un grido e una domanda: allenamento per la voce in movimento.",
+      "characters": [{ "id": "sintel", "name": "Sintel" }],
+      "lines": [
+        { "start": 250.35, "end": 253.85, "char": "sintel", "text": "Prendilo, Squama! Dai!", "original": "Get him, Scales! Come on!", "dir": "Grido d’incitamento mentre corre: il fiato è corto, non la voce." },
+        { "start": 265.25, "end": 268.25, "char": "sintel", "text": "Squama?", "original": "Scales?", "dir": "Preoccupata: non lo vede più. Cala di volume, sale di tono." }
+      ]
+    },
+    {
+      "id": "sintel-rapito", "film": "sintel", "title": "Sintel, il rapimento", "level": "avanzato", "in": 298, "out": 346,
+      "summary": "Dalla gioia al terrore in mezzo minuto: un grande drago porta via il cucciolo. Due battute, due estremi.",
+      "characters": [{ "id": "sintel", "name": "Sintel" }],
+      "lines": [
+        { "start": 304.0, "end": 307.5, "char": "sintel", "text": "Sì! Dai!", "original": "Yeah! Come on!", "dir": "Esultanza pura, ridendo." },
+        { "start": 338.75, "end": 342.0, "char": "sintel", "text": "Squama!", "original": "Scales!", "dir": "Urlo disperato. Spingi col fiato, non con la gola: non ti devi far male." }
+      ]
+    },
+    {
+      "id": "sintel-terra-draghi", "film": "sintel", "title": "Sintel, terra di draghi", "level": "base", "in": 441, "out": 468,
+      "summary": "Sintel crede di aver fallito, lo sciamano le dice il contrario. Quattro battute lente, tra disperazione e consolazione.",
+      "characters": [{ "id": "sintel", "name": "Sintel" }, { "id": "sciamano", "name": "Sciamano" }],
+      "lines": [
+        { "start": 445.85, "end": 447.5, "char": "sintel", "text": "Ho fallito.", "original": "I have failed.", "dir": "Svuotata, quasi senza voce." },
+        { "start": 452.8, "end": 456.5, "char": "sciamano", "text": "Hai fallito / solo nel vedere…", "original": "You've only failed to see...", "dir": "Calmo, con un mezzo sorriso: sa qualcosa che lei non sa." },
+        { "start": 457.8, "end": 460.5, "char": "sciamano", "text": "Questa è terra di draghi, Sintel.", "original": "These are dragon lands, Sintel.", "dir": "Lento, ogni parola pesa." },
+        { "start": 460.85, "end": 464.0, "char": "sciamano", "text": "Sei più vicina di quanto credi.", "original": "You are closer than you know.", "dir": "Una promessa, a voce bassa." }
+      ]
+    },
+    {
+      "id": "sintel-finale", "film": "sintel", "title": "Sintel, il finale", "level": "avanzato", "in": 612, "out": 633,
+      "summary": "La scena più dura del film: due volte lo stesso nome, con dentro tutto. Attenzione, svela il finale.",
+      "characters": [{ "id": "sintel", "name": "Sintel" }],
+      "lines": [
+        { "start": 621.6, "end": 624.0, "char": "sintel", "text": "Squama?", "original": "Scales?", "dir": "Incredula: ha appena capito. Non anticipare il pianto." },
+        { "start": 626.2, "end": 629.8, "char": "sintel", "text": "Squama…", "original": "Scales...", "dir": "Il pianto arriva a metà parola. Niente pianto finto: se non viene, resta sul vuoto." }
+      ]
+    },
+    {
+      "id": "tos-ponte", "film": "tears-of-steel", "title": "Tears of Steel, il ponte", "level": "intermedio", "in": 20, "out": 47,
+      "summary": "Amsterdam, un ponte, due ragazzi che si lasciano. Attori veri e labiale in primo piano: qui il sinc si vede tutto.",
+      "characters": [{ "id": "celia", "name": "Celia" }, { "id": "thom", "name": "Thom" }],
+      "lines": [
+        { "start": 23.0, "end": 24.5, "char": "celia", "text": "Sei un cretino, Thom.", "original": "You're a jerk, Thom.", "dir": "Ferita più che arrabbiata." },
+        { "start": 25.0, "end": 27.0, "char": "thom", "text": "Senti, Celia, / ognuno ha le sue passioni;", "original": "Look Celia, we have to follow our passions;", "dir": "Si giustifica, troppo sicuro di sé." },
+        { "start": 27.0, "end": 30.5, "char": "thom", "text": "…tu hai la tua robotica, / io voglio solo spaccare nello spazio.", "original": "...you have your robotics, and I just want to be awesome in space.", "dir": "L’ultima parte gli sembra una gran frase: la dice con orgoglio." },
+        { "start": 30.8, "end": 34.0, "char": "celia", "text": "Perché non ammetti che la mia mano robotica ti spaventa?", "original": "Why don't you just admit that you're freaked out by my robot hand?", "dir": "Lo smaschera. Lenta all’inizio, affonda su «ti spaventa»." },
+        { "start": 34.5, "end": 36.0, "char": "thom", "text": "Non mi spaventa la- è che…", "original": "I'm not freaked out by- it's...", "dir": "Si interrompe da solo: la frase non regge." },
+        { "start": 37.0, "end": 38.0, "char": "thom", "text": "…e va bene! D’accordo!", "original": "...alright! Fine!", "dir": "Esplode." },
+        { "start": 38.0, "end": 41.0, "char": "thom", "text": "Mi spaventa! Ho degli incubi / in cui mi inseguono…", "original": "I'm freaked out! I have nightmares that I'm being chased...", "dir": "Confessione a raffica, quasi comica." },
+        { "start": 41.0, "end": 42.0, "char": "thom", "text": "…enormi artigli di morte…", "original": "...by these giant robotic claws of death...", "dir": "Si rende conto di quanto suona male mentre lo dice." },
+        { "start": 42.2, "end": 45.0, "char": "celia", "text": "Come vuoi, Thom. / È finita.", "original": "Whatever, Thom. We're done.", "dir": "Gelida. La pausa è la decisione." }
+      ]
+    },
+    {
+      "id": "tos-colpa", "film": "tears-of-steel", "title": "Tears of Steel, non è colpa mia", "level": "base", "in": 114, "out": 141,
+      "summary": "Tre battute brevi, sparse, in un’atmosfera sospesa. Buona per lavorare sugli attacchi.",
+      "characters": [],
+      "lines": [
+        { "start": 117.0, "end": 119.0, "char": null, "text": "Non dovresti essere laggiù?", "original": "Shouldn't you be down there?", "dir": "Domanda che è già un rimprovero." },
+        { "start": 131.0, "end": 133.0, "char": null, "text": "Vi ho sentiti parlare, ieri sera.", "original": "I heard you guys talking last night.", "dir": "Senza guardare in faccia." },
+        { "start": 136.0, "end": 138.0, "char": null, "text": "Non è colpa mia, sai.", "original": "It's not my fault, you know.", "dir": "Si difende prima che qualcuno l’accusi." }
+      ]
+    },
+    {
+      "id": "tos-comando", "film": "tears-of-steel", "title": "Tears of Steel, tutti ai posti", "level": "avanzato", "in": 189, "out": 219,
+      "summary": "Sala di comando, conto alla rovescia, ordini urlati. Più voci, ritmo serrato, battute che si accavallano.",
+      "characters": [{ "id": "capitano", "name": "Capitano" }, { "id": "barley", "name": "Barley" }],
+      "lines": [
+        { "start": 191.0, "end": 192.0, "char": null, "text": "Sei pronto?", "original": "Are you ready?" },
+        { "start": 193.0, "end": 195.0, "char": null, "text": "Ma certo che sei pronto, sei una rockstar.", "original": "Of course you're ready, you're a rockstar.", "dir": "Lo carica, ironico." },
+        { "start": 197.0, "end": 198.0, "char": "capitano", "text": "Come siamo messi, Barley?", "original": "How's it looking, Barley?" },
+        { "start": 199.0, "end": 201.0, "char": "barley", "text": "Dovremmo avere una decina di minuti…", "original": "We should have about ten minutes...", "dir": "Tecnico, concentrato sullo schermo." },
+        { "start": 201.5, "end": 203.0, "char": "capitano", "text": "Be’, perfetto.", "original": "Well that's perfect." },
+        { "start": 203.5, "end": 206.5, "char": null, "text": "In onda tra uno! Sistemi pronti! / Sì, tu, vai!", "original": "We're on in one! All systems go! Yeah you, go!", "dir": "Ordini secchi, a voce piena." },
+        { "start": 208.0, "end": 212.0, "char": null, "text": "Via! Muovetevi! Via, via, via!", "original": "Go! Move your asses! Go go go!", "dir": "Urlato sopra il rumore: proietta, non gridare in gola." },
+        { "start": 213.0, "end": 217.0, "char": null, "text": "Mi piace! Forza, via!", "original": "I love it! Come on, go!" }
+      ]
+    },
+    {
+      "id": "tos-passione", "film": "tears-of-steel", "title": "Tears of Steel, la tua passione", "level": "intermedio", "in": 221, "out": 250,
+      "summary": "Qualcuno guida Thom passo passo prima del momento decisivo. Battute brevissime: ogni attacco deve essere preciso.",
+      "characters": [],
+      "lines": [
+        { "start": 223.0, "end": 224.0, "char": null, "text": "Bene così.", "original": "That's nice." },
+        { "start": 224.5, "end": 225.7, "char": null, "text": "Nessun problema.", "original": "Nothing to worry about." },
+        { "start": 226.0, "end": 227.0, "char": null, "text": "Thom.", "original": "Thom." },
+        { "start": 231.0, "end": 233.0, "char": null, "text": "Eccola là.", "original": "There she is." },
+        { "start": 233.5, "end": 234.5, "char": null, "text": "Adesso.", "original": "Now." },
+        { "start": 235.0, "end": 236.0, "char": null, "text": "Tu la ami.", "original": "You love her.", "dir": "Da allenatore: convinto, convincente." },
+        { "start": 237.0, "end": 238.5, "char": null, "text": "È la tua passione!", "original": "She is your passion!" },
+        { "start": 240.0, "end": 241.0, "char": null, "text": "Sii dolce con lei.", "original": "Be tender to her." },
+        { "start": 241.5, "end": 244.5, "char": null, "text": "Sii sincero! Eh- dolce.", "original": "Be honest! Eh- be tender.", "dir": "Si corregge da solo a metà: rendilo naturale." },
+        { "start": 245.0, "end": 248.0, "char": null, "text": "Ricordale cos’è l’amore.", "original": "Remind her what love is.", "dir": "Solenne, quasi da teatro." }
+      ]
+    },
+    {
+      "id": "tos-ciak", "film": "tears-of-steel", "title": "Tears of Steel, azione!", "level": "avanzato", "in": 290, "out": 352,
+      "summary": "La scena del ponte rifatta come su un set, con la squadra che incalza. Molte voci, molti toni, un robot gigante.",
+      "characters": [{ "id": "thom", "name": "Thom" }, { "id": "celia", "name": "Celia" }],
+      "lines": [
+        { "start": 292.0, "end": 295.0, "char": null, "text": "…e, azione!", "original": "...and, action!", "dir": "Come un vero ciak: secco." },
+        { "start": 296.5, "end": 298.0, "char": null, "text": "Memoria in riscrittura!", "original": "Memory overwrite in progress!" },
+        { "start": 299.0, "end": 301.0, "char": "celia", "text": "Sei un cretino, Thom!", "original": "You're a jerk, Thom!" },
+        { "start": 302.5, "end": 305.0, "char": null, "text": "Oh- scusa! Scusa.", "original": "Ohp- Sorry! Sorry." },
+        { "start": 316.0, "end": 317.0, "char": "thom", "text": "Senti, Celia.", "original": "Look Celia." },
+        { "start": 318.0, "end": 320.0, "char": "thom", "text": "Ognuno ha le sue passioni.", "original": "We have to follow our passions.", "dir": "Recitato a memoria, troppo impostato: è voluto." },
+        { "start": 321.0, "end": 323.0, "char": "thom", "text": "Tu hai la tua robotica…", "original": "You have your robotics..." },
+        { "start": 325.0, "end": 328.0, "char": "thom", "text": "…io voglio solo spaccare nello spazio.", "original": "...and I just want to be awesome in space." },
+        { "start": 339.0, "end": 341.0, "char": null, "text": "Ok, arrivano. Due minuti!", "original": "Okay, they're coming. Two minutes left!" },
+        { "start": 343.0, "end": 344.0, "char": null, "text": "Più veloce, Thom!", "original": "Speed it up, Thom!" },
+        { "start": 345.0, "end": 346.0, "char": null, "text": "Vivacissimo!", "original": "Vivacissimo!" },
+        { "start": 347.0, "end": 350.0, "char": "celia", "text": "Perché non ammetti che la mia mano robotica ti spaventa?", "original": "Why don't you just admit that you're freaked out by my robot hand?" }
+      ]
+    },
+    {
+      "id": "tos-cuore", "film": "tears-of-steel", "title": "Tears of Steel, il cuore spezzato", "level": "intermedio", "in": 354, "out": 413,
+      "summary": "Thom, ormai vecchio, davanti a Celia diventata un robot gigante. Scuse, rimpianti e una minaccia: la scena più recitata del film.",
+      "characters": [{ "id": "thom", "name": "Thom" }, { "id": "celia", "name": "Celia" }],
+      "lines": [
+        { "start": 356.0, "end": 359.0, "char": "thom", "text": "Ascolta, Celia, ero giovane…", "original": "Listen Celia, I was young...", "dir": "Voce di un uomo anziano: stanca, sincera." },
+        { "start": 359.5, "end": 361.0, "char": "thom", "text": "…e un idiota.", "original": "...and a dick." },
+        { "start": 361.0, "end": 363.0, "char": "thom", "text": "Ma non serve distruggere il mondo.", "original": "But that's no reason to destroy the world." },
+        { "start": 365.0, "end": 366.0, "char": null, "text": "Perché fa così?", "original": "Why does he do this?" },
+        { "start": 366.5, "end": 368.5, "char": null, "text": "Questa l’abbiamo già provata!", "original": "We already tried that one!" },
+        { "start": 371.5, "end": 372.5, "char": null, "text": "Annullare!", "original": "Abort!" },
+        { "start": 373.0, "end": 374.0, "char": null, "text": "Stop!", "original": "Cut!" },
+        { "start": 383.0, "end": 385.0, "char": "celia", "text": "Mi hai spezzato il cuore.", "original": "You broke my heart.", "dir": "Enorme e fragile insieme." },
+        { "start": 386.0, "end": 387.0, "char": "thom", "text": "Lo so.", "original": "I know." },
+        { "start": 387.0, "end": 389.0, "char": "celia", "text": "Mi hai lasciata sulla Terra.", "original": "You forgot me on earth." },
+        { "start": 389.0, "end": 390.0, "char": "thom", "text": "Lo so.", "original": "I know.", "dir": "Diverso dal primo «lo so»: più colpevole." },
+        { "start": 390.5, "end": 393.0, "char": "celia", "text": "Dovrei schiacciarti e basta.", "original": "I should just crush you." },
+        { "start": 396.0, "end": 397.0, "char": "thom", "text": "Io-", "original": "I'm-" },
+        { "start": 407.0, "end": 408.0, "char": "thom", "text": "Mi dispiace.", "original": "I'm sorry.", "dir": "Dopo un lungo silenzio. Piccolo." },
+        { "start": 410.0, "end": 411.0, "char": null, "text": "Bella improvvisazione.", "original": "Good ad-lib.", "dir": "Fuori campo, sottovoce, ammirato." }
+      ]
+    },
+    {
+      "id": "tos-finale", "film": "tears-of-steel", "title": "Tears of Steel, il finale", "level": "base", "in": 515, "out": 570,
+      "summary": "Il mondo è salvo, forse. Battute rade e lente, con il tempo di prepararsi a ognuna.",
+      "characters": [{ "id": "thom", "name": "Thom" }],
+      "lines": [
+        { "start": 518.0, "end": 520.0, "char": "thom", "text": "Il mondo è cambiato, Celia…", "original": "The world's changed, Celia..." },
+        { "start": 534.0, "end": 536.0, "char": "thom", "text": "…forse possiamo cambiare anche noi.", "original": "...maybe we can too.", "dir": "Riprende la frase dopo un lungo silenzio, con speranza." },
+        { "start": 538.0, "end": 539.0, "char": null, "text": "Riscrittura completata!", "original": "Memory overwrite complete!" },
+        { "start": 559.0, "end": 560.0, "char": null, "text": "Sai…", "original": "You know." },
+        { "start": 562.0, "end": 564.0, "char": null, "text": "C’è una lezione da imparare, qui.", "original": "There's a lesson to be learned from this." },
+        { "start": 566.0, "end": 567.0, "char": null, "text": "Poteva andare peggio.", "original": "Could'a gone worse.", "dir": "Battuta finale, asciutta: niente sorriso nella voce." }
+      ]
+    }
+  ]
+}
