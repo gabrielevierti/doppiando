@@ -1,0 +1,78 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "pipistrello-villa",
+  "title": "La villa delle querce",
+  "summary": "Una scrittrice di gialli presenta la casa dove passerà l’estate. Voce fuori campo elegante, con un brivido in fondo.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Il mostro che uccide",
+  "kind": "attori",
+  "genere": "thriller",
+  "duration": 26.5,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "The Bat (1959), regia di Crane Wilbur. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Bat_%281959%29_by_Crane_Wilbur.webm",
+  "characters": [
+    {
+      "id": "cornelia",
+      "name": "Cornelia",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.31,
+      "end": 6.43,
+      "char": "cornelia",
+      "note": "VO",
+      "text": "Questa è Le Querce, / la casa di campagna che ho affittato per l’estate.",
+      "original": "This is the Oaks, a house in the country which I rented for the summer.",
+      "dir": "Una signora che racconta a un tè."
+    },
+    {
+      "id": "l02",
+      "start": 7.62,
+      "end": 10.73,
+      "char": "cornelia",
+      "note": "VO",
+      "text": "Sono una scrittrice, / racconto storie di misteri e delitti.",
+      "original": "As an author, I write tales of mystery and murder."
+    },
+    {
+      "id": "l03",
+      "start": 11.53,
+      "end": 17.09,
+      "char": "cornelia",
+      "note": "VO",
+      "text": "Ma quello che accadde in questa casa / fu molto più incredibile / di ogni storia che abbia mai pubblicato.",
+      "original": "But the things that happened in this house were far more fantastic than any story I've ever had published.",
+      "dir": "Il brivido arriva qui, non prima."
+    },
+    {
+      "id": "l04",
+      "start": 18.15,
+      "end": 25.58,
+      "char": "cornelia",
+      "note": "VO",
+      "text": "Avevo portato la servitù dal mio appartamento in città, / e la mia cameriera, Lizzie Allen, / con me da quasi vent’anni.",
+      "original": "I brought a staff of servants from my city apartment and my maid Lizzie Allen who had been with me nearly 20 years."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

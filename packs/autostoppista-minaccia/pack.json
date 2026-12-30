@@ -1,0 +1,74 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "autostoppista-minaccia",
+  "title": "È solo questione di quando",
+  "summary": "Un assassino, due ostaggi, una notte nel deserto. Quattro battute dette senza mai alzare la voce: è quello che fa paura.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "La belva dell’autostrada",
+  "kind": "attori",
+  "genere": "thriller",
+  "duration": 23.5,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "The Hitch-Hiker (1953), regia di Ida Lupino, RKO. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Hitch-Hiker.webm",
+  "characters": [
+    {
+      "id": "myers",
+      "name": "Myers",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.26,
+      "end": 3.58,
+      "char": "myers",
+      "text": "So cosa stai pensando, Collins.",
+      "original": "I know what you're thinking, Collins.",
+      "dir": "Rilassato. Ha lui la pistola."
+    },
+    {
+      "id": "l02",
+      "start": 5.09,
+      "end": 6.13,
+      "char": "myers",
+      "text": "Non hai una possibilità.",
+      "original": "You haven't got a chance."
+    },
+    {
+      "id": "l03",
+      "start": 9.95,
+      "end": 13.84,
+      "char": "myers",
+      "text": "Voi due morirete, fine della storia. / È solo questione di quando.",
+      "original": "You guys are gonna die, that's all. It's just a question of when.",
+      "dir": "Come se parlasse del tempo."
+    },
+    {
+      "id": "l04",
+      "start": 13.86,
+      "end": 18.46,
+      "char": "myers",
+      "text": "Santa Rosalia. // Lì è il capolinea.",
+      "original": "Santa Rosalia, that's the end of the line."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

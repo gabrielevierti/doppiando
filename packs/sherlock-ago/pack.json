@@ -1,0 +1,159 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sherlock-ago",
+  "title": "Goccia a goccia",
+  "summary": "Holmes, prigioniero di Moriarty, gli suggerisce il modo più elegante per ucciderlo. Due menti che si divertono: voce bassa, sorriso affilato.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Sherlock Holmes e l’arma segreta",
+  "kind": "attori",
+  "genere": "thriller",
+  "duration": 64,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sherlock Holmes and the Secret Weapon (1943), regia di Roy William Neill, Universal Pictures. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_and_the_Secret_Weapon_%281943%29.webm",
+  "characters": [
+    {
+      "id": "moriarty",
+      "name": "Moriarty",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "holmes",
+      "name": "Holmes",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.65,
+      "end": 8.69,
+      "char": "moriarty",
+      "text": "E cosa, mio buon signor Holmes, / avrebbe escogitato lei / di tanto più pittoresco?",
+      "original": "And what, my good Mr. Holmes, could you have conceived that would have been so much more colorful?"
+    },
+    {
+      "id": "l02",
+      "start": 8.71,
+      "end": 14.39,
+      "char": "holmes",
+      "text": "Be’, anche così, su due piedi, / so migliorare di molto le sue proposte. / Ma è naturale.",
+      "original": "Well, even offhand I can improve upon your suggestions considerably, but that's only natural of course.",
+      "dir": "Sta guadagnando tempo. Non si deve sentire."
+    },
+    {
+      "id": "l03",
+      "start": 14.41,
+      "end": 18.09,
+      "char": "moriarty",
+      "text": "E quale sarebbe questa brillante idea?",
+      "original": "And what is this brilliant idea of yours?"
+    },
+    {
+      "id": "l04",
+      "start": 18.29,
+      "end": 21.29,
+      "char": "holmes",
+      "text": "Lei sa che un uomo muore / se perde due litri e mezzo di sangue?",
+      "original": "You know that a man dies if he loses five pints of blood?"
+    },
+    {
+      "id": "l05",
+      "start": 21.46,
+      "end": 23.49,
+      "char": "holmes",
+      "text": "Sì, certo che lo sa.",
+      "original": "Yes, of course you do."
+    },
+    {
+      "id": "l06",
+      "start": 23.7,
+      "end": 31.69,
+      "char": "holmes",
+      "text": "Io la farei stendere su un tavolo operatorio, / le infilerei un ago nelle vene / e le toglierei il sangue, lentamente.",
+      "original": "I should have you placed on an operating table, inject a needle into your veins and slowly draw off your life's blood."
+    },
+    {
+      "id": "l07",
+      "start": 31.81,
+      "end": 35.19,
+      "char": "moriarty",
+      "text": "L’ago fino all’ultimo, eh, Holmes?",
+      "original": "The needle to the last, ay, Holmes?"
+    },
+    {
+      "id": "l08",
+      "start": 35.28,
+      "end": 39.99,
+      "char": "holmes",
+      "text": "Piano. / Goccia a goccia. / Fino a svuotarla.",
+      "original": "Slowly, drop-by-drop the blood would be drawn from your body.",
+      "dir": "Ogni «goccia» cade da sola."
+    },
+    {
+      "id": "l09",
+      "start": 40.19,
+      "end": 43.89,
+      "char": "holmes",
+      "text": "Lei sentirebbe ogni squisito secondo, / fino alla fine.",
+      "original": "You would be aware of every exquisite second to the very end."
+    },
+    {
+      "id": "l10",
+      "start": 44.03,
+      "end": 47.99,
+      "char": "holmes",
+      "text": "Si guarderebbe morire scientificamente, / annotando ogni reazione,",
+      "original": "You would be watching yourself die scientifically, noting every reaction"
+    },
+    {
+      "id": "l11",
+      "start": 48.01,
+      "end": 51.69,
+      "char": "holmes",
+      "text": "nel pieno possesso delle sue facoltà.",
+      "original": "and in full possession of your faculties."
+    },
+    {
+      "id": "l12",
+      "start": 51.87,
+      "end": 54.69,
+      "char": "moriarty",
+      "text": "Interessante.",
+      "original": "Interesting."
+    },
+    {
+      "id": "l13",
+      "start": 54.87,
+      "end": 56.59,
+      "char": "holmes",
+      "text": "Vero?",
+      "original": "Yes, isn't it."
+    },
+    {
+      "id": "l14",
+      "start": 56.73,
+      "end": 63.9,
+      "char": "holmes",
+      "text": "Le faccio umilmente notare, professore, / che fino all’ultimo / ho avuto più inventiva di lei.",
+      "original": "I humbly submit, professor, that to the very end I've been more resourceful than yourself."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

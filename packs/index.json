@@ -532,5 +532,112 @@
     "license": "Pubblico dominio",
     "poster": "packs/suddenly-piano/poster.jpg",
     "summary": "Frank Sinatra è un killer che aspetta il presidente a una finestra. Lo sceriffo prova a farlo dubitare. Tensione tenuta bassissima."
+  },
+  {
+    "id": "sherlock-ago",
+    "path": "packs/sherlock-ago/",
+    "title": "Goccia a goccia",
+    "film": "Sherlock Holmes e l’arma segreta",
+    "kind": "attori",
+    "genere": "thriller",
+    "level": "intermedio",
+    "duration": 64,
+    "lines": 14,
+    "characters": [
+      "Moriarty",
+      "Holmes"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/sherlock-ago/poster.jpg",
+    "summary": "Holmes, prigioniero di Moriarty, gli suggerisce il modo più elegante per ucciderlo. Due menti che si divertono: voce bassa, sorriso affilato."
+  },
+  {
+    "id": "partita-tigre",
+    "path": "packs/partita-tigre/",
+    "title": "Il cacciatore e la preda",
+    "film": "La pericolosa partita",
+    "kind": "attori",
+    "genere": "thriller",
+    "level": "intermedio",
+    "duration": 74,
+    "lines": 17,
+    "characters": [
+      "Il dottore",
+      "Rainsford",
+      "Un amico"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/partita-tigre/poster.jpg",
+    "summary": "A bordo di uno yacht, un cacciatore famoso è sicuro che il mondo si divida in due. Tra un minuto cambierà parte."
+  },
+  {
+    "id": "partita-sussurri",
+    "path": "packs/partita-sussurri/",
+    "title": "Sorrida, ci guarda",
+    "film": "La pericolosa partita",
+    "kind": "attori",
+    "genere": "thriller",
+    "level": "avanzato",
+    "duration": 44.2,
+    "lines": 14,
+    "characters": [
+      "Eve",
+      "Rainsford"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/partita-sussurri/poster.jpg",
+    "summary": "Eve deve dire a Rainsford che sono in pericolo, sorridendo, mentre il conte suona a due metri. Sottovoce ma chiarissimo."
+  },
+  {
+    "id": "terrore-barone",
+    "path": "packs/terrore-barone/",
+    "title": "Il barone von Leppe",
+    "film": "La vergine di cera",
+    "kind": "attori",
+    "genere": "horror",
+    "level": "base",
+    "duration": 71.2,
+    "lines": 15,
+    "characters": [
+      "Tenente Duvalier",
+      "Barone von Leppe"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/terrore-barone/poster.jpg",
+    "summary": "Boris Karloff apre la porta a un giovanissimo Jack Nicholson. Cortesia gelida contro cortesia sfacciata."
+  },
+  {
+    "id": "pipistrello-villa",
+    "path": "packs/pipistrello-villa/",
+    "title": "La villa delle querce",
+    "film": "Il mostro che uccide",
+    "kind": "attori",
+    "genere": "thriller",
+    "level": "base",
+    "duration": 26.5,
+    "lines": 4,
+    "characters": [
+      "Cornelia"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/pipistrello-villa/poster.jpg",
+    "summary": "Una scrittrice di gialli presenta la casa dove passerà l’estate. Voce fuori campo elegante, con un brivido in fondo."
+  },
+  {
+    "id": "autostoppista-minaccia",
+    "path": "packs/autostoppista-minaccia/",
+    "title": "È solo questione di quando",
+    "film": "La belva dell’autostrada",
+    "kind": "attori",
+    "genere": "thriller",
+    "level": "base",
+    "duration": 23.5,
+    "lines": 4,
+    "characters": [
+      "Myers"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/autostoppista-minaccia/poster.jpg",
+    "summary": "Un assassino, due ostaggi, una notte nel deserto. Quattro battute dette senza mai alzare la voce: è quello che fa paura."
   }
 ]

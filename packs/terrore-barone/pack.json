@@ -1,0 +1,168 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "terrore-barone",
+  "title": "Il barone von Leppe",
+  "summary": "Boris Karloff apre la porta a un giovanissimo Jack Nicholson. Cortesia gelida contro cortesia sfacciata.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "La vergine di cera",
+  "kind": "attori",
+  "genere": "horror",
+  "duration": 71.2,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "The Terror (1963), regia di Roger Corman. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Terror_%281963%29.webm",
+  "characters": [
+    {
+      "id": "andre",
+      "name": "Tenente Duvalier",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "barone",
+      "name": "Barone von Leppe",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.92,
+      "end": 6.19,
+      "char": "andre",
+      "text": "Permettete che mi presenti: / tenente Andre Duvalier.",
+      "original": "Permit me to introduce myself, Lieutenant Andre Duvalier."
+    },
+    {
+      "id": "l02",
+      "start": 6.21,
+      "end": 9.49,
+      "char": "barone",
+      "text": "Barone Victor Frederick von Leppe.",
+      "original": "Baron Victor Frederick von Leppe.",
+      "dir": "Un nome pesante come il portone."
+    },
+    {
+      "id": "l03",
+      "start": 9.51,
+      "end": 12.49,
+      "char": "barone",
+      "text": "Troverete un riparo migliore / alla locanda del paese.",
+      "original": "I suggest you will find better shelter at the village inn."
+    },
+    {
+      "id": "l04",
+      "start": 12.51,
+      "end": 15.99,
+      "char": "andre",
+      "text": "Grazie, barone, / ma di locande ne ho abbastanza.",
+      "original": "Thank you, Baron. But I've had my fill of village inns."
+    },
+    {
+      "id": "l05",
+      "start": 16.01,
+      "end": 18.64,
+      "char": "andre",
+      "text": "Non vorrete lasciare fuori / un ufficiale francese.",
+      "original": "Surely, you wouldn't want to inconvenience a French officer."
+    },
+    {
+      "id": "l06",
+      "start": 20.99,
+      "end": 21.36,
+      "char": "barone",
+      "text": "Entrate.",
+      "original": "Come in."
+    },
+    {
+      "id": "l07",
+      "start": 29.58,
+      "end": 36.89,
+      "char": "barone",
+      "text": "Ciò che vedete, tenente, / sono i resti di una casa nobile.",
+      "original": "What you see, Lieutenant, are the remains of a noble house-"
+    },
+    {
+      "id": "l08",
+      "start": 36.91,
+      "end": 42.69,
+      "char": "barone",
+      "text": "Reliquie. // Fantasmi di antiche glorie.",
+      "original": "relics, ghosts of past glories.",
+      "dir": "Stanco. Il silenzio della casa si deve sentire."
+    },
+    {
+      "id": "l09",
+      "start": 42.71,
+      "end": 48.44,
+      "char": "andre",
+      "text": "Di una stirpe nobile si può andare fieri, barone. / In Francia temo ce ne siamo scordati.",
+      "original": "A noble heritage is something to be proud of, Baron. I'm afraid we've forgotten that in France."
+    },
+    {
+      "id": "l10",
+      "start": 48.46,
+      "end": 52.49,
+      "char": "barone",
+      "text": "Già. / Il vostro nome, Duvalier… / la vostra famiglia…",
+      "original": "Ah yes, your name, Duvalier, your family-"
+    },
+    {
+      "id": "l11",
+      "start": 52.51,
+      "end": 59.69,
+      "char": "andre",
+      "text": "Mio padre era il conte Duvalier. / Era. // Finché una mattina gli fecero rotolare la testa in un cesto, / in Place de la Concorde.",
+      "original": "My father was the Count Duvalier. Was, until they spilled his head into a basket one morning in the Place de la Concorde.",
+      "dir": "Con leggerezza: ha smesso di piangerne da un pezzo."
+    },
+    {
+      "id": "l12",
+      "start": 59.71,
+      "end": 63.29,
+      "char": "barone",
+      "text": "Perdonatemi, / ho risvegliato ricordi dolorosi.",
+      "original": "Forgive me for reviving painful memories."
+    },
+    {
+      "id": "l13",
+      "start": 63.31,
+      "end": 67.69,
+      "char": "barone",
+      "text": "Avrete freddo, sarete stanco. / Un cognac?",
+      "original": "You must be cold and tired, Lieutenant. Some cognac?"
+    },
+    {
+      "id": "l14",
+      "start": 67.89,
+      "end": 69.69,
+      "char": "andre",
+      "text": "Volentieri, barone, grazie.",
+      "original": "I'd like that, Baron, thank you."
+    },
+    {
+      "id": "l15",
+      "start": 69.71,
+      "end": 70.06,
+      "char": "barone",
+      "text": "Sedetevi.",
+      "original": "Sit down."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

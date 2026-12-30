@@ -1,0 +1,189 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "partita-tigre",
+  "title": "Il cacciatore e la preda",
+  "summary": "A bordo di uno yacht, un cacciatore famoso è sicuro che il mondo si divida in due. Tra un minuto cambierà parte.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "La pericolosa partita",
+  "kind": "attori",
+  "genere": "thriller",
+  "duration": 74,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "The Most Dangerous Game (1932), regia di Ernest B. Schoedsack e Irving Pichel, RKO. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Most_Dangerous_Game_%281932%29_High_Quality.webm",
+  "characters": [
+    {
+      "id": "dottore",
+      "name": "Il dottore",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "rainsford",
+      "name": "Rainsford",
+      "color": "#8A4FA8"
+    },
+    {
+      "id": "amico",
+      "name": "Un amico",
+      "color": "#A86A12"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.18,
+      "end": 4.99,
+      "char": "dottore",
+      "text": "La belva che uccide per vivere / la chiamiamo selvaggia.",
+      "original": "The beast of the jungle killing just for his existence is called savage."
+    },
+    {
+      "id": "l02",
+      "start": 5.47,
+      "end": 8.64,
+      "char": "dottore",
+      "text": "L’uomo che uccide per sport / lo chiamiamo civile.",
+      "original": "The man, killing just for sport, is called civilized."
+    },
+    {
+      "id": "l03",
+      "start": 8.66,
+      "end": 9.49,
+      "char": "amico",
+      "text": "Bravo!",
+      "original": "Hear! Hear!"
+    },
+    {
+      "id": "l04",
+      "start": 9.51,
+      "end": 11.04,
+      "char": "dottore",
+      "text": "Un po’ contraddittorio, no?",
+      "original": "It's a bit contradictory, isn't it?"
+    },
+    {
+      "id": "l05",
+      "start": 11.06,
+      "end": 16.08,
+      "char": "rainsford",
+      "text": "Un momento. / Chi ti dice che non sia uno sport / anche per l’animale?",
+      "original": "Now, just a minute. What makes you think it isn't just as much sport for the animal as it is for the man?",
+      "dir": "Bonario: non ha mai avuto paura in vita sua."
+    },
+    {
+      "id": "l06",
+      "start": 17.1,
+      "end": 21,
+      "char": "rainsford",
+      "text": "Prendi quel tipo lì, la tigre. / Avrebbe potuto scappare quando voleva.",
+      "original": "Take that fellow right there, for instance. There never was a time when he couldn't have gotten away."
+    },
+    {
+      "id": "l07",
+      "start": 21.49,
+      "end": 24.07,
+      "char": "rainsford",
+      "text": "Non ha voluto. / Si divertiva a dare la caccia a me.",
+      "original": "He didn't want to. He got interested in hunting me."
+    },
+    {
+      "id": "l08",
+      "start": 24.74,
+      "end": 28.65,
+      "char": "rainsford",
+      "text": "Non mi odiava perché lo braccavo, / come io non odiavo lui perché caricava.",
+      "original": "He didn't hate me for stalking him any more than I hated him for trying to charge me."
+    },
+    {
+      "id": "l09",
+      "start": 29.69,
+      "end": 31.24,
+      "char": "rainsford",
+      "text": "Anzi, ci stimavamo.",
+      "original": "As a matter of fact, we admired each other."
+    },
+    {
+      "id": "l10",
+      "start": 31.26,
+      "end": 34.52,
+      "char": "dottore",
+      "text": "Può darsi. Ma faresti cambio con la tigre?",
+      "original": "Perhaps, but would you change places with the tiger?"
+    },
+    {
+      "id": "l11",
+      "start": 35.37,
+      "end": 37.3,
+      "char": "rainsford",
+      "text": "Be’, / adesso no.",
+      "original": "Well, not now."
+    },
+    {
+      "id": "l12",
+      "start": 53.35,
+      "end": 58.39,
+      "char": "dottore",
+      "text": "Ti ho chiesto se ti divertiresti altrettanto, / se fossi tu la tigre.",
+      "original": "I asked you if there'd be as much sport in the game if you were the tiger instead of the hunter."
+    },
+    {
+      "id": "l13",
+      "start": 58.41,
+      "end": 59.94,
+      "char": "amico",
+      "text": "Che rispondi, Bob?",
+      "original": "What's your answer, Bob?"
+    },
+    {
+      "id": "l14",
+      "start": 60.15,
+      "end": 62.19,
+      "char": "rainsford",
+      "text": "Non dovrò mai decidere.",
+      "original": "That's something I'll never have to decide."
+    },
+    {
+      "id": "l15",
+      "start": 62.74,
+      "end": 68.19,
+      "char": "rainsford",
+      "text": "Sentite, ragazzi. / Il mondo si divide in due: / i cacciatori e le prede.",
+      "original": "Listen here, you fellows. This world's divided into two kinds of people, the hunter and the hunted.",
+      "dir": "Una massima da salotto. Il pubblico sa già che la pagherà."
+    },
+    {
+      "id": "l16",
+      "start": 68.37,
+      "end": 71.24,
+      "char": "rainsford",
+      "text": "Per fortuna io sono un cacciatore, / e niente potrà mai cambiarlo.",
+      "original": "Luckily, I'm a hunter. Nothing can ever change that."
+    },
+    {
+      "id": "l17",
+      "start": 71.26,
+      "end": 73.2,
+      "char": "rainsford",
+      "text": "Tenetevi!",
+      "original": "Hang on!",
+      "dir": "Taglia netto: la nave ha urtato."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

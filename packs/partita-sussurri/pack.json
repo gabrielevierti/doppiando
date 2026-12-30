@@ -1,0 +1,158 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "partita-sussurri",
+  "title": "Sorrida, ci guarda",
+  "summary": "Eve deve dire a Rainsford che sono in pericolo, sorridendo, mentre il conte suona a due metri. Sottovoce ma chiarissimo.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "La pericolosa partita",
+  "kind": "attori",
+  "genere": "thriller",
+  "duration": 44.2,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "The Most Dangerous Game (1932), regia di Ernest B. Schoedsack e Irving Pichel, RKO. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Most_Dangerous_Game_%281932%29_High_Quality.webm",
+  "characters": [
+    {
+      "id": "eve",
+      "name": "Eve",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "rainsford",
+      "name": "Rainsford",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.87,
+      "end": 3.94,
+      "char": "rainsford",
+      "text": "Forse gli piace la compagnia / di due persone simpatiche.",
+      "original": "Well, perhaps he enjoys the company of two very charming people."
+    },
+    {
+      "id": "l02",
+      "start": 3.96,
+      "end": 7.14,
+      "char": "eve",
+      "text": "Due, forse. / Una settimana fa eravamo in quattro.",
+      "original": "Two, maybe. There were four of us a week ago.",
+      "dir": "Sottovoce, col sorriso in faccia. Le consonanti fanno tutto il lavoro."
+    },
+    {
+      "id": "l03",
+      "start": 8.02,
+      "end": 9.74,
+      "char": "eve",
+      "text": "Gli altri due sono spariti.",
+      "original": "The other two have disappeared."
+    },
+    {
+      "id": "l04",
+      "start": 9.76,
+      "end": 11.12,
+      "char": "rainsford",
+      "text": "Come sarebbe?",
+      "original": "What do you mean?"
+    },
+    {
+      "id": "l05",
+      "start": 12.01,
+      "end": 15.42,
+      "char": "eve",
+      "text": "Una sera, dopo cena, / il conte ha portato uno dei marinai a vedere la sala dei trofei…",
+      "original": "One night after dinner, the count took one of our sailors down to see his trophy room..."
+    },
+    {
+      "id": "l06",
+      "start": 16.93,
+      "end": 18.32,
+      "char": "eve",
+      "text": "…ai piedi di quella scala.",
+      "original": "at the foot of those stone steps."
+    },
+    {
+      "id": "l07",
+      "start": 20.6,
+      "end": 21.19,
+      "char": "rainsford",
+      "text": "La porta di ferro?",
+      "original": "That iron door?"
+    },
+    {
+      "id": "l08",
+      "start": 21.21,
+      "end": 24.12,
+      "char": "eve",
+      "text": "Sì. / Due sere dopo ci ha portato l’altro.",
+      "original": "Yes. Two nights later he took the other there."
+    },
+    {
+      "id": "l09",
+      "start": 25.68,
+      "end": 27.07,
+      "char": "eve",
+      "text": "Non li abbiamo più visti.",
+      "original": "Neither has been seen since."
+    },
+    {
+      "id": "l10",
+      "start": 29.21,
+      "end": 30.34,
+      "char": "rainsford",
+      "text": "Gliel’ha chiesto?",
+      "original": "Have you asked him about them?"
+    },
+    {
+      "id": "l11",
+      "start": 30.36,
+      "end": 34.13,
+      "char": "eve",
+      "text": "Dice che sono andati a caccia. / Attento, ci guarda!",
+      "original": "He says they've gone hunting. Oh, be careful. He's watching us."
+    },
+    {
+      "id": "l12",
+      "start": 35.35,
+      "end": 37.3,
+      "char": "eve",
+      "text": "Sorrida, / come se avessi detto una cosa buffa.",
+      "original": "Will you smile, as if I'd said something funny?"
+    },
+    {
+      "id": "l13",
+      "start": 39,
+      "end": 40.59,
+      "char": "rainsford",
+      "text": "Ma si sarà sbagliata…",
+      "original": "Now look here. You must be mistaken."
+    },
+    {
+      "id": "l14",
+      "start": 40.61,
+      "end": 44.18,
+      "char": "eve",
+      "text": "Non ora. // Applauda.",
+      "original": "Not now. Applaud."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}
