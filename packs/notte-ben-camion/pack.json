@@ -1,0 +1,114 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "notte-ben-camion",
+  "title": "Ben racconta: il camion",
+  "summary": "Un monologo vero, quasi sottovoce. Ben racconta la prima volta che li ha visti: niente enfasi, i fatti fanno già paura.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "La notte dei morti viventi",
+  "kind": "attori",
+  "genere": "horror",
+  "duration": 67.4,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Night of the Living Dead (1968), regia di George A. Romero. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_%281968%29.webm",
+  "characters": [
+    {
+      "id": "ben",
+      "name": "Ben",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.18,
+      "end": 2.45,
+      "char": "ben",
+      "text": "In quel camion c’è una radio.",
+      "original": "There's a radio in the truck.",
+      "dir": "Pratico, mentre lavora."
+    },
+    {
+      "id": "l02",
+      "start": 4.27,
+      "end": 10.64,
+      "char": "ben",
+      "text": "C’ero salito per ascoltarla, // quando un’autocisterna è sbucata sulla strada, / a tutta velocità.",
+      "original": "I had jumped in to listen to it, when a big gasoline truck came screaming right across the road."
+    },
+    {
+      "id": "l03",
+      "start": 10.68,
+      "end": 17.34,
+      "char": "ben",
+      "text": "Ne aveva dietro dieci, / forse quindici. // Aggrappati, / non la mollavano.",
+      "original": "There must have been ten, fifteen of those things chasing after it, grabbing and holding on."
+    },
+    {
+      "id": "l04",
+      "start": 21.18,
+      "end": 22.54,
+      "char": "ben",
+      "text": "All’inizio non li avevo visti.",
+      "original": "I didn't see them at first."
+    },
+    {
+      "id": "l05",
+      "start": 25.4,
+      "end": 31.76,
+      "char": "ben",
+      "text": "Vedevo solo il camion che sbandava, / in modo strano. // E quei cosi che lo raggiungevano.",
+      "original": "I could just see that the truck was moving in a funny way. And those things were catching up to it."
+    },
+    {
+      "id": "l06",
+      "start": 34.2,
+      "end": 37.29,
+      "char": "ben",
+      "text": "Ha tagliato la strada di netto.",
+      "original": "Truck went right across the road."
+    },
+    {
+      "id": "l07",
+      "start": 37.31,
+      "end": 42.92,
+      "char": "ben",
+      "text": "Ho inchiodato per non finirci addosso. / È passato attraverso il guardrail.",
+      "original": "I slammed on my brakes to keep from hitting it myself. It went right through the guard rail."
+    },
+    {
+      "id": "l08",
+      "start": 49.29,
+      "end": 56.29,
+      "char": "ben",
+      "text": "Credo… // credo che abbia sterzato / verso il distributore, / quello accanto alla tavola calda.",
+      "original": "I guess the driver must have cut off the road, into that gas station by Beekman's diner.",
+      "dir": "Cerca le parole: sta rivedendo la scena."
+    },
+    {
+      "id": "l09",
+      "start": 57.83,
+      "end": 64.9,
+      "char": "ben",
+      "text": "Ha sfondato il cartellone, / ha travolto una pompa e non si è fermato. / Ormai era un falò che camminava.",
+      "original": "It went right through the billboard, ripped over a gas pump and never stopped moving. By now it's like a moving bonfire."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

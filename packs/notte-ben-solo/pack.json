@@ -1,0 +1,146 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "notte-ben-solo",
+  "title": "Ben racconta: ero solo",
+  "summary": "La seconda metà del monologo, la più difficile: pause lunghissime da reggere, e la voce che si spezza senza mai alzarsi.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "La notte dei morti viventi",
+  "kind": "attori",
+  "genere": "horror",
+  "duration": 89.6,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Night of the Living Dead (1968), regia di George A. Romero. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_%281968%29.webm",
+  "characters": [
+    {
+      "id": "ben",
+      "name": "Ben",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.29,
+      "end": 3.6,
+      "char": "ben",
+      "text": "Non sapevo se stesse per esplodere.",
+      "original": "Didn't know if the truck was going to explode or what."
+    },
+    {
+      "id": "l02",
+      "start": 7.46,
+      "end": 9.89,
+      "char": "ben",
+      "text": "Lo sento ancora, quell’uomo… // che urla.",
+      "original": "I can still hear the man, screaming.",
+      "dir": "La pausa prima di «che urla» è la battuta."
+    },
+    {
+      "id": "l03",
+      "start": 15.27,
+      "end": 17.35,
+      "char": "ben",
+      "text": "E quei cosi arretravano, / via dal fuoco.",
+      "original": "These things just backing away from it."
+    },
+    {
+      "id": "l04",
+      "start": 21.14,
+      "end": 25.7,
+      "char": "ben",
+      "text": "Mi sono voltato verso la tavola calda, / a cercare qualcuno che potesse aiutarmi.",
+      "original": "I looked back at the diner to see if there was anyone there who could help me."
+    },
+    {
+      "id": "l05",
+      "start": 28.75,
+      "end": 32.83,
+      "char": "ben",
+      "text": "È lì che mi sono accorto / che l’avevano circondata.",
+      "original": "That was when I noticed that the entire place had been encircled."
+    },
+    {
+      "id": "l06",
+      "start": 35.56,
+      "end": 37.49,
+      "char": "ben",
+      "text": "Non c’era più segno di vita, / tranne…",
+      "original": "There wasn't a sign of life left, except..."
+    },
+    {
+      "id": "l07",
+      "start": 42.29,
+      "end": 43.75,
+      "char": "ben",
+      "text": "Ormai non urlava più nessuno.",
+      "original": "By now, there were no more screams."
+    },
+    {
+      "id": "l08",
+      "start": 46.62,
+      "end": 53.8,
+      "char": "ben",
+      "text": "E ho capito… // che ero solo. / Con cinquanta, / sessanta di quei cosi.",
+      "original": "I realized that I was alone, with fifty or sixty of those things,"
+    },
+    {
+      "id": "l09",
+      "start": 55.6,
+      "end": 58.9,
+      "char": "ben",
+      "text": "Fermi lì. // A fissarmi.",
+      "original": "just standing there, staring at me."
+    },
+    {
+      "id": "l10",
+      "start": 61.35,
+      "end": 66.16,
+      "char": "ben",
+      "text": "Ho messo in moto. // Gli sono passato in mezzo.",
+      "original": "I started to drive. I just plowed right through them."
+    },
+    {
+      "id": "l11",
+      "start": 68.04,
+      "end": 74.14,
+      "char": "ben",
+      "text": "Non si spostavano. / Non scappavano. // Stavano lì, / a fissarmi.",
+      "original": "They didn't move. They didn't run. They just stood there, staring at me."
+    },
+    {
+      "id": "l12",
+      "start": 77.12,
+      "end": 77.71,
+      "char": "ben",
+      "text": "Volevo solo schiacciarli.",
+      "original": "I just wanted to crush them.",
+      "dir": "Lo dice con vergogna, non con rabbia."
+    },
+    {
+      "id": "l13",
+      "start": 84.72,
+      "end": 87.29,
+      "char": "ben",
+      "text": "Volavano via… // come insetti.",
+      "original": "They scattered through the air, like bugs."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

@@ -1,0 +1,6 @@
+Tears of Steel (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org
+Licenza CC BY 3.0: https://creativecommons.org/licenses/by/3.0/deed.it
+La colonna sonora pubblicata a parte (Joram Letwory) ha licenza CC BY-ND 3.0: nel pack resta com'è nel film, senza modifiche.
+
+Estratto di 55 secondi, ricodificato. Voce originale separata con il modello UVR-MDX-NET Inst HQ 3; colonna: colonna ufficiale senza voci della Blender Foundation.
+Adattamento italiano delle battute di Doppiando, CC BY-SA 4.0.

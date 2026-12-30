@@ -1,0 +1,145 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "notte-barbara",
+  "title": "Stanno venendo a prenderti, Barbara",
+  "summary": "Un cimitero, un fratello che scherza troppo. La battuta più citata del cinema horror: Johnny fa la voce da film di paura, Barbara non ride.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "La notte dei morti viventi",
+  "kind": "attori",
+  "genere": "horror",
+  "duration": 34.5,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Night of the Living Dead (1968), regia di George A. Romero. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_%281968%29.webm",
+  "characters": [
+    {
+      "id": "johnny",
+      "name": "Johnny",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "barbra",
+      "name": "Barbara",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.4,
+      "end": 3.99,
+      "char": "barbra",
+      "text": "Johnny…",
+      "original": "Johnny.",
+      "dir": "Un avvertimento detto piano."
+    },
+    {
+      "id": "l02",
+      "start": 4.07,
+      "end": 6.04,
+      "char": "johnny",
+      "text": "Ehi, hai ancora paura!",
+      "original": "Hey, you're still afraid."
+    },
+    {
+      "id": "l03",
+      "start": 6.06,
+      "end": 7.13,
+      "char": "barbra",
+      "text": "Smettila. / Dico sul serio.",
+      "original": "Stop it now. I mean it."
+    },
+    {
+      "id": "l04",
+      "start": 11.71,
+      "end": 14.15,
+      "char": "johnny",
+      "text": "Stanno venendo a prenderti, / Barbara…",
+      "original": "They're coming to get you, Barbra.",
+      "dir": "Imita un vecchio attore di film dell’orrore: vocali lunghe, voce di gola. Deve essere ridicolo, non bravo."
+    },
+    {
+      "id": "l05",
+      "start": 15.17,
+      "end": 17.59,
+      "char": "barbra",
+      "text": "Smettila. / Sei un ignorante.",
+      "original": "Stop it. You're ignorant."
+    },
+    {
+      "id": "l06",
+      "start": 17.61,
+      "end": 19.51,
+      "char": "johnny",
+      "text": "Vengono per te, Barbara…",
+      "original": "They're coming for you, Barbra."
+    },
+    {
+      "id": "l07",
+      "start": 20.42,
+      "end": 23.04,
+      "char": "barbra",
+      "text": "Basta, sembri un bambino.",
+      "original": "Stop it. You're acting like a child."
+    },
+    {
+      "id": "l08",
+      "start": 23.08,
+      "end": 24.28,
+      "char": "johnny",
+      "text": "Vengono per te…",
+      "original": "They're coming for you."
+    },
+    {
+      "id": "l09",
+      "start": 25.46,
+      "end": 27.3,
+      "char": "johnny",
+      "text": "Guarda! / Eccone uno che arriva.",
+      "original": "Look! There comes one of them now.",
+      "dir": "Indica un passante. È ancora un gioco."
+    },
+    {
+      "id": "l10",
+      "start": 28.7,
+      "end": 30.14,
+      "char": "barbra",
+      "text": "Ti sente!",
+      "original": "He'll hear you.",
+      "dir": "Vergogna, a voce bassa."
+    },
+    {
+      "id": "l11",
+      "start": 30.16,
+      "end": 31.84,
+      "char": "johnny",
+      "text": "Eccolo, arriva! / Io scappo!",
+      "original": "Here he comes now. I'm getting out of here!"
+    },
+    {
+      "id": "l12",
+      "start": 31.86,
+      "end": 32.56,
+      "char": "barbra",
+      "text": "Johnny!",
+      "original": "Johnny!"
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

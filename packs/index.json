@@ -211,5 +211,112 @@
     "license": "CC BY 3.0",
     "poster": "packs/tos-cuore/poster.jpg",
     "summary": "Thom, ormai vecchio, davanti a Celia diventata un robot gigante. Scuse, rimpianti e una minaccia: la scena più recitata del film."
+  },
+  {
+    "id": "tos-finale",
+    "path": "packs/tos-finale/",
+    "title": "Tears of Steel, il finale",
+    "film": "Tears of Steel",
+    "kind": "attori",
+    "genere": "fantascienza",
+    "level": "base",
+    "duration": 55,
+    "lines": 6,
+    "characters": [
+      "Thom",
+      "Voce femminile A"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/tos-finale/poster.jpg",
+    "summary": "Il mondo è salvo, forse. Battute rade e lente, con il tempo di prepararsi a ognuna."
+  },
+  {
+    "id": "notte-barbara",
+    "path": "packs/notte-barbara/",
+    "title": "Stanno venendo a prenderti, Barbara",
+    "film": "La notte dei morti viventi",
+    "kind": "attori",
+    "genere": "horror",
+    "level": "base",
+    "duration": 34.5,
+    "lines": 12,
+    "characters": [
+      "Johnny",
+      "Barbara"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/notte-barbara/poster.jpg",
+    "summary": "Un cimitero, un fratello che scherza troppo. La battuta più citata del cinema horror: Johnny fa la voce da film di paura, Barbara non ride."
+  },
+  {
+    "id": "notte-ben-camion",
+    "path": "packs/notte-ben-camion/",
+    "title": "Ben racconta: il camion",
+    "film": "La notte dei morti viventi",
+    "kind": "attori",
+    "genere": "horror",
+    "level": "intermedio",
+    "duration": 67.4,
+    "lines": 9,
+    "characters": [
+      "Ben"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/notte-ben-camion/poster.jpg",
+    "summary": "Un monologo vero, quasi sottovoce. Ben racconta la prima volta che li ha visti: niente enfasi, i fatti fanno già paura."
+  },
+  {
+    "id": "notte-ben-solo",
+    "path": "packs/notte-ben-solo/",
+    "title": "Ben racconta: ero solo",
+    "film": "La notte dei morti viventi",
+    "kind": "attori",
+    "genere": "horror",
+    "level": "avanzato",
+    "duration": 89.6,
+    "lines": 13,
+    "characters": [
+      "Ben"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/notte-ben-solo/poster.jpg",
+    "summary": "La seconda metà del monologo, la più difficile: pause lunghissime da reggere, e la voce che si spezza senza mai alzarsi."
+  },
+  {
+    "id": "notte-cantina",
+    "path": "packs/notte-cantina/",
+    "title": "La cantina è una trappola",
+    "film": "La notte dei morti viventi",
+    "kind": "attori",
+    "genere": "horror",
+    "level": "intermedio",
+    "duration": 62,
+    "lines": 16,
+    "characters": [
+      "Cooper",
+      "Tom",
+      "Ben"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/notte-cantina/poster.jpg",
+    "summary": "Tre uomini, una casa assediata, nessuno che ascolta. Litigio a tre voci dove conta chi ha più paura."
+  },
+  {
+    "id": "notte-sceriffo",
+    "path": "packs/notte-sceriffo/",
+    "title": "Lo sceriffo in diretta",
+    "film": "La notte dei morti viventi",
+    "kind": "attori",
+    "genere": "horror",
+    "level": "intermedio",
+    "duration": 52.2,
+    "lines": 12,
+    "characters": [
+      "Cronista",
+      "Sceriffo"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/notte-sceriffo/poster.jpg",
+    "summary": "Un cronista serissimo, uno sceriffo che parla di zombi come di un’invasione di cavallette. Tempi da telegiornale."
   }
 ]

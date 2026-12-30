@@ -1,0 +1,180 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "notte-cantina",
+  "title": "La cantina è una trappola",
+  "summary": "Tre uomini, una casa assediata, nessuno che ascolta. Litigio a tre voci dove conta chi ha più paura.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "La notte dei morti viventi",
+  "kind": "attori",
+  "genere": "horror",
+  "duration": 62,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Night of the Living Dead (1968), regia di George A. Romero. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_%281968%29.webm",
+  "characters": [
+    {
+      "id": "cooper",
+      "name": "Cooper",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "tom",
+      "name": "Tom",
+      "color": "#8A4FA8"
+    },
+    {
+      "id": "ben",
+      "name": "Ben",
+      "color": "#A86A12"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.65,
+      "end": 6.59,
+      "char": "cooper",
+      "text": "La cantina! Ha una porta sola, no? / Una porta sola da difendere.",
+      "original": "The cellar. There's only one door, right? Just one door. That's all we have to protect.",
+      "dir": "Vende l’idea: sembra calmo, non lo è."
+    },
+    {
+      "id": "l02",
+      "start": 6.61,
+      "end": 9.94,
+      "char": "cooper",
+      "text": "Io e Tom l’abbiamo sistemata, / si sbarra da dentro.",
+      "original": "Tom and I fixed it so it locks and boards from the inside."
+    },
+    {
+      "id": "l03",
+      "start": 9.96,
+      "end": 13.89,
+      "char": "cooper",
+      "text": "Ma quassù, con tutte queste finestre, / non sai mai da dove arrivano.",
+      "original": "But up here, all these windows, we'd never know where they were gonna hit us next."
+    },
+    {
+      "id": "l04",
+      "start": 13.91,
+      "end": 15.34,
+      "char": "tom",
+      "text": "Non ha torto, signor Cooper.",
+      "original": "You got a point, Mr. Cooper."
+    },
+    {
+      "id": "l05",
+      "start": 15.36,
+      "end": 18.34,
+      "char": "tom",
+      "text": "Ma dalla cantina non si scappa.",
+      "original": "But down in the cellar, there's no place to run to."
+    },
+    {
+      "id": "l06",
+      "start": 18.36,
+      "end": 22.6,
+      "char": "tom",
+      "text": "Se riescono a entrare, / là sotto non c’è un’altra uscita. Siamo finiti.",
+      "original": "If they did get in, there'd be no back exit. We'd be done for."
+    },
+    {
+      "id": "l07",
+      "start": 22.75,
+      "end": 27.92,
+      "char": "tom",
+      "text": "Da qui, se serve, usciamo. / E dalle finestre si vede cosa succede.",
+      "original": "We can get out of here if we have to. And we got windows to see what's going on outside."
+    },
+    {
+      "id": "l08",
+      "start": 28.94,
+      "end": 32.54,
+      "char": "tom",
+      "text": "Là sotto, se arrivano i soccorsi, / nemmeno ce ne accorgiamo.",
+      "original": "But down there, if a rescue party did come, we wouldn't even know it."
+    },
+    {
+      "id": "l09",
+      "start": 32.56,
+      "end": 34.99,
+      "char": "cooper",
+      "text": "Ma la cantina è il posto più sicuro!",
+      "original": "But the cellar is the strongest place."
+    },
+    {
+      "id": "l10",
+      "start": 35.01,
+      "end": 36.64,
+      "char": "ben",
+      "text": "La cantina è una trappola.",
+      "original": "The cellar is a death trap.",
+      "dir": "Secco, senza alzare la voce. Chiude lui."
+    },
+    {
+      "id": "l11",
+      "start": 36.66,
+      "end": 40.24,
+      "char": "tom",
+      "text": "Non saprei, signor Cooper. / Credo che abbia ragione lui.",
+      "original": "I don't know, Mr. Cooper. I think he's right."
+    },
+    {
+      "id": "l12",
+      "start": 44.25,
+      "end": 48.24,
+      "char": "cooper",
+      "text": "Sentite, / voi due fate quello che vi pare.",
+      "original": "Look. You two can do whatever you like."
+    },
+    {
+      "id": "l13",
+      "start": 48.26,
+      "end": 52.04,
+      "char": "cooper",
+      "text": "Io torno giù in cantina, / e vi conviene decidere,",
+      "original": "I'm going back down to the cellar and you better decide,"
+    },
+    {
+      "id": "l14",
+      "start": 52.06,
+      "end": 56.44,
+      "char": "cooper",
+      "text": "perché quella porta la sbarro, / e non la riapro più, qualunque cosa succeda.",
+      "original": "'cause I'm gonna board up that door, and I'm not gonna unlock it again no matter what happens."
+    },
+    {
+      "id": "l15",
+      "start": 56.46,
+      "end": 57.89,
+      "char": "tom",
+      "text": "Aspetti, signor Cooper.",
+      "original": "Now wait a minute, Mr. Cooper."
+    },
+    {
+      "id": "l16",
+      "start": 57.91,
+      "end": 61.7,
+      "char": "cooper",
+      "text": "No, io non aspetto! / Ho deciso. Adesso decidete voi.",
+      "original": "No, I'm not gonna wait! I've made my decision, now you make yours."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

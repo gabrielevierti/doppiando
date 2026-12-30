@@ -1,0 +1,144 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "notte-sceriffo",
+  "title": "Lo sceriffo in diretta",
+  "summary": "Un cronista serissimo, uno sceriffo che parla di zombi come di un’invasione di cavallette. Tempi da telegiornale.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "La notte dei morti viventi",
+  "kind": "attori",
+  "genere": "horror",
+  "duration": 52.2,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Night of the Living Dead (1968), regia di George A. Romero. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_%281968%29.webm",
+  "characters": [
+    {
+      "id": "cronista",
+      "name": "Cronista",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "sceriffo",
+      "name": "Sceriffo",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.2,
+      "end": 2.11,
+      "char": "cronista",
+      "text": "Capo, pensa che ce la faremo?",
+      "original": "Chief, do you think we'll be able to defeat these things?",
+      "dir": "Voce da inviato: chiara, svelta."
+    },
+    {
+      "id": "l02",
+      "start": 2.76,
+      "end": 5.39,
+      "char": "sceriffo",
+      "text": "Be’, oggi qui ne abbiamo ammazzati diciannove.",
+      "original": "Well, we killed 19 of them today, right in this area."
+    },
+    {
+      "id": "l03",
+      "start": 5.41,
+      "end": 8.79,
+      "char": "sceriffo",
+      "text": "Gli ultimi tre graffiavano la porta / di una baracca abbandonata.",
+      "original": "Those last three we caught trying to claw their way into an abandoned shed."
+    },
+    {
+      "id": "l04",
+      "start": 8.81,
+      "end": 13.24,
+      "char": "sceriffo",
+      "text": "Pensavano ci fosse qualcuno. Non c’era. / Facevano un baccano d’inferno.",
+      "original": "They must have thought somebody was in there. There wasn't, though. We heard 'em making all kind of noise."
+    },
+    {
+      "id": "l05",
+      "start": 13.26,
+      "end": 16.5,
+      "char": "sceriffo",
+      "text": "Siamo arrivati e li abbiamo stesi.",
+      "original": "We came over and beat 'em off, blasted 'em down."
+    },
+    {
+      "id": "l06",
+      "start": 19.01,
+      "end": 23.39,
+      "char": "cronista",
+      "text": "Capo, se me ne trovassi intorno sei o otto, / avrei qualche possibilità?",
+      "original": "Chief, if I were surrounded by six or eight of these things, would I stand a chance with them?"
+    },
+    {
+      "id": "l07",
+      "start": 23.41,
+      "end": 27.19,
+      "char": "sceriffo",
+      "text": "Nessun problema. Se ha una pistola, / miri alla testa. È sicuro.",
+      "original": "Well, there's no problem. If you had a gun, shoot 'em in the head. That's a sure way to kill 'em.",
+      "dir": "Come se spiegasse come si potano le rose."
+    },
+    {
+      "id": "l08",
+      "start": 27.21,
+      "end": 31.74,
+      "char": "sceriffo",
+      "text": "Se no, prenda un bastone, o una torcia. / Bruciano che è un piacere.",
+      "original": "If you don't, get yourself a club or a torch. Beat 'em or burn 'em. They go up pretty easy."
+    },
+    {
+      "id": "l09",
+      "start": 31.88,
+      "end": 36.19,
+      "char": "cronista",
+      "text": "Capo McClelland, quanto ci vorrà / per avere la situazione sotto controllo?",
+      "original": "Chief McClelland, how long do you think it'll take until you get the situation under control?"
+    },
+    {
+      "id": "l10",
+      "start": 36.21,
+      "end": 40.79,
+      "char": "sceriffo",
+      "text": "Difficile a dirsi. Non sappiamo quanti sono. / Sappiamo che quando li troviamo, li facciamo fuori.",
+      "original": "Well, that's pretty hard to say. We don't know how many of 'em there are. We know when we find 'em, we can kill 'em."
+    },
+    {
+      "id": "l11",
+      "start": 42.35,
+      "end": 44.09,
+      "char": "cronista",
+      "text": "Sono lenti, capo?",
+      "original": "Are they slow-moving, chief?"
+    },
+    {
+      "id": "l12",
+      "start": 44.11,
+      "end": 47.8,
+      "char": "sceriffo",
+      "text": "Eh, sono morti. / Sono tutti scombinati.",
+      "original": "Yeah, they're dead. They're all messed up.",
+      "dir": "Ovvio, per lui. Non cercare la risata."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}
