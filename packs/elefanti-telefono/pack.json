@@ -1,0 +1,111 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "elefanti-telefono",
+  "title": "Elephants Dream, impara ad ascoltare",
+  "summary": "Un vecchio guida un ragazzo dentro una macchina infinita. Proog spiega con tono da maestro, ma ha paura.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Elephants Dream",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 34.3,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Elephants Dream (2006), regia di Bassam Kurdali, © Blender Foundation / Netherlands Media Art Institute, orange.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_%282006%29.webm",
+  "characters": [
+    {
+      "id": "proog",
+      "name": "Proog",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "emo",
+      "name": "Emo",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.57,
+      "end": 3.09,
+      "char": "proog",
+      "text": "Non stai attento!",
+      "original": "You're not paying attention!"
+    },
+    {
+      "id": "l02",
+      "start": 3.11,
+      "end": 7.29,
+      "char": "emo",
+      "text": "Vo-volevo solo rispondere al telefono.",
+      "original": "I–I just want to answer the phone."
+    },
+    {
+      "id": "l03",
+      "start": 7.31,
+      "end": 10.7,
+      "char": "proog",
+      "text": "Emo, guarda… / cioè, ascolta.",
+      "original": "Emo, look… I mean, listen.",
+      "dir": "Si corregge: è agitato e non vuole farlo vedere."
+    },
+    {
+      "id": "l04",
+      "start": 11.65,
+      "end": 15.54,
+      "char": "proog",
+      "text": "Devi imparare ad ascoltare.",
+      "original": "You have to learn to listen."
+    },
+    {
+      "id": "l05",
+      "start": 15.65,
+      "end": 17.99,
+      "char": "proog",
+      "text": "Questo non è un gioco.",
+      "original": "This is not some game."
+    },
+    {
+      "id": "l06",
+      "start": 18.01,
+      "end": 22.59,
+      "char": "proog",
+      "text": "Tu… cioè, noi. / Qui dentro possiamo morire.",
+      "original": "You… I mean, we. We could easily die out here."
+    },
+    {
+      "id": "l07",
+      "start": 22.61,
+      "end": 27.62,
+      "char": "proog",
+      "text": "Ascolta… // ascolta i suoni della macchina.",
+      "original": "Listen… Listen to the sounds of the machine.",
+      "dir": "Si calma ascoltandola. È quasi amore."
+    },
+    {
+      "id": "l08",
+      "start": 31.2,
+      "end": 32.5,
+      "char": "proog",
+      "text": "Ascolta il tuo respiro.",
+      "original": "Listen to your breathing."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

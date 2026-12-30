@@ -1,0 +1,125 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sprite-folletti",
+  "title": "Sprite Fright, i folletti",
+  "summary": "Dal bosco spuntano i folletti: educati, premurosi, con la tisana pronta. Troppo gentili per essere veri.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Sprite Fright",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 42.2,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sprite Fright (2021), regia di Matthew Luhn e Hjalti Hjalmarsson, © Blender Studio, studio.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+  "characters": [
+    {
+      "id": "folletto",
+      "name": "Folletto",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "ellie",
+      "name": "Ellie",
+      "color": "#8A4FA8"
+    },
+    {
+      "id": "rex",
+      "name": "Rex",
+      "color": "#A86A12"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.65,
+      "end": 2.69,
+      "char": "folletto",
+      "text": "Salute a voi.",
+      "original": "Greetings.",
+      "dir": "Un nonnino delle fiabe."
+    },
+    {
+      "id": "l02",
+      "start": 2.71,
+      "end": 4.19,
+      "char": "folletto",
+      "text": "Benvenuti, amici.",
+      "original": "Welcome, friends."
+    },
+    {
+      "id": "l03",
+      "start": 4.21,
+      "end": 6.45,
+      "char": "folletto",
+      "text": "Scendo subito.",
+      "original": "I'll be right down."
+    },
+    {
+      "id": "l04",
+      "start": 11.48,
+      "end": 13.99,
+      "char": "folletto",
+      "text": "Gradite una tisana alla menta?",
+      "original": "Could I interest you in some peppermint tea?"
+    },
+    {
+      "id": "l05",
+      "start": 14.01,
+      "end": 15.89,
+      "char": "ellie",
+      "text": "Ma… che cosa siete?",
+      "original": "What are you guys?",
+      "dir": "Meraviglia, non paura."
+    },
+    {
+      "id": "l06",
+      "start": 15.91,
+      "end": 19.59,
+      "char": "folletto",
+      "text": "Siamo folletti. / Folleggiamo l’equilibrio del bosco.",
+      "original": "We are sprites. We sprite balance to the forest."
+    },
+    {
+      "id": "l07",
+      "start": 19.61,
+      "end": 25.38,
+      "char": "folletto",
+      "text": "Ci prendiamo cura degli animali, delle piante, / degli uccelli, del muschio…",
+      "original": "We take care of the animals, plants, birds, moss…"
+    },
+    {
+      "id": "l08",
+      "start": 31.35,
+      "end": 36.69,
+      "char": "rex",
+      "text": "Ehi, ehm, capo funghetto, / va bene se stanotte ci accampiamo qui?",
+      "original": "Hey, uh, little mushroom geezer, you cool with us camping here for the night?"
+    },
+    {
+      "id": "l09",
+      "start": 36.71,
+      "end": 41.25,
+      "char": "folletto",
+      "text": "Ma certo. / Un amico del bosco è un amico dei folletti.",
+      "original": "Absolutely. A friend of the forest is a friend of the sprites.",
+      "dir": "Dolcissimo. Ricordati che non è una promessa, è una condizione."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

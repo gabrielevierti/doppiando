@@ -1,0 +1,153 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "cosmo-incontro",
+  "title": "Cosmos Laundromat, l’incontro",
+  "summary": "Una pecora con pensieri cupi e uno sconosciuto dal sorriso di venditore. Due voci lontanissime che si studiano.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Cosmos Laundromat",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 51,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Cosmos Laundromat: First Cycle (2015), regia di Mathieu Auvray, © Blender Foundation, gooseberry.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+  "characters": [
+    {
+      "id": "victor",
+      "name": "Victor",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "franck",
+      "name": "Franck",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.55,
+      "end": 4.49,
+      "char": "victor",
+      "text": "Mi scusi? // Mi scusi, signore?",
+      "original": "Excuse me? Excuse me, sir?",
+      "dir": "Da rappresentante alla porta."
+    },
+    {
+      "id": "l02",
+      "start": 4.55,
+      "end": 7.2,
+      "char": "victor",
+      "text": "Permette?",
+      "original": "Excuse me?"
+    },
+    {
+      "id": "l03",
+      "start": 7.55,
+      "end": 10.58,
+      "char": "franck",
+      "text": "Oh, ma dai.",
+      "original": "Oh, come on.",
+      "dir": "Esasperato, stanco del mondo."
+    },
+    {
+      "id": "l04",
+      "start": 11.41,
+      "end": 13.04,
+      "char": "victor",
+      "text": "Ha un minuto, signore?",
+      "original": "Do you have a moment, sir?"
+    },
+    {
+      "id": "l05",
+      "start": 13.06,
+      "end": 15.99,
+      "char": "franck",
+      "text": "Sarei nel bel mezzo di una cosa.",
+      "original": "I'm kind of in the middle of something here."
+    },
+    {
+      "id": "l06",
+      "start": 16.01,
+      "end": 18.04,
+      "char": "victor",
+      "text": "Sì? Grazie.",
+      "original": "Yes? Thank you.",
+      "dir": "Ha deciso che era un sì."
+    },
+    {
+      "id": "l07",
+      "start": 18.06,
+      "end": 20.65,
+      "char": "victor",
+      "text": "Ho fatto molta strada per te, Franck.",
+      "original": "I've come a long way for you, Franck."
+    },
+    {
+      "id": "l08",
+      "start": 30.4,
+      "end": 31.14,
+      "char": "victor",
+      "text": "Mi chiamo Victor.",
+      "original": "My name is Victor."
+    },
+    {
+      "id": "l09",
+      "start": 33.5,
+      "end": 33.82,
+      "char": "franck",
+      "text": "Ciao.",
+      "original": "Hi."
+    },
+    {
+      "id": "l10",
+      "start": 36,
+      "end": 36.6,
+      "char": "victor",
+      "text": "E tu sei…",
+      "original": "And you are…"
+    },
+    {
+      "id": "l11",
+      "start": 38.85,
+      "end": 39.99,
+      "char": "victor",
+      "text": "Tu sei Franck.",
+      "original": "You are Franck."
+    },
+    {
+      "id": "l12",
+      "start": 41.49,
+      "end": 44.62,
+      "char": "victor",
+      "text": "E sei molto più di una pecora, vero?",
+      "original": "You are so much more than just a sheep, aren't you?",
+      "dir": "Qui comincia a vendere."
+    },
+    {
+      "id": "l13",
+      "start": 45.71,
+      "end": 49.5,
+      "char": "franck",
+      "text": "Ah sì? E tu che ne sai?",
+      "original": "Oh yeah? How would you know?"
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

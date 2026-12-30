@@ -1,0 +1,143 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "cosmo-prodotto",
+  "title": "Cosmos Laundromat, l’offerta",
+  "summary": "La televendita più strana del mondo: Victor propone a una pecora tutte le vite che ha sempre sognato, in un comodo apparecchio.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Cosmos Laundromat",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 47,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Cosmos Laundromat: First Cycle (2015), regia di Mathieu Auvray, © Blender Foundation, gooseberry.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+  "characters": [
+    {
+      "id": "victor",
+      "name": "Victor",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "franck",
+      "name": "Franck",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.96,
+      "end": 3.65,
+      "char": "victor",
+      "text": "Lo sapevo. // Lo sapevo!",
+      "original": "I knew it. I knew it."
+    },
+    {
+      "id": "l02",
+      "start": 5.77,
+      "end": 8.24,
+      "char": "victor",
+      "text": "Non te ne pentirai.",
+      "original": "You will not regret this."
+    },
+    {
+      "id": "l03",
+      "start": 8.26,
+      "end": 10.06,
+      "char": "victor",
+      "text": "Le avventure che vivrai,",
+      "original": "The adventures you will have,",
+      "dir": "Costruisci la salita, una promessa alla volta."
+    },
+    {
+      "id": "l04",
+      "start": 11.26,
+      "end": 13.48,
+      "char": "victor",
+      "text": "tutte le vite che hai sempre voluto,",
+      "original": "all the lives you've ever wanted,"
+    },
+    {
+      "id": "l05",
+      "start": 15,
+      "end": 17.14,
+      "char": "victor",
+      "text": "tutto quello che ti è mancato!",
+      "original": "all you've been missing."
+    },
+    {
+      "id": "l06",
+      "start": 17.23,
+      "end": 22.09,
+      "char": "victor",
+      "text": "Ecco. / Il miglior prodotto della casa.",
+      "original": "Here. This is the best product we have in store."
+    },
+    {
+      "id": "l07",
+      "start": 22.6,
+      "end": 25.44,
+      "char": "victor",
+      "text": "Centrifuga variabile, asciugatura eccellente,",
+      "original": "Variable spin speed, excellent tumble performance,",
+      "dir": "Dal profeta al venditore di lavatrici, senza gradini."
+    },
+    {
+      "id": "l08",
+      "start": 25.46,
+      "end": 28.69,
+      "char": "victor",
+      "text": "in un unico… / pratico… / apparecchio. Pulitissimo!",
+      "original": "in one... handy... device. Squeaky clean!"
+    },
+    {
+      "id": "l09",
+      "start": 32.62,
+      "end": 35.82,
+      "char": "franck",
+      "text": "Be’, speriamo che ne valga la pena.",
+      "original": "Well, this... this better be good."
+    },
+    {
+      "id": "l10",
+      "start": 36.66,
+      "end": 39.32,
+      "char": "franck",
+      "text": "Ci ho messo una vita ad annodare quella corda.",
+      "original": "Took me ages to tie that rope."
+    },
+    {
+      "id": "l11",
+      "start": 40.42,
+      "end": 42.79,
+      "char": "franck",
+      "text": "Con questi maledetti zoccoli.",
+      "original": "With my fucking hooves."
+    },
+    {
+      "id": "l12",
+      "start": 42.84,
+      "end": 46.8,
+      "char": "victor",
+      "text": "Non ti serviranno più, gli zoccoli. / Basta con le cose da pecora.",
+      "original": "No more need for hooves. No more sheepy business."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

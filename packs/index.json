@@ -748,5 +748,113 @@
     "license": "CC BY 4.0",
     "poster": "packs/sprite-lumaca/poster.jpg",
     "summary": "Cinque ragazzi in gita nel bosco: una ama la natura, gli altri no. Commedia inglese a ritmo di cartone, un personaggio diverso ogni riga."
+  },
+  {
+    "id": "sprite-folletti",
+    "path": "packs/sprite-folletti/",
+    "title": "Sprite Fright, i folletti",
+    "film": "Sprite Fright",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "base",
+    "duration": 42.2,
+    "lines": 9,
+    "characters": [
+      "Folletto",
+      "Ellie",
+      "Rex"
+    ],
+    "license": "CC BY 4.0",
+    "poster": "packs/sprite-folletti/poster.jpg",
+    "summary": "Dal bosco spuntano i folletti: educati, premurosi, con la tisana pronta. Troppo gentili per essere veri."
+  },
+  {
+    "id": "sprite-vendetta",
+    "path": "packs/sprite-vendetta/",
+    "title": "Sprite Fright, la vendetta",
+    "film": "Sprite Fright",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "intermedio",
+    "duration": 61.5,
+    "lines": 6,
+    "characters": [
+      "Folletto"
+    ],
+    "license": "CC BY 4.0",
+    "poster": "packs/sprite-vendetta/poster.jpg",
+    "summary": "Lo stesso folletto di prima, adesso arrabbiato. La voce resta carina: è quello che dice a non esserlo più."
+  },
+  {
+    "id": "cosmo-incontro",
+    "path": "packs/cosmo-incontro/",
+    "title": "Cosmos Laundromat, l’incontro",
+    "film": "Cosmos Laundromat",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "base",
+    "duration": 51,
+    "lines": 13,
+    "characters": [
+      "Victor",
+      "Franck"
+    ],
+    "license": "CC BY-SA 3.0",
+    "poster": "packs/cosmo-incontro/poster.jpg",
+    "summary": "Una pecora con pensieri cupi e uno sconosciuto dal sorriso di venditore. Due voci lontanissime che si studiano."
+  },
+  {
+    "id": "cosmo-lupo",
+    "path": "packs/cosmo-lupo/",
+    "title": "Cosmos Laundromat, lupo solitario",
+    "film": "Cosmos Laundromat",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "intermedio",
+    "duration": 48.6,
+    "lines": 13,
+    "characters": [
+      "Victor",
+      "Franck"
+    ],
+    "license": "CC BY-SA 3.0",
+    "poster": "packs/cosmo-lupo/poster.jpg",
+    "summary": "Victor filosofeggia, Franck vuole solo essere lasciato in pace. Un dialogo dove i silenzi parlano quanto le battute."
+  },
+  {
+    "id": "cosmo-prodotto",
+    "path": "packs/cosmo-prodotto/",
+    "title": "Cosmos Laundromat, l’offerta",
+    "film": "Cosmos Laundromat",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "intermedio",
+    "duration": 47,
+    "lines": 12,
+    "characters": [
+      "Victor",
+      "Franck"
+    ],
+    "license": "CC BY-SA 3.0",
+    "poster": "packs/cosmo-prodotto/poster.jpg",
+    "summary": "La televendita più strana del mondo: Victor propone a una pecora tutte le vite che ha sempre sognato, in un comodo apparecchio."
+  },
+  {
+    "id": "elefanti-telefono",
+    "path": "packs/elefanti-telefono/",
+    "title": "Elephants Dream, impara ad ascoltare",
+    "film": "Elephants Dream",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "base",
+    "duration": 34.3,
+    "lines": 8,
+    "characters": [
+      "Proog",
+      "Emo"
+    ],
+    "license": "CC BY 2.5",
+    "poster": "packs/elefanti-telefono/poster.jpg",
+    "summary": "Un vecchio guida un ragazzo dentro una macchina infinita. Proog spiega con tono da maestro, ma ha paura."
   }
 ]

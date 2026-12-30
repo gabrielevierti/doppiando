@@ -1,0 +1,151 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "cosmo-lupo",
+  "title": "Cosmos Laundromat, lupo solitario",
+  "summary": "Victor filosofeggia, Franck vuole solo essere lasciato in pace. Un dialogo dove i silenzi parlano quanto le battute.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Cosmos Laundromat",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 48.6,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Cosmos Laundromat: First Cycle (2015), regia di Mathieu Auvray, © Blender Foundation, gooseberry.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm",
+  "characters": [
+    {
+      "id": "victor",
+      "name": "Victor",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "franck",
+      "name": "Franck",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.39,
+      "end": 3.63,
+      "char": "victor",
+      "text": "Ma guardati. / Tu sei un avventuriero, Franck.",
+      "original": "Look at you. You're an adventurer, Franck."
+    },
+    {
+      "id": "l02",
+      "start": 4.96,
+      "end": 7.71,
+      "char": "victor",
+      "text": "Come me, sei… / un lupo solitario.",
+      "original": "Just like me, you're... a lone wolf."
+    },
+    {
+      "id": "l03",
+      "start": 9.64,
+      "end": 12.71,
+      "char": "victor",
+      "text": "Dimmi, / si sceglie di essere soli?",
+      "original": "Tell me, does one choose to be alone?",
+      "dir": "Finta profondità. Ci crede quasi."
+    },
+    {
+      "id": "l04",
+      "start": 13.98,
+      "end": 16.14,
+      "char": "victor",
+      "text": "No, non si sceglie.",
+      "original": "No, one doesn't."
+    },
+    {
+      "id": "l05",
+      "start": 16.18,
+      "end": 18.06,
+      "char": "victor",
+      "text": "Non si sceglie nemmeno di essere un lupo.",
+      "original": "One doesn't even choose to be a wolf."
+    },
+    {
+      "id": "l06",
+      "start": 20.98,
+      "end": 21.53,
+      "char": "victor",
+      "text": "O invece sì?",
+      "original": "Or does one?"
+    },
+    {
+      "id": "l07",
+      "start": 26.39,
+      "end": 29.79,
+      "char": "franck",
+      "text": "Senta, signor… ehm… Hector…",
+      "original": "Well, mister, err… Hector…"
+    },
+    {
+      "id": "l08",
+      "start": 29.81,
+      "end": 30.94,
+      "char": "victor",
+      "text": "Victor, Victor.",
+      "original": "Victor, Victor."
+    },
+    {
+      "id": "l09",
+      "start": 30.96,
+      "end": 32.84,
+      "char": "franck",
+      "text": "Non so di cosa stia parlando,",
+      "original": "I don't know what you're on about,"
+    },
+    {
+      "id": "l10",
+      "start": 32.86,
+      "end": 36.64,
+      "char": "franck",
+      "text": "io sono solo una pecora / che si fa gli affari suoi.",
+      "original": "but I'm just a sheep minding its own business."
+    },
+    {
+      "id": "l11",
+      "start": 36.66,
+      "end": 39.69,
+      "char": "franck",
+      "text": "E le consiglio di fare altrettanto.",
+      "original": "And I suggest you do the same.",
+      "dir": "Chiude la conversazione. Crede lui."
+    },
+    {
+      "id": "l12",
+      "start": 40.42,
+      "end": 45.54,
+      "char": "victor",
+      "text": "No. No, no, no, Franck, aspetta, aspetta. / Non è così che si fa.",
+      "original": "No. No, no, no, Franck. Wait, wait, wait. This is not... the way."
+    },
+    {
+      "id": "l13",
+      "start": 45.56,
+      "end": 48.28,
+      "char": "victor",
+      "text": "Dammi un minuto / del tuo tempo prezioso.",
+      "original": "Just give me one minute of your precious time."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

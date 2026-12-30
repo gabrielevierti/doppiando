@@ -1,0 +1,90 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sprite-vendetta",
+  "title": "Sprite Fright, la vendetta",
+  "summary": "Lo stesso folletto di prima, adesso arrabbiato. La voce resta carina: è quello che dice a non esserlo più.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Sprite Fright",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 61.5,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sprite Fright (2021), regia di Matthew Luhn e Hjalti Hjalmarsson, © Blender Studio, studio.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+  "characters": [
+    {
+      "id": "folletto",
+      "name": "Folletto",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.9,
+      "end": 2.99,
+      "char": "folletto",
+      "text": "Eh no, no, no.",
+      "original": "Nuh-uh-uh.",
+      "dir": "Come a un bambino con le mani nella marmellata."
+    },
+    {
+      "id": "l02",
+      "start": 3.01,
+      "end": 7.79,
+      "char": "folletto",
+      "text": "Quei teppisti usavano il mondo / come la loro pattumiera!",
+      "original": "Those punks treated the world as their own personal rubbish bin."
+    },
+    {
+      "id": "l03",
+      "start": 7.81,
+      "end": 10.09,
+      "char": "folletto",
+      "text": "E tu li hai liberati!",
+      "original": "And you set them free!"
+    },
+    {
+      "id": "l04",
+      "start": 10.11,
+      "end": 13,
+      "char": "folletto",
+      "text": "Ora farai la loro fine!",
+      "original": "Now you'll join them!"
+    },
+    {
+      "id": "l05",
+      "start": 49.95,
+      "end": 53.75,
+      "char": "folletto",
+      "text": "Questa te la concedo, fratello uccello!",
+      "original": "I'll give you that one, brother bird!"
+    },
+    {
+      "id": "l06",
+      "start": 54.54,
+      "end": 60.6,
+      "char": "folletto",
+      "text": "Bene, folletti: bruciamo i corpi / e poi una bella tisana alla menta.",
+      "original": "Alright, sprites, let's burn the bodies and have some peppermint tea.",
+      "dir": "Tutto in un fiato, stessa allegria per le due cose."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}
