@@ -1,0 +1,193 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "bottega-dentista",
+  "title": "Il paziente felice",
+  "summary": "Un giovane Jack Nicholson adora il dentista. Il dentista vero è morto e al suo posto c’è Seymour, terrorizzato.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "La piccola bottega degli orrori",
+  "kind": "attori",
+  "genere": "commedia",
+  "duration": 79.1,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "The Little Shop of Horrors (1960), regia di Roger Corman. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_%281960%29_by_Roger_Corman.webm",
+  "characters": [
+    {
+      "id": "wilbur",
+      "name": "Wilbur Force",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "seymour",
+      "name": "Seymour",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.37,
+      "end": 10.2,
+      "char": "wilbur",
+      "text": "Il paziente venne da me con un grosso buco nell’addome, / provocato dall’attizzatoio della moglie.",
+      "original": "The patient came to me with a large hole in his abdomen, caused by a fire poker used on him by his wife.",
+      "dir": "Legge una rivista, estasiato."
+    },
+    {
+      "id": "l02",
+      "start": 10.35,
+      "end": 14.03,
+      "char": "wilbur",
+      "text": "Era quasi dissanguato / ed era subentrata la cancrena.",
+      "original": "He almost bled to death and gangrene had set in."
+    },
+    {
+      "id": "l03",
+      "start": 14.29,
+      "end": 18.64,
+      "char": "wilbur",
+      "text": "Non mi dava grandi speranze. / C’erano altre complicazioni.",
+      "original": "It didn't give me much of a chance. There were other complications."
+    },
+    {
+      "id": "l04",
+      "start": 18.66,
+      "end": 25.94,
+      "char": "wilbur",
+      "text": "L’uomo aveva il cancro, la tubercolosi, la lebbra… / e un po’ d’influenza.",
+      "original": "The man had cancer, tuberculosis, leprosy and a touch of the grippe.",
+      "dir": "L’elenco sale, l’ultima voce è un petalo."
+    },
+    {
+      "id": "l05",
+      "start": 26.05,
+      "end": 28.34,
+      "char": "wilbur",
+      "text": "Decisi di operare.",
+      "original": "I decided to operate."
+    },
+    {
+      "id": "l06",
+      "start": 28.36,
+      "end": 32.24,
+      "char": "seymour",
+      "text": "Il… il paziente è appena uscito. / Può… può accomodarsi.",
+      "original": "My... my patient just left. You cou... you could come in now.",
+      "dir": "Balbetta: ha un cadavere di là."
+    },
+    {
+      "id": "l07",
+      "start": 32.26,
+      "end": 34.3,
+      "char": "wilbur",
+      "text": "Oh, evviva!",
+      "original": "Oh goodie."
+    },
+    {
+      "id": "l08",
+      "start": 36.32,
+      "end": 37.94,
+      "char": "wilbur",
+      "text": "Non l’ho visto uscire.",
+      "original": "I didn't see the other man leave."
+    },
+    {
+      "id": "l09",
+      "start": 37.96,
+      "end": 40.32,
+      "char": "seymour",
+      "text": "Be’… // è passato dal retro.",
+      "original": "Well... he went out the back door."
+    },
+    {
+      "id": "l10",
+      "start": 44.48,
+      "end": 50.39,
+      "char": "wilbur",
+      "text": "Sa, a quasi nessuno piace andare dal dentista… / a me invece piace, a lei no?",
+      "original": "You know, most people don't like to go to the dentist, but I rather enjoy it myself, don't you?"
+    },
+    {
+      "id": "l11",
+      "start": 50.41,
+      "end": 54.47,
+      "char": "wilbur",
+      "text": "Insomma, c’è… / c’è un vero senso di crescita, di… di…",
+      "original": "I mean there is such... there is a real feeling of growth, of... of..."
+    },
+    {
+      "id": "l12",
+      "start": 56.05,
+      "end": 59.49,
+      "char": "wilbur",
+      "text": "…di progresso, / quando il vecchio trapano entra…",
+      "original": "...progress when that old drill goes in..."
+    },
+    {
+      "id": "l13",
+      "start": 59.51,
+      "end": 63.59,
+      "char": "wilbur",
+      "text": "Non c’è posto al mondo / dove preferirei stare, lei no?",
+      "original": "and I'd almost rather go to the dentist than anywhere, wouldn't you?"
+    },
+    {
+      "id": "l14",
+      "start": 63.61,
+      "end": 64.15,
+      "char": "seymour",
+      "text": "Sì…",
+      "original": "Yeah."
+    },
+    {
+      "id": "l15",
+      "start": 65.6,
+      "end": 69.2,
+      "char": "wilbur",
+      "text": "Niente anestesia, eh. / Ottunde i sensi.",
+      "original": "Now, no Novocaine. It dulls the senses."
+    },
+    {
+      "id": "l16",
+      "start": 69.35,
+      "end": 72.19,
+      "char": "seymour",
+      "text": "Farà più male a lei che a me.",
+      "original": "This is gonna hurt you more than it is me."
+    },
+    {
+      "id": "l17",
+      "start": 72.21,
+      "end": 74.9,
+      "char": "wilbur",
+      "text": "Oh, che bello, che bello, ci siamo!",
+      "original": "Oh, goodie goodie, here it comes."
+    },
+    {
+      "id": "l18",
+      "start": 75.35,
+      "end": 77.8,
+      "char": "wilbur",
+      "text": "Aaah!",
+      "original": "Argh!",
+      "dir": "Un urlo di gioia. Fiato, non gola."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

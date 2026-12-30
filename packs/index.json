@@ -318,5 +318,111 @@
     "license": "Pubblico dominio",
     "poster": "packs/notte-sceriffo/poster.jpg",
     "summary": "Un cronista serissimo, uno sceriffo che parla di zombi come di un’invasione di cavallette. Tempi da telegiornale."
+  },
+  {
+    "id": "venerdi-licenza",
+    "path": "packs/venerdi-licenza/",
+    "title": "Non sei più il mio capo",
+    "film": "La signora del venerdì",
+    "kind": "attori",
+    "genere": "commedia",
+    "level": "avanzato",
+    "duration": 49,
+    "lines": 20,
+    "characters": [
+      "Hildy",
+      "Walter"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/venerdi-licenza/poster.jpg",
+    "summary": "La commedia più veloce di Hollywood. Hildy si licenzia dall’ex marito e lui non la lascia finire: battute a raffica, zero pause."
+  },
+  {
+    "id": "venerdi-anello",
+    "path": "packs/venerdi-anello/",
+    "title": "È un anello di fidanzamento",
+    "film": "La signora del venerdì",
+    "kind": "attori",
+    "genere": "commedia",
+    "level": "intermedio",
+    "duration": 37.8,
+    "lines": 15,
+    "characters": [
+      "Hildy",
+      "Walter"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/venerdi-anello/poster.jpg",
+    "summary": "Hildy mostra l’anello, e per una volta Walter resta senza parole. Per tre secondi."
+  },
+  {
+    "id": "bottega-apertura",
+    "path": "packs/bottega-apertura/",
+    "title": "Skid Row, la mia zona",
+    "film": "La piccola bottega degli orrori",
+    "kind": "attori",
+    "genere": "commedia",
+    "level": "base",
+    "duration": 20.5,
+    "lines": 5,
+    "characters": [
+      "Sergente Fink"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/bottega-apertura/poster.jpg",
+    "summary": "La voce fuori campo di un poliziotto che si prende molto sul serio. Una parodia del noir: asciutta, stanca, impassibile."
+  },
+  {
+    "id": "bottega-tonico",
+    "path": "packs/bottega-tonico/",
+    "title": "Il tonico della mamma",
+    "film": "La piccola bottega degli orrori",
+    "kind": "attori",
+    "genere": "commedia",
+    "level": "intermedio",
+    "duration": 50,
+    "lines": 10,
+    "characters": [
+      "Winifred",
+      "Seymour"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/bottega-tonico/poster.jpg",
+    "summary": "La madre ipocondriaca di Seymour scopre un tonico miracoloso. Alcol: novantotto per cento."
+  },
+  {
+    "id": "bottega-dentista",
+    "path": "packs/bottega-dentista/",
+    "title": "Il paziente felice",
+    "film": "La piccola bottega degli orrori",
+    "kind": "attori",
+    "genere": "commedia",
+    "level": "avanzato",
+    "duration": 79.1,
+    "lines": 18,
+    "characters": [
+      "Wilbur Force",
+      "Seymour"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/bottega-dentista/poster.jpg",
+    "summary": "Un giovane Jack Nicholson adora il dentista. Il dentista vero è morto e al suo posto c’è Seymour, terrorizzato."
+  },
+  {
+    "id": "plan9-profezia",
+    "path": "packs/plan9-profezia/",
+    "title": "Saluti, amici miei",
+    "film": "Plan 9 from Outer Space",
+    "kind": "attori",
+    "genere": "fantascienza",
+    "level": "intermedio",
+    "duration": 66,
+    "lines": 8,
+    "characters": [
+      "Criswell"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/plan9-profezia/poster.jpg",
+    "summary": "Il prologo più delirante della fantascienza. Un veggente parla del futuro, che sarà nel futuro. Va detto come se fosse Shakespeare."
   }
 ]

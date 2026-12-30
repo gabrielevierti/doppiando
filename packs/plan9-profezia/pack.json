@@ -1,0 +1,107 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "plan9-profezia",
+  "title": "Saluti, amici miei",
+  "summary": "Il prologo più delirante della fantascienza. Un veggente parla del futuro, che sarà nel futuro. Va detto come se fosse Shakespeare.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Plan 9 from Outer Space",
+  "kind": "attori",
+  "genere": "fantascienza",
+  "duration": 66,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Plan 9 from Outer Space (1959), regia di Edward D. Wood Jr.. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Plan_9_from_Outer_Space_%281959_film%29.webm",
+  "characters": [
+    {
+      "id": "criswell",
+      "name": "Criswell",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.22,
+      "end": 10.69,
+      "char": "criswell",
+      "text": "Saluti, amici miei. // Il futuro ci interessa tutti, / perché è lì che io e voi passeremo il resto della nostra vita.",
+      "original": "Greetings, my friend. We are all interested in the future, for that is where you and I are going to spend the rest of our lives.",
+      "dir": "Solenne. Mai strizzare l’occhio."
+    },
+    {
+      "id": "l02",
+      "start": 10.74,
+      "end": 16.79,
+      "char": "criswell",
+      "text": "E ricordate, amici, / eventi futuri come questi vi toccheranno nel futuro.",
+      "original": "And remember my friend, future events such as these will affect you in the future."
+    },
+    {
+      "id": "l03",
+      "start": 17.88,
+      "end": 22.84,
+      "char": "criswell",
+      "text": "A voi interessa / l’ignoto… / il misterioso… / l’inspiegabile.",
+      "original": "You are interested in the unknown, the mysterious, the unexplainable.",
+      "dir": "Tre gradini, uno più alto dell’altro."
+    },
+    {
+      "id": "l04",
+      "start": 22.86,
+      "end": 33.04,
+      "char": "criswell",
+      "text": "Per questo siete qui. // E adesso, per la prima volta, / vi porteremo la storia completa / di ciò che accadde in quel giorno fatale.",
+      "original": "That is why you are here. And now, for the first time, we are bringing to you the full story of what happened on that fateful day."
+    },
+    {
+      "id": "l05",
+      "start": 33.31,
+      "end": 41.29,
+      "char": "criswell",
+      "text": "Vi daremo tutte le prove, / basate solo sulle testimonianze segrete / delle anime infelici che sopravvissero",
+      "original": "We are giving you all the evidence, based only on the secret testimonies of the miserable souls who survived"
+    },
+    {
+      "id": "l06",
+      "start": 41.31,
+      "end": 49.34,
+      "char": "criswell",
+      "text": "a questa prova terrificante. / I fatti. I luoghi. // Amici, non possiamo più tenerlo segreto!",
+      "original": "this terrifying ordeal. The incidents, the places, my friend we cannot keep this a secret any longer."
+    },
+    {
+      "id": "l07",
+      "start": 49.63,
+      "end": 55.13,
+      "char": "criswell",
+      "text": "Puniamo i colpevoli, / premiamo gli innocenti.",
+      "original": "Let us punish the guilty, let us reward the innocent."
+    },
+    {
+      "id": "l08",
+      "start": 56.27,
+      "end": 63.3,
+      "char": "criswell",
+      "text": "Amici… // reggerà il vostro cuore alla verità sconvolgente / sui predatori di tombe venuti dallo spazio?",
+      "original": "My friend, can your heart stand the shocking facts about grave robbers from outer space?",
+      "dir": "Tieni il fiato per l’ultima parola: è la sola che conta."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

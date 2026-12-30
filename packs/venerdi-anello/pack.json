@@ -1,0 +1,167 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "venerdi-anello",
+  "title": "È un anello di fidanzamento",
+  "summary": "Hildy mostra l’anello, e per una volta Walter resta senza parole. Per tre secondi.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "La signora del venerdì",
+  "kind": "attori",
+  "genere": "commedia",
+  "duration": 37.8,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "His Girl Friday (1940), regia di Howard Hawks, Columbia Pictures. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_%281940%29.webm",
+  "characters": [
+    {
+      "id": "hildy",
+      "name": "Hildy",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "walter",
+      "name": "Walter",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.45,
+      "end": 3.34,
+      "char": "hildy",
+      "text": "Voglio farti vedere una cosa.",
+      "original": "I want to show you something."
+    },
+    {
+      "id": "l02",
+      "start": 3.36,
+      "end": 3.99,
+      "char": "walter",
+      "text": "Ho da fare.",
+      "original": "I'm busy."
+    },
+    {
+      "id": "l03",
+      "start": 4.01,
+      "end": 5.34,
+      "char": "hildy",
+      "text": "È un anello. Guardalo bene.",
+      "original": "It's a ring. Take a good look."
+    },
+    {
+      "id": "l04",
+      "start": 5.36,
+      "end": 7.28,
+      "char": "hildy",
+      "text": "Lo sai cos’è? È un anello di fidanzamento.",
+      "original": "You know what it is? It's an engagement ring."
+    },
+    {
+      "id": "l05",
+      "start": 10.99,
+      "end": 11.78,
+      "char": "walter",
+      "text": "Di fidanzamento?",
+      "original": "Engagement ring?",
+      "dir": "Il primo colpo che incassa. Lascia il vuoto prima."
+    },
+    {
+      "id": "l06",
+      "start": 13.07,
+      "end": 13.36,
+      "char": "hildy",
+      "text": "Mm-mm.",
+      "original": "Uh-huh."
+    },
+    {
+      "id": "l07",
+      "start": 15.7,
+      "end": 19,
+      "char": "hildy",
+      "text": "Volevo dirtelo subito, / ma hai attaccato coi ricordi.",
+      "original": "I tried to tell you right away, but you would start reminiscing."
+    },
+    {
+      "id": "l08",
+      "start": 20.31,
+      "end": 25.69,
+      "char": "hildy",
+      "text": "Mi sposo, Walter. / E me ne vado il più lontano possibile dai giornali.",
+      "original": "I'm getting married, Walter, and I'm also getting as far away from the newspaper business as I can get.",
+      "dir": "Leggera, quasi felice: se l’è preparata."
+    },
+    {
+      "id": "l09",
+      "start": 25.71,
+      "end": 26.54,
+      "char": "walter",
+      "text": "Cosa?",
+      "original": "What?"
+    },
+    {
+      "id": "l10",
+      "start": 26.65,
+      "end": 28.44,
+      "char": "hildy",
+      "text": "(RIDE) Ho chiuso.",
+      "original": "I am through."
+    },
+    {
+      "id": "l11",
+      "start": 28.46,
+      "end": 30.84,
+      "char": "walter",
+      "text": "Sposati quanto ti pare, / ma il giornalismo non lo lasci.",
+      "original": "Get married all you want, but you can't quit the newspaper business."
+    },
+    {
+      "id": "l12",
+      "start": 30.86,
+      "end": 31.79,
+      "char": "hildy",
+      "text": "E perché no?",
+      "original": "Oh, why not?"
+    },
+    {
+      "id": "l13",
+      "start": 31.81,
+      "end": 33.99,
+      "char": "walter",
+      "text": "Perché so cosa vorrebbe dire per te.",
+      "original": "I know what quitting would mean to you."
+    },
+    {
+      "id": "l14",
+      "start": 34.01,
+      "end": 34.99,
+      "char": "hildy",
+      "text": "E cosa?",
+      "original": "What would it mean?"
+    },
+    {
+      "id": "l15",
+      "start": 35.01,
+      "end": 36.8,
+      "char": "walter",
+      "text": "Ne moriresti!",
+      "original": "It would kill you!"
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

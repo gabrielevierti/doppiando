@@ -1,0 +1,87 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "bottega-apertura",
+  "title": "Skid Row, la mia zona",
+  "summary": "La voce fuori campo di un poliziotto che si prende molto sul serio. Una parodia del noir: asciutta, stanca, impassibile.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "La piccola bottega degli orrori",
+  "kind": "attori",
+  "genere": "commedia",
+  "duration": 20.5,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "The Little Shop of Horrors (1960), regia di Roger Corman. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_%281960%29_by_Roger_Corman.webm",
+  "characters": [
+    {
+      "id": "fink",
+      "name": "Sergente Fink",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.67,
+      "end": 5.74,
+      "char": "fink",
+      "note": "VO",
+      "text": "Mi chiamo sergente Joe Fink. / Turno di ventiquattr’ore, omicidi.",
+      "original": "My name is Sergeant Joe Fink, working a 24 hour shift on a homicide.",
+      "dir": "Piatto. Più è serio, più fa ridere."
+    },
+    {
+      "id": "l02",
+      "start": 5.78,
+      "end": 7.39,
+      "char": "fink",
+      "note": "VO",
+      "text": "E questa è la mia bottega.",
+      "original": "And this is my workshop."
+    },
+    {
+      "id": "l03",
+      "start": 7.41,
+      "end": 10.94,
+      "char": "fink",
+      "note": "VO",
+      "text": "La parte di città che tutti conoscono / e nessuno vuole vedere.",
+      "original": "The part of town that everybody knows about but that nobody wants to see."
+    },
+    {
+      "id": "l04",
+      "start": 10.96,
+      "end": 16.08,
+      "char": "fink",
+      "note": "VO",
+      "text": "Dove le tragedie sono più profonde, le estasi più sfrenate, / e il crimine più alto che altrove.",
+      "original": "Where the tragedies are deeper, the ecstasies wilder, and the crime rate consistently higher than anywhere else."
+    },
+    {
+      "id": "l05",
+      "start": 16.87,
+      "end": 18.59,
+      "char": "fink",
+      "note": "VO",
+      "text": "Skid Row. // La mia zona.",
+      "original": "Skid Row. My beat.",
+      "dir": "Due parole, due sigarette."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

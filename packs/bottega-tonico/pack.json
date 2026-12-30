@@ -1,0 +1,128 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "bottega-tonico",
+  "title": "Il tonico della mamma",
+  "summary": "La madre ipocondriaca di Seymour scopre un tonico miracoloso. Alcol: novantotto per cento.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "La piccola bottega degli orrori",
+  "kind": "attori",
+  "genere": "commedia",
+  "duration": 50,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "The Little Shop of Horrors (1960), regia di Roger Corman. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_%281960%29_by_Roger_Corman.webm",
+  "characters": [
+    {
+      "id": "mamma",
+      "name": "Winifred",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "seymour",
+      "name": "Seymour",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.75,
+      "end": 5.7,
+      "char": "mamma",
+      "text": "Il celebre tonico del dottor Slurpsaddle!",
+      "original": "Dr. Slurpsaddle's famous tonic.",
+      "dir": "Legge l’etichetta come una poesia."
+    },
+    {
+      "id": "l02",
+      "start": 9.02,
+      "end": 12.89,
+      "char": "mamma",
+      "text": "Per uso interno o esterno, / contro dolori e nevriti…",
+      "original": "To be taken internally or externally for pain and neuritis..."
+    },
+    {
+      "id": "l03",
+      "start": 12.91,
+      "end": 15.51,
+      "char": "mamma",
+      "text": "…nevralgie, mal di testa…",
+      "original": "neuralgia, headaches..."
+    },
+    {
+      "id": "l04",
+      "start": 16.05,
+      "end": 18.55,
+      "char": "mamma",
+      "text": "…se investiti da un camion, / chiamare il medico.",
+      "original": "if hit by a truck, call your physician."
+    },
+    {
+      "id": "l05",
+      "start": 19.3,
+      "end": 23.4,
+      "char": "mamma",
+      "text": "Gradazione alcolica: / novantotto per cento!",
+      "original": "Alcoholic content: 98 percent!",
+      "dir": "Qui si illumina."
+    },
+    {
+      "id": "l06",
+      "start": 24.15,
+      "end": 28.92,
+      "char": "mamma",
+      "text": "Oh, Seymour… / tu non sai quanto bene mi farà.",
+      "original": "Oh, Seymour. You'll never know what it is gonna do for me."
+    },
+    {
+      "id": "l07",
+      "start": 35.76,
+      "end": 41.14,
+      "char": "mamma",
+      "text": "Oh, sento già un’ondata di salute / che mi attraversa tutta!",
+      "original": "Oh, I can feel that surge of warm health going through me already.",
+      "dir": "Ha appena bevuto: la voce si scalda."
+    },
+    {
+      "id": "l08",
+      "start": 41.16,
+      "end": 44.79,
+      "char": "seymour",
+      "text": "Senti, ma’, / prendo la pianta e corro in negozio.",
+      "original": "Look, ma. I gotta get my plant and hurry back to the shop."
+    },
+    {
+      "id": "l09",
+      "start": 44.81,
+      "end": 46.89,
+      "char": "mamma",
+      "text": "Quell’erbaccia che sta in cucina?",
+      "original": "You mean that lousy weed out in the kitchen?"
+    },
+    {
+      "id": "l10",
+      "start": 46.91,
+      "end": 49.84,
+      "char": "seymour",
+      "text": "Sì. Se al signor Mushnick non piace, / mi licenzia.",
+      "original": "Yeah. If Mr. Mushnick doesn't like it, he's gonna fire me."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

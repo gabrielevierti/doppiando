@@ -1,0 +1,208 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "venerdi-licenza",
+  "title": "Non sei più il mio capo",
+  "summary": "La commedia più veloce di Hollywood. Hildy si licenzia dall’ex marito e lui non la lascia finire: battute a raffica, zero pause.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "La signora del venerdì",
+  "kind": "attori",
+  "genere": "commedia",
+  "duration": 49,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "His Girl Friday (1940), regia di Howard Hawks, Columbia Pictures. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_%281940%29.webm",
+  "characters": [
+    {
+      "id": "hildy",
+      "name": "Hildy",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "walter",
+      "name": "Walter",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.57,
+      "end": 5.74,
+      "char": "hildy",
+      "text": "Oh, senti, Walter, non sei più mio marito / e non sei più il mio capo!",
+      "original": "Oh, listen, Walter, you are no longer my husband and no longer my boss."
+    },
+    {
+      "id": "l02",
+      "start": 5.76,
+      "end": 7.19,
+      "char": "hildy",
+      "text": "E non lo sarai mai più.",
+      "original": "And you're not going to be my boss."
+    },
+    {
+      "id": "l03",
+      "start": 7.21,
+      "end": 8.64,
+      "char": "walter",
+      "text": "E che vorrebbe dire?",
+      "original": "What's that supposed to mean?"
+    },
+    {
+      "id": "l04",
+      "start": 8.66,
+      "end": 9.79,
+      "char": "hildy",
+      "text": "Quello che ho detto.",
+      "original": "Just what I say."
+    },
+    {
+      "id": "l05",
+      "start": 9.81,
+      "end": 11.69,
+      "char": "walter",
+      "text": "Non torni al giornale?",
+      "original": "You're not coming back to the paper?"
+    },
+    {
+      "id": "l06",
+      "start": 11.71,
+      "end": 13.74,
+      "char": "hildy",
+      "text": "Bravo, signor Burns, / la prima giusta della giornata.",
+      "original": "You are right, Mr. Burns, for the first time today."
+    },
+    {
+      "id": "l07",
+      "start": 13.76,
+      "end": 15.59,
+      "char": "walter",
+      "text": "Ah! Hai un’offerta migliore?",
+      "original": "Uh-huh. Got a better offer, huh?"
+    },
+    {
+      "id": "l08",
+      "start": 15.61,
+      "end": 17.04,
+      "char": "hildy",
+      "text": "Eccome se ce l’ho!",
+      "original": "You bet I've got a better offer."
+    },
+    {
+      "id": "l09",
+      "start": 17.06,
+      "end": 19.24,
+      "char": "walter",
+      "text": "E allora vai! Vai a lavorare per un altro!",
+      "original": "All right, go on. Take it. Work for somebody else."
+    },
+    {
+      "id": "l10",
+      "start": 19.26,
+      "end": 20.49,
+      "char": "walter",
+      "text": "Ecco la gratitudine!",
+      "original": "That's the gratitude I get!",
+      "dir": "Vittima di professione."
+    },
+    {
+      "id": "l11",
+      "start": 20.51,
+      "end": 21.24,
+      "char": "hildy",
+      "text": "Non recitare.",
+      "original": "Stop hamming."
+    },
+    {
+      "id": "l12",
+      "start": 21.26,
+      "end": 25.74,
+      "char": "walter",
+      "text": "Cos’eri cinque anni fa? / Una studentessa di giornalismo. Una provincialotta col faccino da bambola!",
+      "original": "What were you five years ago? A college girl from a school of journalism. A doll-faced hick!"
+    },
+    {
+      "id": "l13",
+      "start": 25.76,
+      "end": 27.74,
+      "char": "hildy",
+      "text": "Senza il faccino non mi avresti presa.",
+      "original": "You wouldn't take me if I hadn't been doll-faced."
+    },
+    {
+      "id": "l14",
+      "start": 27.76,
+      "end": 31.39,
+      "char": "walter",
+      "text": "Mi sembrava una novità, / una faccia da guardare senza rabbrividire.",
+      "original": "I thought it'd be a novelty, a face around here a man could look at without shuddering."
+    },
+    {
+      "id": "l15",
+      "start": 31.41,
+      "end": 35.64,
+      "char": "walter",
+      "text": "Ho fatto di te una grande cronista, Hildy! / Altrove varresti la metà. Siamo una squadra!",
+      "original": "I made a great reporter out of you, Hildy. But you won't be half as good on any other paper. We're a team!"
+    },
+    {
+      "id": "l16",
+      "start": 35.66,
+      "end": 38.14,
+      "char": "walter",
+      "text": "Tu servi a me, io a te, / e al giornale tutti e due!",
+      "original": "You need me, I need you, the paper needs both of us!"
+    },
+    {
+      "id": "l17",
+      "start": 38.16,
+      "end": 39.19,
+      "char": "hildy",
+      "text": "Aggiudicato!",
+      "original": "Sold, American!",
+      "dir": "Come un battitore d’asta."
+    },
+    {
+      "id": "l18",
+      "start": 39.21,
+      "end": 41.13,
+      "char": "walter",
+      "text": "Va bene, dai, parla.",
+      "original": "Oh, all right, go ahead."
+    },
+    {
+      "id": "l19",
+      "start": 43,
+      "end": 45.77,
+      "char": "hildy",
+      "text": "Il giornale dovrà fare a meno di me. / E anche tu.",
+      "original": "The paper's gonna have to get along without me. So are you.",
+      "dir": "Qui rallenta: è la prima cosa seria che dice."
+    },
+    {
+      "id": "l20",
+      "start": 46.86,
+      "end": 48.6,
+      "char": "hildy",
+      "text": "Non ha funzionato, Walter.",
+      "original": "Just didn't work out, Walter."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}
