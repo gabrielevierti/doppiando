@@ -1,0 +1,120 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "mostro-casa",
+  "title": "Io non ho una casa",
+  "summary": "L’ultimo grande monologo di Bela Lugosi. Uno scienziato in esilio: prima il dolore, poi la follia. Il cambio va costruito.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "La sposa del mostro",
+  "kind": "attori",
+  "genere": "horror",
+  "duration": 68.5,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Bride of the Monster (1955), regia di Edward D. Wood Jr.. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Bride_of_the_Monster_%281955%29.webm",
+  "characters": [
+    {
+      "id": "strowski",
+      "name": "Strowski",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "vornoff",
+      "name": "Vornoff",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.6,
+      "end": 7.35,
+      "char": "strowski",
+      "text": "Vornoff, l’ho cercata ovunque, / dovunque sentissi parlare di mostri.",
+      "original": "Vornoff, I have searched for you everywhere, everywhere I hear stories of monsters."
+    },
+    {
+      "id": "l02",
+      "start": 8.79,
+      "end": 12.55,
+      "char": "strowski",
+      "text": "E ora sono qui. / Mi mandano a riportarla a casa.",
+      "original": "Now, I am here, sent to bring you home."
+    },
+    {
+      "id": "l03",
+      "start": 15.2,
+      "end": 15.59,
+      "char": "vornoff",
+      "text": "Casa?",
+      "original": "Home?",
+      "dir": "Una parola che non usa da vent’anni."
+    },
+    {
+      "id": "l04",
+      "start": 29.94,
+      "end": 31.37,
+      "char": "vornoff",
+      "text": "Io non ho una casa.",
+      "original": "I have no home."
+    },
+    {
+      "id": "l05",
+      "start": 34.2,
+      "end": 42.22,
+      "char": "vornoff",
+      "text": "Braccato… / disprezzato… // ho vissuto come una bestia.",
+      "original": "Hunted, despised, living like an animal,",
+      "dir": "Ogni parola costa. Non correre: le pause sono sue."
+    },
+    {
+      "id": "l06",
+      "start": 43.71,
+      "end": 46.24,
+      "char": "vornoff",
+      "text": "La giungla è la mia casa.",
+      "original": "the jungle is my home."
+    },
+    {
+      "id": "l07",
+      "start": 48.2,
+      "end": 53.03,
+      "char": "vornoff",
+      "text": "Ma io mostrerò al mondo / che posso esserne il padrone.",
+      "original": "But I will show the world that I can be its master.",
+      "dir": "Qui si raddrizza."
+    },
+    {
+      "id": "l08",
+      "start": 55.34,
+      "end": 59.23,
+      "char": "vornoff",
+      "text": "Darò vita a una razza mia, / perfetta.",
+      "original": "I will perfect my own race of people."
+    },
+    {
+      "id": "l09",
+      "start": 60.77,
+      "end": 66.46,
+      "char": "vornoff",
+      "text": "Una razza di superuomini atomici, / che conquisterà il mondo!",
+      "original": "A race of atomic supermen which will conquer the world."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

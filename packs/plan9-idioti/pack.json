@@ -1,0 +1,156 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "plan9-idioti",
+  "title": "Voi terrestri siete idioti",
+  "summary": "Un alieno in raso offeso a morte: è venuto in pace e lo chiamano mostro. Melodramma puro, in un disco volante di compensato.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Plan 9 from Outer Space",
+  "kind": "attori",
+  "genere": "fantascienza",
+  "duration": 56.5,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Plan 9 from Outer Space (1959), regia di Edward D. Wood Jr.. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Plan_9_from_Outer_Space_%281959_film%29.webm",
+  "characters": [
+    {
+      "id": "eros",
+      "name": "Eros",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "jeff",
+      "name": "Jeff",
+      "color": "#8A4FA8"
+    },
+    {
+      "id": "edwards",
+      "name": "Colonnello Edwards",
+      "color": "#A86A12"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.36,
+      "end": 2.14,
+      "char": "eros",
+      "text": "È solo svenuta.",
+      "original": "She's only fainted."
+    },
+    {
+      "id": "l02",
+      "start": 4,
+      "end": 5.79,
+      "char": "jeff",
+      "text": "Mostro!",
+      "original": "You fiend."
+    },
+    {
+      "id": "l03",
+      "start": 5.81,
+      "end": 11.99,
+      "char": "eros",
+      "text": "Io? / Un mostro? // Io sono un soldato del mio pianeta!",
+      "original": "I? A fiend? I am a soldier of our planet.",
+      "dir": "Ferito nell’onore."
+    },
+    {
+      "id": "l04",
+      "start": 13.35,
+      "end": 19.4,
+      "char": "eros",
+      "text": "Io? Un mostro? // Non siamo venuti qui come nemici.",
+      "original": "I? A fiend? We did not come here as enemies."
+    },
+    {
+      "id": "l05",
+      "start": 20.15,
+      "end": 24.61,
+      "char": "eros",
+      "text": "Siamo venuti con intenzioni amichevoli. / Per parlare. / Per chiedervi aiuto.",
+      "original": "We came only with friendly intentions. To talk. To ask your aid."
+    },
+    {
+      "id": "l06",
+      "start": 25.65,
+      "end": 26.26,
+      "char": "edwards",
+      "text": "A noi?",
+      "original": "Our aid?"
+    },
+    {
+      "id": "l07",
+      "start": 27.07,
+      "end": 31.54,
+      "char": "eros",
+      "text": "Sì. / Il vostro aiuto per l’intero universo. / Ma i vostri governi",
+      "original": "Yes. Your aid for the whole universe. But your governments"
+    },
+    {
+      "id": "l08",
+      "start": 31.63,
+      "end": 34.64,
+      "char": "eros",
+      "text": "non hanno voluto nemmeno ammettere che esistiamo!",
+      "original": "of Earth refused even to accept our existence."
+    },
+    {
+      "id": "l09",
+      "start": 34.66,
+      "end": 40.84,
+      "char": "eros",
+      "text": "Ci avete visti, avete sentito i nostri messaggi, / e ancora vi rifiutate di accettarci.",
+      "original": "Even though you've seen us, heard our messages, you still refused to accept us."
+    },
+    {
+      "id": "l10",
+      "start": 41.93,
+      "end": 45.24,
+      "char": "edwards",
+      "text": "Perché vi preme tanto parlare / con i governi della Terra?",
+      "original": "Why is it so important that you want to contact the governments of our Earth?"
+    },
+    {
+      "id": "l11",
+      "start": 45.58,
+      "end": 50.38,
+      "char": "eros",
+      "text": "Per via della morte. // Perché voi terrestri siete tutti idioti!",
+      "original": "Because of death. Because all you of Earth are idiots.",
+      "dir": "Parte grave, finisce isterico."
+    },
+    {
+      "id": "l12",
+      "start": 51.24,
+      "end": 52.99,
+      "char": "jeff",
+      "text": "Ehi, vacci piano, bello.",
+      "original": "Now you just hold on, Buster."
+    },
+    {
+      "id": "l13",
+      "start": 53.01,
+      "end": 55.2,
+      "char": "eros",
+      "text": "No, vacci piano tu!",
+      "original": "No, you hold on."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

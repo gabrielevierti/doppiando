@@ -424,5 +424,113 @@
     "license": "Pubblico dominio",
     "poster": "packs/plan9-profezia/poster.jpg",
     "summary": "Il prologo più delirante della fantascienza. Un veggente parla del futuro, che sarà nel futuro. Va detto come se fosse Shakespeare."
+  },
+  {
+    "id": "plan9-idioti",
+    "path": "packs/plan9-idioti/",
+    "title": "Voi terrestri siete idioti",
+    "film": "Plan 9 from Outer Space",
+    "kind": "attori",
+    "genere": "fantascienza",
+    "level": "intermedio",
+    "duration": 56.5,
+    "lines": 13,
+    "characters": [
+      "Eros",
+      "Jeff",
+      "Colonnello Edwards"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/plan9-idioti/poster.jpg",
+    "summary": "Un alieno in raso offeso a morte: è venuto in pace e lo chiamano mostro. Melodramma puro, in un disco volante di compensato."
+  },
+  {
+    "id": "cyrano-naso",
+    "path": "packs/cyrano-naso/",
+    "title": "Piccolo, il mio naso?",
+    "film": "Cyrano de Bergerac",
+    "kind": "attori",
+    "genere": "dramma",
+    "level": "avanzato",
+    "duration": 44.5,
+    "lines": 8,
+    "characters": [
+      "Cyrano"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/cyrano-naso/poster.jpg",
+    "summary": "Cyrano demolisce un seccatore che ha guardato il suo naso. Una tirata tutta in salita: il fiato va pensato prima di cominciare."
+  },
+  {
+    "id": "cyrano-tirata",
+    "path": "packs/cyrano-tirata/",
+    "title": "La tirata del naso",
+    "film": "Cyrano de Bergerac",
+    "kind": "attori",
+    "genere": "dramma",
+    "level": "avanzato",
+    "duration": 77.1,
+    "lines": 17,
+    "characters": [
+      "Cyrano",
+      "Visconte"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/cyrano-tirata/poster.jpg",
+    "summary": "Il monologo più famoso del teatro francese: venti modi per dire «che nasone». Ogni variazione è una voce diversa."
+  },
+  {
+    "id": "sciarada-megeve",
+    "path": "packs/sciarada-megeve/",
+    "title": "Mi copre la vista",
+    "film": "Sciarada",
+    "kind": "attori",
+    "genere": "commedia",
+    "level": "intermedio",
+    "duration": 46.1,
+    "lines": 24,
+    "characters": [
+      "Regina",
+      "Peter"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/sciarada-megeve/poster.jpg",
+    "summary": "Audrey Hepburn e Cary Grant si conoscono a Megève. Corteggiamento a colpi di fioretto: leggerezza, ritmo, sorriso nella voce."
+  },
+  {
+    "id": "mostro-casa",
+    "path": "packs/mostro-casa/",
+    "title": "Io non ho una casa",
+    "film": "La sposa del mostro",
+    "kind": "attori",
+    "genere": "horror",
+    "level": "avanzato",
+    "duration": 68.5,
+    "lines": 9,
+    "characters": [
+      "Strowski",
+      "Vornoff"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/mostro-casa/poster.jpg",
+    "summary": "L’ultimo grande monologo di Bela Lugosi. Uno scienziato in esilio: prima il dolore, poi la follia. Il cambio va costruito."
+  },
+  {
+    "id": "suddenly-piano",
+    "path": "packs/suddenly-piano/",
+    "title": "Io faccio solo il mio mestiere",
+    "film": "Gangsters in agguato",
+    "kind": "attori",
+    "genere": "thriller",
+    "level": "intermedio",
+    "duration": 68.5,
+    "lines": 20,
+    "characters": [
+      "Johnny",
+      "Sceriffo"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/suddenly-piano/poster.jpg",
+    "summary": "Frank Sinatra è un killer che aspetta il presidente a una finestra. Lo sceriffo prova a farlo dubitare. Tensione tenuta bassissima."
   }
 ]

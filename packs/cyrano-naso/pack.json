@@ -1,0 +1,106 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "cyrano-naso",
+  "title": "Piccolo, il mio naso?",
+  "summary": "Cyrano demolisce un seccatore che ha guardato il suo naso. Una tirata tutta in salita: il fiato va pensato prima di cominciare.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "Cyrano de Bergerac",
+  "kind": "attori",
+  "genere": "dramma",
+  "duration": 44.5,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Cyrano de Bergerac (1950), regia di Michael Gordon, dalla commedia di Edmond Rostand. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Cyrano_de_Bergerac_%281950%29.webm",
+  "characters": [
+    {
+      "id": "cyrano",
+      "name": "Cyrano",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.55,
+      "end": 4.54,
+      "char": "cyrano",
+      "text": "Mi accusate di un’assurdità? / Piccolo, il mio naso?",
+      "original": "You accuse me of absurdity? Small, my nose?"
+    },
+    {
+      "id": "l02",
+      "start": 4.56,
+      "end": 9.29,
+      "char": "cyrano",
+      "text": "Ma è magnifico, il mio naso! / Voi, carlino, pomello, testa di bottone!",
+      "original": "Why magnificent, my nose! You pug, you knob, you button head.",
+      "dir": "Gli insulti si assaporano."
+    },
+    {
+      "id": "l03",
+      "start": 9.31,
+      "end": 13.99,
+      "char": "cyrano",
+      "text": "Sappiate che io di questo naso mi vanto, / perché un gran naso è segno di un grand’uomo:",
+      "original": "Know that I glory in this nose of mine, for a great nose indicates a great man."
+    },
+    {
+      "id": "l04",
+      "start": 14.01,
+      "end": 19.39,
+      "char": "cyrano",
+      "text": "cordiale, cortese, / intelligente, virile, coraggioso.",
+      "original": "Congenial, courteous, intellectual, virile, courageous."
+    },
+    {
+      "id": "l05",
+      "start": 19.45,
+      "end": 28.19,
+      "char": "cyrano",
+      "text": "Mentre quella vostra faccia, / quella piatta, ingloriosa concavità / che la mia mano incontra in cima a voi,",
+      "original": "Whilst that face of yours, that blank, inglorious concavity which my right hand finds on top of you",
+      "dir": "Lo schiaffo cade su «incontra»."
+    },
+    {
+      "id": "l06",
+      "start": 28.21,
+      "end": 33.79,
+      "char": "cyrano",
+      "text": "è priva d’orgoglio, di poesia, / d’anima, di pittoresco,",
+      "original": "is as devoid of pride, of poetry, of soul, of picturesqueness,"
+    },
+    {
+      "id": "l07",
+      "start": 33.81,
+      "end": 38.59,
+      "char": "cyrano",
+      "text": "di contorno, di carattere, / di naso, insomma,",
+      "original": "of contour, of character, of nose, in short,"
+    },
+    {
+      "id": "l08",
+      "start": 38.61,
+      "end": 43.5,
+      "char": "cyrano",
+      "text": "quanto ciò che trova in fondo alla vostra schiena / il mio piede sinistro!",
+      "original": "as that which is at the bottom of that limp spine of yours my left foot."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

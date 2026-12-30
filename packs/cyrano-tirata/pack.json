@@ -1,0 +1,185 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "cyrano-tirata",
+  "title": "La tirata del naso",
+  "summary": "Il monologo più famoso del teatro francese: venti modi per dire «che nasone». Ogni variazione è una voce diversa.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "Cyrano de Bergerac",
+  "kind": "attori",
+  "genere": "dramma",
+  "duration": 77.1,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Cyrano de Bergerac (1950), regia di Michael Gordon, dalla commedia di Edmond Rostand. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Cyrano_de_Bergerac_%281950%29.webm",
+  "characters": [
+    {
+      "id": "cyrano",
+      "name": "Cyrano",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "visconte",
+      "name": "Visconte",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.05,
+      "end": 1.43,
+      "char": "visconte",
+      "text": "Se permettete. / State a guardare.",
+      "original": "If you will allow me. Observe."
+    },
+    {
+      "id": "l02",
+      "start": 4.65,
+      "end": 6.39,
+      "char": "visconte",
+      "text": "Signore.",
+      "original": "Monsieur."
+    },
+    {
+      "id": "l03",
+      "start": 6.45,
+      "end": 10.44,
+      "char": "visconte",
+      "text": "Il vostro naso… // il vostro naso è piuttosto grande.",
+      "original": "Your nose. Your nose is rather large.",
+      "dir": "Ci ha pensato a lungo. Non è un granché."
+    },
+    {
+      "id": "l04",
+      "start": 14.73,
+      "end": 15.69,
+      "char": "cyrano",
+      "text": "Piuttosto?",
+      "original": "Rather?"
+    },
+    {
+      "id": "l05",
+      "start": 15.71,
+      "end": 17.99,
+      "char": "cyrano",
+      "text": "Ah. / Tutto qui?",
+      "original": "Oh, well. Is that all?",
+      "dir": "Deluso, da intenditore."
+    },
+    {
+      "id": "l06",
+      "start": 18.01,
+      "end": 19.29,
+      "char": "visconte",
+      "text": "Be’, certo, voi…",
+      "original": "Well, of course, you-"
+    },
+    {
+      "id": "l07",
+      "start": 19.31,
+      "end": 25.09,
+      "char": "cyrano",
+      "text": "Eh no, giovanotto, è troppo poco! / C’erano mille cose da dire. / Perché sprecare l’occasione?",
+      "original": "Ah, no young sir, you're too simple. Why, you might have said a great many things. Why waste your opportunity?"
+    },
+    {
+      "id": "l08",
+      "start": 25.11,
+      "end": 27.69,
+      "char": "cyrano",
+      "text": "Per esempio, ecco: // aggressivo.",
+      "original": "For example, thus. Aggressive.",
+      "dir": "Annuncia il registro, poi ci entra."
+    },
+    {
+      "id": "l09",
+      "start": 27.71,
+      "end": 31.79,
+      "char": "cyrano",
+      "text": "«Io, signore, con un naso simile, / me lo farei amputare all’istante!»",
+      "original": "I, sir, if that great nose were mine, I'd have it amputated on the spot."
+    },
+    {
+      "id": "l10",
+      "start": 31.81,
+      "end": 37.09,
+      "char": "cyrano",
+      "text": "Pratico. / «Ma come fate a bere? / Vi servirà una coppa su misura.»",
+      "original": "Practical. How do you drink with such a nose? You must have had a cup made especially."
+    },
+    {
+      "id": "l11",
+      "start": 37.11,
+      "end": 40.75,
+      "char": "cyrano",
+      "text": "Descrittivo. / «È una roccia, un picco, un capo.»",
+      "original": "Descriptive. 'Tis a rock, a crag, a cape."
+    },
+    {
+      "id": "l12",
+      "start": 41.87,
+      "end": 44.36,
+      "char": "cyrano",
+      "text": "Un capo? / Che dico, una penisola!",
+      "original": "A cape? Say rather, a peninsula."
+    },
+    {
+      "id": "l13",
+      "start": 45.75,
+      "end": 51.79,
+      "char": "cyrano",
+      "text": "Curioso. / «A che serve quell’astuccio? / Ci tenete i rasoi, o la corrispondenza?»",
+      "original": "Inquisitive. What is that receptacle? A razor case or a portfolio?"
+    },
+    {
+      "id": "l14",
+      "start": 51.81,
+      "end": 59.14,
+      "char": "cyrano",
+      "text": "Gentile. / «Amate tanto gli uccellini / da offrire loro un trespolo per quando vengono a cantare?»",
+      "original": "Kindly. Ah, do you love the little birds so much that when they come and sing to you, you give them this to perch on?",
+      "dir": "Qui la voce si fa di velluto."
+    },
+    {
+      "id": "l15",
+      "start": 59.16,
+      "end": 64.89,
+      "char": "cyrano",
+      "text": "Prudente. / «Attento: con un peso così / potreste cadere in avanti.»",
+      "original": "Cautious. Take care. A weight like that might make you top heavy."
+    },
+    {
+      "id": "l16",
+      "start": 64.91,
+      "end": 69.79,
+      "char": "cyrano",
+      "text": "Eloquente. / «Quando soffia, ulula il tifone / e il cielo si oscura!»",
+      "original": "Eloquent. When it blows the typhoon howls and the clouds darken."
+    },
+    {
+      "id": "l17",
+      "start": 70.06,
+      "end": 76.5,
+      "char": "cyrano",
+      "text": "Drammatico. / «Quando sanguina… // è il Mar Rosso!»",
+      "original": "Dramatic. When it bleeds, the Red Sea."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

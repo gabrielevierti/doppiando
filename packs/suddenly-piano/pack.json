@@ -1,0 +1,207 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "suddenly-piano",
+  "title": "Io faccio solo il mio mestiere",
+  "summary": "Frank Sinatra è un killer che aspetta il presidente a una finestra. Lo sceriffo prova a farlo dubitare. Tensione tenuta bassissima.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Gangsters in agguato",
+  "kind": "attori",
+  "genere": "thriller",
+  "duration": 68.5,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Suddenly (1954), regia di Lewis Allen. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Suddenly_%281954%29.webm",
+  "characters": [
+    {
+      "id": "johnny",
+      "name": "Johnny",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "sceriffo",
+      "name": "Sceriffo",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.86,
+      "end": 2.54,
+      "char": "johnny",
+      "text": "Ti avevo detto di stare seduto.",
+      "original": "I thought I told you to sit down."
+    },
+    {
+      "id": "l02",
+      "start": 2.56,
+      "end": 5.54,
+      "char": "sceriffo",
+      "text": "Mi sgranchisco le gambe. / Sei uno preciso, tu.",
+      "original": "Just stretching my legs. You're a very careful man."
+    },
+    {
+      "id": "l03",
+      "start": 5.56,
+      "end": 7.64,
+      "char": "johnny",
+      "text": "Puoi dirlo.",
+      "original": "That's right."
+    },
+    {
+      "id": "l04",
+      "start": 7.66,
+      "end": 9.34,
+      "char": "sceriffo",
+      "text": "Hai pensato a tutto, eh?",
+      "original": "Plan on everything, huh?"
+    },
+    {
+      "id": "l05",
+      "start": 9.36,
+      "end": 13.04,
+      "char": "johnny",
+      "text": "Sceriffo, il primo uomo che spareranno sulla luna / sarà preciso anche lui.",
+      "original": "Sheriff, the first man they shoot to the moon in a rocket will take pains, too."
+    },
+    {
+      "id": "l06",
+      "start": 13.06,
+      "end": 14.24,
+      "char": "sceriffo",
+      "text": "Mai fatto da nessuno.",
+      "original": "Of course, that's never been done before."
+    },
+    {
+      "id": "l07",
+      "start": 14.26,
+      "end": 15.59,
+      "char": "johnny",
+      "text": "Neanche questo.",
+      "original": "Neither has this."
+    },
+    {
+      "id": "l08",
+      "start": 15.61,
+      "end": 16.79,
+      "char": "sceriffo",
+      "text": "E non ti preoccupa?",
+      "original": "Doesn't that worry you?"
+    },
+    {
+      "id": "l09",
+      "start": 16.81,
+      "end": 21.64,
+      "char": "johnny",
+      "text": "Non ho tempo di preoccuparmi. / Faccio i miei piani e li eseguo.",
+      "original": "Haven't got time to worry. I just make my plans and carry them out."
+    },
+    {
+      "id": "l10",
+      "start": 21.66,
+      "end": 24.54,
+      "char": "sceriffo",
+      "text": "La pensava così anche John Wilkes Booth.",
+      "original": "That's what John Wilkes Booth thought, too."
+    },
+    {
+      "id": "l11",
+      "start": 24.56,
+      "end": 31.64,
+      "char": "johnny",
+      "text": "Booth? Ah! / Non sono un attore, io. Non mi spacco una gamba sul palco / per gridare «abbasso i tiranni!».",
+      "original": "Booth? Ha! I'm no actor busting my leg on a stage so I can yell \"Down with the tyrants!\"",
+      "dir": "Disprezzo divertito."
+    },
+    {
+      "id": "l12",
+      "start": 31.89,
+      "end": 33.61,
+      "char": "johnny",
+      "text": "Fosse stato meno istrione, ce l’avrebbe fatta.",
+      "original": "If Booth wasn't such a ham he might've made it."
+    },
+    {
+      "id": "l13",
+      "start": 37.63,
+      "end": 39.48,
+      "char": "sceriffo",
+      "text": "Non è andata bene / nemmeno a quello che uccise Garfield.",
+      "original": "The guy who killed Garfield didn't make it either."
+    },
+    {
+      "id": "l14",
+      "start": 40.25,
+      "end": 44.8,
+      "char": "johnny",
+      "text": "Quello? Non aveva un piano. / Un colpo fortunato, tirato di sinistro.",
+      "original": "Him? He didn't plan anything. Just took a lucky shot, strictly left hand."
+    },
+    {
+      "id": "l15",
+      "start": 45.79,
+      "end": 51.44,
+      "char": "sceriffo",
+      "text": "E Zangara finì sulla sedia per Roosevelt. / Ci provò in mezzo alla folla.",
+      "original": "And Zangara got the chair for his try at Roosevelt. He had to try it in a crowd."
+    },
+    {
+      "id": "l16",
+      "start": 51.46,
+      "end": 54.04,
+      "char": "johnny",
+      "text": "Odio la folla.",
+      "original": "I hate crowds."
+    },
+    {
+      "id": "l17",
+      "start": 55.29,
+      "end": 56.22,
+      "char": "sceriffo",
+      "text": "Insomma, non ce l’ha fatta nessuno.",
+      "original": "So nobody ever made it."
+    },
+    {
+      "id": "l18",
+      "start": 58.23,
+      "end": 58.92,
+      "char": "johnny",
+      "text": "Fino a oggi.",
+      "original": "Up 'til here.",
+      "dir": "Appena un filo di voce."
+    },
+    {
+      "id": "l19",
+      "start": 61.05,
+      "end": 62.5,
+      "char": "johnny",
+      "text": "Io faccio solo il mio mestiere.",
+      "original": "I'm just a guy making a living."
+    },
+    {
+      "id": "l20",
+      "start": 64.07,
+      "end": 66.56,
+      "char": "johnny",
+      "text": "E tu ti sei sgranchito abbastanza. / Riposo.",
+      "original": "And I think you've stretched long enough. As you were."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

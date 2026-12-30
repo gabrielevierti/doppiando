@@ -1,0 +1,239 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sciarada-megeve",
+  "title": "Mi copre la vista",
+  "summary": "Audrey Hepburn e Cary Grant si conoscono a Megève. Corteggiamento a colpi di fioretto: leggerezza, ritmo, sorriso nella voce.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Sciarada",
+  "kind": "attori",
+  "genere": "commedia",
+  "duration": 46.1,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Charade (1963), regia di Stanley Donen, Universal Pictures. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Charade_%281963%29.webm",
+  "characters": [
+    {
+      "id": "regina",
+      "name": "Regina",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "peter",
+      "name": "Peter",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.35,
+      "end": 3.89,
+      "char": "regina",
+      "text": "Mi copre la vista.",
+      "original": "You're blocking my view."
+    },
+    {
+      "id": "l02",
+      "start": 3.91,
+      "end": 5.44,
+      "char": "peter",
+      "text": "Oh.",
+      "original": "Oh."
+    },
+    {
+      "id": "l03",
+      "start": 5.46,
+      "end": 6.69,
+      "char": "peter",
+      "text": "Quale vista preferisce?",
+      "original": "Which view would you prefer?"
+    },
+    {
+      "id": "l04",
+      "start": 6.71,
+      "end": 7.69,
+      "char": "regina",
+      "text": "Quella coperta.",
+      "original": "The one you're blocking."
+    },
+    {
+      "id": "l05",
+      "start": 7.71,
+      "end": 11.29,
+      "char": "regina",
+      "text": "È la mia ultima occasione, / oggi torno a Parigi.",
+      "original": "It's my last chance. I'm flying back to Paris this afternoon."
+    },
+    {
+      "id": "l06",
+      "start": 11.31,
+      "end": 12.29,
+      "char": "regina",
+      "text": "Come si chiama?",
+      "original": "What's your name?"
+    },
+    {
+      "id": "l07",
+      "start": 12.31,
+      "end": 13.79,
+      "char": "peter",
+      "text": "Peter Joshua.",
+      "original": "Peter Joshua."
+    },
+    {
+      "id": "l08",
+      "start": 13.81,
+      "end": 15.09,
+      "char": "regina",
+      "text": "Io Regina Lampert.",
+      "original": "Mine's Regina Lampert."
+    },
+    {
+      "id": "l09",
+      "start": 15.11,
+      "end": 16.44,
+      "char": "peter",
+      "text": "E c’è un signor Lampert?",
+      "original": "Is there a Mr. Lampert?"
+    },
+    {
+      "id": "l10",
+      "start": 16.46,
+      "end": 17.09,
+      "char": "regina",
+      "text": "Sì.",
+      "original": "Yes."
+    },
+    {
+      "id": "l11",
+      "start": 17.11,
+      "end": 17.79,
+      "char": "peter",
+      "text": "Buon per lei.",
+      "original": "Good for you."
+    },
+    {
+      "id": "l12",
+      "start": 17.81,
+      "end": 19.44,
+      "char": "regina",
+      "text": "No. Sto divorziando.",
+      "original": "No. I'm getting a divorce."
+    },
+    {
+      "id": "l13",
+      "start": 19.46,
+      "end": 20.89,
+      "char": "peter",
+      "text": "Non per colpa mia, spero.",
+      "original": "Please, not on my account.",
+      "dir": "Asciuttissimo. Il fascino sta nel non ridere."
+    },
+    {
+      "id": "l14",
+      "start": 20.91,
+      "end": 22.69,
+      "char": "regina",
+      "text": "No, è che non lo amo.",
+      "original": "No. I don't really love him."
+    },
+    {
+      "id": "l15",
+      "start": 22.71,
+      "end": 24.19,
+      "char": "peter",
+      "text": "Almeno è sincera.",
+      "original": "At least you're honest."
+    },
+    {
+      "id": "l16",
+      "start": 24.21,
+      "end": 26.34,
+      "char": "regina",
+      "text": "E c’è una signora Joshua?",
+      "original": "Is there a Mrs. Joshua?"
+    },
+    {
+      "id": "l17",
+      "start": 26.36,
+      "end": 28.74,
+      "char": "peter",
+      "text": "Sì, ma siamo divorziati.",
+      "original": "Yes, but we're divorced."
+    },
+    {
+      "id": "l18",
+      "start": 28.76,
+      "end": 31.09,
+      "char": "regina",
+      "text": "Non era una proposta. / Ero solo curiosa.",
+      "original": "That wasn't a proposal. I'm just curious."
+    },
+    {
+      "id": "l19",
+      "start": 31.11,
+      "end": 33.54,
+      "char": "peter",
+      "text": "Suo marito è qui con lei?",
+      "original": "Is your husband with you?"
+    },
+    {
+      "id": "l20",
+      "start": 33.56,
+      "end": 36.14,
+      "char": "regina",
+      "text": "Oh, no, Charles non è mai con me. / Come la chiamano? Pete?",
+      "original": "Oh, no, Charles is never with me. What do people call you? Pete?"
+    },
+    {
+      "id": "l21",
+      "start": 36.16,
+      "end": 38.64,
+      "char": "peter",
+      "text": "Signor Joshua.",
+      "original": "Mr. Joshua.",
+      "dir": "Una porta chiusa con garbo."
+    },
+    {
+      "id": "l22",
+      "start": 38.66,
+      "end": 40.39,
+      "char": "peter",
+      "text": "È stato un piacere.",
+      "original": "I've enjoyed talking with you."
+    },
+    {
+      "id": "l23",
+      "start": 40.41,
+      "end": 41.99,
+      "char": "regina",
+      "text": "Ecco, si è offeso.",
+      "original": "Now you're angry."
+    },
+    {
+      "id": "l24",
+      "start": 42.01,
+      "end": 46.09,
+      "char": "peter",
+      "text": "No, devo solo fare le valigie. / Torno a Parigi anch’io.",
+      "original": "No, I just have a lot of packing to do. I'm going back to Paris too."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}
