@@ -639,5 +639,114 @@
     "license": "Pubblico dominio",
     "poster": "packs/autostoppista-minaccia/poster.jpg",
     "summary": "Un assassino, due ostaggi, una notte nel deserto. Quattro battute dette senza mai alzare la voce: è quello che fa paura."
+  },
+  {
+    "id": "tribunale-giuramento",
+    "path": "packs/tribunale-giuramento/",
+    "title": "Lo giuro, vostro onore",
+    "film": "Disordine in tribunale",
+    "kind": "attori",
+    "genere": "commedia",
+    "level": "intermedio",
+    "duration": 45.8,
+    "lines": 15,
+    "characters": [
+      "Cancelliere",
+      "Curly",
+      "Giudice"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/tribunale-giuramento/poster.jpg",
+    "summary": "Il testimone più disastroso della storia. Ritmo da slapstick: ogni battuta deve cadere sul tempo comico, un attimo dopo e non fa ridere."
+  },
+  {
+    "id": "padre-pianta",
+    "path": "packs/padre-pianta/",
+    "title": "La pianta di gomma",
+    "film": "Vita col padre",
+    "kind": "attori",
+    "genere": "commedia",
+    "level": "base",
+    "duration": 31.6,
+    "lines": 11,
+    "characters": [
+      "Padre",
+      "Vinnie"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/padre-pianta/poster.jpg",
+    "summary": "Colazione in casa Day: il padre entra, saluta e in venti secondi ha già dichiarato guerra a una pianta e a una cameriera."
+  },
+  {
+    "id": "duck-bert",
+    "path": "packs/duck-bert/",
+    "title": "La tartaruga Bert",
+    "film": "Duck and Cover",
+    "kind": "animazione",
+    "genere": "documentario",
+    "level": "base",
+    "duration": 37.2,
+    "lines": 8,
+    "characters": [
+      "Narratore"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/duck-bert/poster.jpg",
+    "summary": "Un filmato di protezione civile del 1951 per bambini. Voce narrante rassicurante, un po’ zio, un po’ maestro: puro esercizio di documentario."
+  },
+  {
+    "id": "marte-sette-minuti",
+    "path": "packs/marte-sette-minuti/",
+    "title": "Sette minuti di terrore",
+    "film": "Sette minuti di terrore",
+    "kind": "attori",
+    "genere": "documentario",
+    "level": "intermedio",
+    "duration": 58,
+    "lines": 8,
+    "characters": [
+      "Ingegnere"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/marte-sette-minuti/poster.jpg",
+    "summary": "Gli ingegneri della NASA raccontano come si atterra su Marte. Traduzione simultanea da documentario: parti un attimo dopo, resta sotto l’originale."
+  },
+  {
+    "id": "atomo-gigante",
+    "path": "packs/atomo-gigante/",
+    "title": "Un gigante nell’atomo",
+    "film": "A Is for Atom",
+    "kind": "animazione",
+    "genere": "documentario",
+    "level": "base",
+    "duration": 46.1,
+    "lines": 6,
+    "characters": [
+      "Narratore"
+    ],
+    "license": "Pubblico dominio",
+    "poster": "packs/atomo-gigante/poster.jpg",
+    "summary": "Un cinegiornale animato del 1953 spiega l’atomo al mondo. La voce del progresso: ferma, luminosa, piena di fiducia."
+  },
+  {
+    "id": "sprite-lumaca",
+    "path": "packs/sprite-lumaca/",
+    "title": "Sprite Fright, la gita",
+    "film": "Sprite Fright",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "intermedio",
+    "duration": 49,
+    "lines": 12,
+    "characters": [
+      "Ellie",
+      "Victoria",
+      "Rex",
+      "Phil",
+      "Jay"
+    ],
+    "license": "CC BY 4.0",
+    "poster": "packs/sprite-lumaca/poster.jpg",
+    "summary": "Cinque ragazzi in gita nel bosco: una ama la natura, gli altri no. Commedia inglese a ritmo di cartone, un personaggio diverso ogni riga."
   }
 ]

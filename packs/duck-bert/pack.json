@@ -1,0 +1,114 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "duck-bert",
+  "title": "La tartaruga Bert",
+  "summary": "Un filmato di protezione civile del 1951 per bambini. Voce narrante rassicurante, un po’ zio, un po’ maestro: puro esercizio di documentario.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Duck and Cover",
+  "kind": "animazione",
+  "genere": "documentario",
+  "duration": 37.2,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Duck and Cover (1951), Archer Productions per la Federal Civil Defense Administration. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Duck_and_Cover_%281951%29.webm",
+  "characters": [
+    {
+      "id": "narratore",
+      "name": "Narratore",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.37,
+      "end": 4.79,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Ehi, Bert, vieni fuori, / fatti vedere da questi bravi bambini!",
+      "original": "Hey, Bert, come on out and meet all these nice people!",
+      "dir": "Parla a un cartone animato: sorridi davvero."
+    },
+    {
+      "id": "l02",
+      "start": 4.81,
+      "end": 8.79,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Per favore? // Va bene, va bene, / non possiamo dargli torto.",
+      "original": "Please? Oh, alright, we really can't blame you."
+    },
+    {
+      "id": "l03",
+      "start": 8.81,
+      "end": 12.19,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Vedete, Bert è uno molto, molto prudente.",
+      "original": "You see, Bert is a very, very careful fellow."
+    },
+    {
+      "id": "l04",
+      "start": 12.21,
+      "end": 15.79,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Quando c’è un pericolo, / fa così per non farsi male.",
+      "original": "When there's danger, this is the way he keeps from being hurt."
+    },
+    {
+      "id": "l05",
+      "start": 15.81,
+      "end": 18.59,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Qualche volta gli salva perfino la vita.",
+      "original": "Sometimes, it even saves his life."
+    },
+    {
+      "id": "l06",
+      "start": 19.92,
+      "end": 24.95,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Ecco perché questi bambini si esercitano / a chinarsi e coprirsi, / come fate voi a scuola.",
+      "original": "That's why these children are practicing to duck and cover, just as you do in your school."
+    },
+    {
+      "id": "l07",
+      "start": 25.96,
+      "end": 29.19,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Sappiamo tutti / che la bomba atomica è molto pericolosa.",
+      "original": "We all know the atomic bomb is very dangerous.",
+      "dir": "Il tono non cambia: è questo che oggi mette i brividi."
+    },
+    {
+      "id": "l08",
+      "start": 29.31,
+      "end": 37.19,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Potrebbe essere usata contro di noi, / quindi dobbiamo prepararci, / come siamo pronti per tanti altri pericoli di ogni giorno.",
+      "original": "Since it may be used against us, we must get ready for it, just as we are ready for many other dangers that are around us all the time."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

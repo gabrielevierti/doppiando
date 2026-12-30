@@ -1,0 +1,159 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sprite-lumaca",
+  "title": "Sprite Fright, la gita",
+  "summary": "Cinque ragazzi in gita nel bosco: una ama la natura, gli altri no. Commedia inglese a ritmo di cartone, un personaggio diverso ogni riga.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Sprite Fright",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 49,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sprite Fright (2021), regia di Matthew Luhn e Hjalti Hjalmarsson, © Blender Studio, studio.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm",
+  "characters": [
+    {
+      "id": "ellie",
+      "name": "Ellie",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "victoria",
+      "name": "Victoria",
+      "color": "#8A4FA8"
+    },
+    {
+      "id": "rex",
+      "name": "Rex",
+      "color": "#A86A12"
+    },
+    {
+      "id": "phil",
+      "name": "Phil",
+      "color": "#5B7A1E"
+    },
+    {
+      "id": "jay",
+      "name": "Jay",
+      "color": "#9C3D6A"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.45,
+      "end": 3.99,
+      "char": "ellie",
+      "text": "Ma ciao, signora lumaca!",
+      "original": "Hello, Mr. Snail!",
+      "dir": "Entusiasmo sincero, da innamorata."
+    },
+    {
+      "id": "l02",
+      "start": 4.01,
+      "end": 6.79,
+      "char": "ellie",
+      "text": "Ma quanto sei carina, / piccola Cornu aspersum!",
+      "original": "Aw, you cute little Cornu aspersum."
+    },
+    {
+      "id": "l03",
+      "start": 6.81,
+      "end": 9.43,
+      "char": "ellie",
+      "text": "Nome latino: punti extra!",
+      "original": "Latin name, bonus points!"
+    },
+    {
+      "id": "l04",
+      "start": 12.45,
+      "end": 15.29,
+      "char": "victoria",
+      "text": "Non ci credo, / ci è toccata l’abbraccia-alberi.",
+      "original": "Can't believe we got stuck with the tree hugger."
+    },
+    {
+      "id": "l05",
+      "start": 15.31,
+      "end": 19.19,
+      "char": "victoria",
+      "text": "Se sento un altro nome latino / giuro che la ammazzo.",
+      "original": "If I have to hear the Latin name for one more animal, I swear I'm gonna kill her."
+    },
+    {
+      "id": "l06",
+      "start": 19.21,
+      "end": 23.99,
+      "char": "rex",
+      "text": "Tranquilla, zuccherino. / Lei lavora, noi ce la spassiamo.",
+      "original": "Relax, Sugar Buns. While she does all the work we'll have all the fun."
+    },
+    {
+      "id": "l07",
+      "start": 24.01,
+      "end": 27.09,
+      "char": "phil",
+      "text": "Sì! E ci sfondiamo di brutto!",
+      "original": "Yeah! And get wasted out of our minds!"
+    },
+    {
+      "id": "l08",
+      "start": 27.11,
+      "end": 28.79,
+      "char": "jay",
+      "text": "Io mi sono portato avanti.",
+      "original": "Way ahead of you, man.",
+      "dir": "Lentissimo. È già altrove."
+    },
+    {
+      "id": "l09",
+      "start": 28.81,
+      "end": 33.09,
+      "char": "ellie",
+      "text": "Forza, squadra! Niente ciondolare, / con tutta questa natura da vedere!",
+      "original": "C'mon, team! We mustn't dilly-dally when there's so much nature to see!"
+    },
+    {
+      "id": "l10",
+      "start": 33.11,
+      "end": 38.19,
+      "char": "ellie",
+      "text": "Pensavo di chiamare la nostra ricerca / «Funghi e amici funghi»!",
+      "original": "I was thinking we should call our class project \"Fungis in a Forest!\""
+    },
+    {
+      "id": "l11",
+      "start": 38.21,
+      "end": 41.4,
+      "char": "ellie",
+      "text": "Capita? / Perché siamo un gruppo affiatato.",
+      "original": "Get it? Because we're a group of fun guys.",
+      "dir": "Ride da sola."
+    },
+    {
+      "id": "l12",
+      "start": 41.75,
+      "end": 47.7,
+      "char": "ellie",
+      "text": "Shhh! Una cutrettola gialla! / Ed è in difficoltà!",
+      "original": "Shush! That's a yellow wagtail. And she's in distress!"
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

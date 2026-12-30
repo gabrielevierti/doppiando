@@ -1,0 +1,135 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "padre-pianta",
+  "title": "La pianta di gomma",
+  "summary": "Colazione in casa Day: il padre entra, saluta e in venti secondi ha già dichiarato guerra a una pianta e a una cameriera.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Vita col padre",
+  "kind": "attori",
+  "genere": "commedia",
+  "duration": 31.6,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Life with Father (1947), regia di Michael Curtiz, Warner Bros.. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Life_with_Father_%281947%29_by_Michael_Curtiz.webm",
+  "characters": [
+    {
+      "id": "padre",
+      "name": "Padre",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "madre",
+      "name": "Vinnie",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.25,
+      "end": 2.45,
+      "char": "padre",
+      "text": "Buongiorno, ragazzi, buongiorno!",
+      "original": "Morning, boys. Morning.",
+      "dir": "Riempie la stanza."
+    },
+    {
+      "id": "l02",
+      "start": 5.35,
+      "end": 7.64,
+      "char": "padre",
+      "text": "Buongiorno, Vinnie. Dormito bene?",
+      "original": "Morning, Vinnie. Had a good night?"
+    },
+    {
+      "id": "l03",
+      "start": 7.66,
+      "end": 9.19,
+      "char": "madre",
+      "text": "Sì, grazie, Clare.",
+      "original": "Yes, thank you, Clare."
+    },
+    {
+      "id": "l04",
+      "start": 9.21,
+      "end": 10.86,
+      "char": "padre",
+      "text": "Bene. / Sedetevi, ragazzi.",
+      "original": "Good. Sit down, boys."
+    },
+    {
+      "id": "l05",
+      "start": 12.48,
+      "end": 13.54,
+      "char": "padre",
+      "text": "Che ci fa qui quell’affare?",
+      "original": "What's that thing doing in here?",
+      "dir": "Offeso personalmente da un vegetale."
+    },
+    {
+      "id": "l06",
+      "start": 13.56,
+      "end": 15.34,
+      "char": "madre",
+      "text": "Clare, è la nostra nuova pianta di gomma.",
+      "original": "Clare, that's our new rubber plant."
+    },
+    {
+      "id": "l07",
+      "start": 16.31,
+      "end": 17.94,
+      "char": "padre",
+      "text": "Le piante di gomma stanno all’equatore.",
+      "original": "Place for rubber plants is on the equator."
+    },
+    {
+      "id": "l08",
+      "start": 17.96,
+      "end": 19.86,
+      "char": "padre",
+      "text": "Porti via quell’oggetto, Catherine.",
+      "original": "Uh, take that object out, Catherine."
+    },
+    {
+      "id": "l09",
+      "start": 21.74,
+      "end": 23.2,
+      "char": "padre",
+      "text": "Lei non è Catherine.",
+      "original": "You're not Catherine."
+    },
+    {
+      "id": "l10",
+      "start": 23.97,
+      "end": 25.76,
+      "char": "padre",
+      "text": "Meglio. / Catherine non mi è mai piaciuta.",
+      "original": "Good. Never liked Catherine, anyway."
+    },
+    {
+      "id": "l11",
+      "start": 28.86,
+      "end": 31.25,
+      "char": "madre",
+      "text": "La sposti, Annie, / ma non accanto alla finestra.",
+      "original": "Put it somewhere else, Annie, but not too near a window."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

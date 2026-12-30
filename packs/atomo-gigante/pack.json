@@ -1,0 +1,96 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "atomo-gigante",
+  "title": "Un gigante nell’atomo",
+  "summary": "Un cinegiornale animato del 1953 spiega l’atomo al mondo. La voce del progresso: ferma, luminosa, piena di fiducia.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "A Is for Atom",
+  "kind": "animazione",
+  "genere": "documentario",
+  "duration": 46.1,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "A Is for Atom (1953), regia di Carl Urbano, John Sutherland Productions. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:A_Is_for_Atom_1953.webm",
+  "characters": [
+    {
+      "id": "narratore",
+      "name": "Narratore",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.39,
+      "end": 9.33,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Perché qui c’è la risposta / a un sogno antico quanto l’uomo: // un gigante di potenza infinita, / ai suoi ordini.",
+      "original": "Because, here, in fact, is the answer to a dream as old as man himself. A giant of limitless power at man's command."
+    },
+    {
+      "id": "l02",
+      "start": 9.83,
+      "end": 11.95,
+      "char": "narratore",
+      "note": "VO",
+      "text": "E dove l’ha trovato, la scienza?",
+      "original": "And where was it science found that giant?"
+    },
+    {
+      "id": "l03",
+      "start": 12.68,
+      "end": 20.42,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Nell’atomo. / Una particella così piccola / che ce ne vogliono cento miliardi di miliardi / per la capocchia di uno spillo.",
+      "original": "In the atom, a particle so infinitely small that it takes over 100 billion billion atoms to make up the head of a pin.",
+      "dir": "Il numero va gustato."
+    },
+    {
+      "id": "l04",
+      "start": 21.31,
+      "end": 27.8,
+      "char": "narratore",
+      "note": "VO",
+      "text": "E altri milioni, e miliardi di atomi, / sono i mattoni minuscoli / di ogni cosa al mondo:",
+      "original": "Just as other millions and quadrillions of atoms are the tiny building blocks which make up everything in the world:"
+    },
+    {
+      "id": "l05",
+      "start": 28.57,
+      "end": 34.92,
+      "char": "narratore",
+      "note": "VO",
+      "text": "navi e scarpe e ceralacca, / cavoli e re.",
+      "original": "ships and shoes and sealing wax and cabbages and kings.",
+      "dir": "È una filastrocca di Lewis Carroll: dalle un po’ di danza."
+    },
+    {
+      "id": "l06",
+      "start": 35.95,
+      "end": 45.03,
+      "char": "narratore",
+      "note": "VO",
+      "text": "Nessuno ha mai visto un atomo, / ma gli scienziati sanno molto di come si comporta, / e hanno un’idea precisa di come sia fatto.",
+      "original": "Although no one has ever seen an atom, scientists have learned a great deal about how they behave, and there are widely accepted theories as to what they are like."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "marte-sette-minuti",
+  "title": "Sette minuti di terrore",
+  "summary": "Gli ingegneri della NASA raccontano come si atterra su Marte. Traduzione simultanea da documentario: parti un attimo dopo, resta sotto l’originale.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Sette minuti di terrore",
+  "kind": "attori",
+  "genere": "documentario",
+  "duration": 58,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Curiosity's Seven Minutes of Terror (2012), NASA/JPL-Caltech. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Curiosity%27s_Seven_Minutes_of_Terror.ogv",
+  "characters": [
+    {
+      "id": "ingegnere",
+      "name": "Ingegnere",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.74,
+      "end": 8.14,
+      "char": "ingegnere",
+      "text": "Quando la gente lo vede, / dice che è una follia. / È del tutto naturale.",
+      "original": "When people look at it, it looks crazy. That's a very natural thing.",
+      "dir": "Parlato, non letto. Un tecnico appassionato."
+    },
+    {
+      "id": "l02",
+      "start": 9.74,
+      "end": 12.04,
+      "char": "ingegnere",
+      "text": "A volte lo guardiamo / e sembra folle anche a noi.",
+      "original": "Sometimes when we look at it, it looks crazy."
+    },
+    {
+      "id": "l03",
+      "start": 13.9,
+      "end": 22.19,
+      "char": "ingegnere",
+      "text": "È il frutto di un ragionamento ingegneristico. // Ma sembra comunque una follia.",
+      "original": "It is the result of reasoned engineering thought, but it still looks crazy."
+    },
+    {
+      "id": "l04",
+      "start": 22.22,
+      "end": 29.31,
+      "char": "ingegnere",
+      "text": "Dal bordo dell’atmosfera / giù fino alla superficie / ci vogliono sette minuti.",
+      "original": "From the top of the atmosphere down to the surface, it takes us seven minutes."
+    },
+    {
+      "id": "l05",
+      "start": 30.48,
+      "end": 37.49,
+      "char": "ingegnere",
+      "text": "E ce ne vogliono circa quattordici / perché il segnale della sonda / arrivi fino alla Terra.",
+      "original": "It takes 14 minutes or so for the signal from the spacecraft to make it to Earth."
+    },
+    {
+      "id": "l06",
+      "start": 37.51,
+      "end": 39.85,
+      "char": "ingegnere",
+      "text": "Tanto è lontano Marte.",
+      "original": "That's how far Mars is away from us."
+    },
+    {
+      "id": "l07",
+      "start": 41.48,
+      "end": 48.59,
+      "char": "ingegnere",
+      "text": "Quindi quando ci arriva la notizia / che abbiamo toccato l’atmosfera, //",
+      "original": "So when we first get word that we've touched the top of the atmosphere,"
+    },
+    {
+      "id": "l08",
+      "start": 48.61,
+      "end": 55.92,
+      "char": "ingegnere",
+      "text": "la sonda, sul suolo, / è già viva o morta / da almeno sette minuti.",
+      "original": "the vehicle has been alive or dead on the surface for at least seven minutes.",
+      "dir": "Lascia cadere «viva o morta» senza sottolinearlo."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

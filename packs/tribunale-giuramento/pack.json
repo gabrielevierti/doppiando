@@ -1,0 +1,173 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "tribunale-giuramento",
+  "title": "Lo giuro, vostro onore",
+  "summary": "Il testimone più disastroso della storia. Ritmo da slapstick: ogni battuta deve cadere sul tempo comico, un attimo dopo e non fa ridere.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Disordine in tribunale",
+  "kind": "attori",
+  "genere": "commedia",
+  "duration": 45.8,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Disorder in the Court (1936), regia di Preston Black, Columbia Pictures. Adattamento italiano a cura di Doppiando.",
+  "license": "Pubblico dominio",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Three_Stooges_Disorder_In_The_Court_%28Blu-ray_restoration%29.webm",
+  "characters": [
+    {
+      "id": "cancelliere",
+      "name": "Cancelliere",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "curly",
+      "name": "Curly",
+      "color": "#8A4FA8"
+    },
+    {
+      "id": "giudice",
+      "name": "Giudice",
+      "color": "#A86A12"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 0.86,
+      "end": 4.39,
+      "char": "cancelliere",
+      "text": "Giuradidirelaverità, tuttalaverità, / nientaltrochelaverità?",
+      "original": "Do you solemnly swear to tell the truth, the whole truth, and nothing but the truth?",
+      "dir": "Tutto attaccato: non si deve capire niente."
+    },
+    {
+      "id": "l02",
+      "start": 4.46,
+      "end": 6.39,
+      "char": "giudice",
+      "text": "Perché non gli risponde?",
+      "original": "Why don't you answer him?"
+    },
+    {
+      "id": "l03",
+      "start": 6.41,
+      "end": 8.89,
+      "char": "curly",
+      "text": "Parla in ostrogoto! / Non capisco cosa dice.",
+      "original": "He's talking pig Latin. I don't know what he's saying."
+    },
+    {
+      "id": "l04",
+      "start": 8.91,
+      "end": 11.39,
+      "char": "giudice",
+      "text": "Le sta chiedendo se giura…",
+      "original": "He's asking you if you swear--"
+    },
+    {
+      "id": "l05",
+      "start": 11.41,
+      "end": 13.59,
+      "char": "curly",
+      "text": "No, ma le parolacce le so tutte!",
+      "original": "No. But I know all the words.",
+      "dir": "Orgoglioso."
+    },
+    {
+      "id": "l06",
+      "start": 13.61,
+      "end": 16.69,
+      "char": "giudice",
+      "text": "Le chiede se giura di dire la verità!",
+      "original": "He's asking you if you'll swear to tell the truth."
+    },
+    {
+      "id": "l07",
+      "start": 16.71,
+      "end": 19.26,
+      "char": "curly",
+      "text": "La verità supera la fantasia, / giudiciuccio mio.",
+      "original": "Truth is stranger than fiction, Judgey-Wudgey."
+    },
+    {
+      "id": "l08",
+      "start": 22.38,
+      "end": 26.1,
+      "char": "giudice",
+      "text": "Si rivolga alla corte con «vostro onore». / E presti giuramento.",
+      "original": "Kindly address this court as \"Your Honor.\" And take the oath."
+    },
+    {
+      "id": "l09",
+      "start": 27.52,
+      "end": 30.19,
+      "char": "cancelliere",
+      "text": "Giura di dire la verità, tutta la verità, / nient’altro che la verità?",
+      "original": "Do you solemnly swear to tell the truth, the whole truth and nothing but the truth?",
+      "dir": "Stavolta scandito."
+    },
+    {
+      "id": "l10",
+      "start": 30.21,
+      "end": 32.19,
+      "char": "curly",
+      "text": "Ma certo! Che ho da perdere?",
+      "original": "Certainly. What have I got to lose?"
+    },
+    {
+      "id": "l11",
+      "start": 32.21,
+      "end": 33.08,
+      "char": "giudice",
+      "text": "Prenda posto.",
+      "original": "Take the stand."
+    },
+    {
+      "id": "l12",
+      "start": 34.29,
+      "end": 35.16,
+      "char": "curly",
+      "text": "E dove lo porto?",
+      "original": "Where will I put it?"
+    },
+    {
+      "id": "l13",
+      "start": 35.92,
+      "end": 38.99,
+      "char": "giudice",
+      "text": "No, no. / Prenda posto!",
+      "original": "No, no. Take the stand."
+    },
+    {
+      "id": "l14",
+      "start": 39.01,
+      "end": 40.75,
+      "char": "curly",
+      "text": "Preso! E adesso che ci faccio?",
+      "original": "I got it. Now, what'll I do with it?"
+    },
+    {
+      "id": "l15",
+      "start": 44.67,
+      "end": 45.52,
+      "char": "giudice",
+      "text": "Seduto!",
+      "original": "Sit down!"
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}
