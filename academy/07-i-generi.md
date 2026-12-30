@@ -39,7 +39,7 @@ Nelle serie il nemico è l’orologio. Tante righe, pochi take, personaggi che c
 Nella soap i dialoghi sono lunghi, detti da fermi, in primo piano. Bisogna essere **precisi e semplici**, un take, avanti. È la palestra più dura che ci sia, e chi ci è passato si riconosce.
 
 ::: compito
-Scegli una scena da sei o più battute e fissati una regola: un ascolto e due take per ognuna, poi si va avanti. È quello che fa la modalità **Provino** al leggio.
+Scegli una scena da sei o più battute e fissati una regola: un ascolto e due take per ognuna, poi si va avanti. È quello che fa «Fai un provino», al leggio, da «Altro».
 :::
 
 # Videogiochi

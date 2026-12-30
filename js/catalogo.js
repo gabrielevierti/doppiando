@@ -4,7 +4,7 @@ import { builtinPacks, openBuiltin } from './pack.js';
 import { loadProject, saveProject } from './store.js';
 import { leggiSottotitoli } from './analisi.js';
 import { conPreparazione } from './preparazione-ui.js';
-import { salvaScena } from './preparatore.js';
+import { salvaScena, PREP } from './preparatore.js';
 
 const COMMONS = 'https://commons.wikimedia.org/w/api.php?origin=*&format=json&';
 let dati = null;
@@ -45,7 +45,7 @@ export async function sottotitoli(film, lingua) {
 /** Indirizzo leggibile del film: quello salvato, o quello che dice Commons se è cambiato. */
 export async function indirizzo(film) {
   const u = film.video[0];
-  try { const r = await fetch(u, { headers: { Range: 'bytes=0-1' } }); if (r.ok) return u; } catch { /* provo con l'API */ }
+  try { const r = await fetch(u, { headers: { Range: 'bytes=0-1' }, cache: 'no-store' }); r.body?.cancel(); if (r.ok) return u; } catch { /* provo con l'API */ }
   const r = await fetch(COMMONS + new URLSearchParams({ action: 'query', redirects: 1, prop: 'videoinfo', viprop: 'url|derivatives', titles: 'File:' + film.commons })).then((x) => x.json()).catch(() => null);
   const v = Object.values(r?.query?.pages || {})[0]?.videoinfo?.[0];
   const d = (re) => v?.derivatives?.find((x) => re.test(x.transcodekey || ''))?.src;
@@ -55,23 +55,24 @@ export async function indirizzo(film) {
 }
 
 /** Apre una scena del catalogo: subito se è già pronta o già preparata, altrimenti la prepara. Restituisce il progetto, o null se si annulla. */
-export async function apriScena(s) {
+export async function apriScena(s, rifai = false) {
   const id = 'cat-' + s.id, gia = await loadProject(id), d = s.dati;
-  if (s.pack && !(gia && Object.keys(gia.takes || {}).length)) return openBuiltin(s.pack);
+  if (!rifai && s.pack && !(gia && Object.keys(gia.takes || {}).length)) return openBuiltin(s.pack);
   const c = await catalogo(), film = c.filmPerId.get(s.filmId);
-  if (gia) {
+  const vecchia = gia && (gia.prep || 1) < PREP;
+  if (gia && !vecchia) {
     // il copione del catalogo può essere stato corretto: aggiorno testi e note, non i tempi già sistemati sulla voce
-    if (!gia.edited) { for (const l of gia.lines) { const n = d.lines[+l.id.slice(1) - 1]; if (n) Object.assign(l, { text: n.text, dir: n.dir || '', original: n.original }); } await saveProject(gia); }
+    if (!gia.edited) { for (const l of gia.lines) { const n = d.lines[+l.id.slice(1) - 1]; if (n) Object.assign(l, { text: n.text, dir: n.dir || '', original: n.original }); } gia.title = s.title; gia.summary = s.summary; for (const x of gia.characters) x.name = d.characters.find((y) => y.id === x.id)?.name || x.name; await saveProject(gia); }
     return gia;
   }
   const src = await indirizzo(film);
   const r = await conPreparazione({
-    titolo: s.title, immagine: s.poster, nota: 'Solo la prima volta: poi la scena resta nel tuo browser e si apre subito.',
+    titolo: s.title, immagine: s.poster, nota: vecchia ? 'Rifaccio questa scena: la versione di prima aveva audio e video fuori tempo. I tuoi take restano.' : 'Solo la prima volta: poi la scena resta nel tuo browser e si apre subito.',
     opzioni: {
       src, from: d.in, to: d.out, personaggi: d.characters,
       battute: d.lines.map((l, i) => ({ id: 'l' + String(i + 1).padStart(2, '0'), start: l.start - d.in, end: l.end - d.in, char: l.char || null, note: l.note || '', text: l.text, original: l.original, dir: l.dir || '' })),
     },
   });
   if (!r) return null;
-  return salvaScena(r, { id, catalogo: s.id, title: s.title, summary: s.summary, level: s.level, zones: d.zones || [], originalLanguage: film.originalLanguage, credits: film.credits.replace(/\.$/, '') + '. Adattamento italiano di Doppiando.', license: film.license, licenseUrl: film.licenseUrl, source: film.source });
+  return salvaScena(r, { id, catalogo: s.id, title: s.title, summary: s.summary, level: s.level, zones: vecchia && gia.zonesEdited ? gia.zones : d.zones || [], originalLanguage: film.originalLanguage, credits: film.credits.replace(/\.$/, '') + '. Adattamento italiano di Doppiando.', license: film.license, licenseUrl: film.licenseUrl, source: film.source, ...(vecchia ? { takes: gia.takes, role: gia.role, mix: gia.mix, createdAt: gia.createdAt } : {}) });
 }

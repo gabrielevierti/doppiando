@@ -79,7 +79,7 @@ async function mediaBlob(project, kind) {
 export async function loadMedia(project, onStep) {
   const hit = mediaCache.get(project.id);
   if (hit && hit.stamp === project.mediaStamp) return hit;
-  await engine.ready().catch(() => {});
+  await engine.prepara().catch(() => {}); // non serve che suoni: basta per decodificare
   const out = { stamp: project.mediaStamp, remoto: !!project.remoto, video: null, poster: null, bed: null, voice: null, mix: null };
   const asUrl = (x) => (x == null ? null : typeof x === 'string' ? x : URL.createObjectURL(x));
   out.video = asUrl(await mediaBlob(project, 'video'));

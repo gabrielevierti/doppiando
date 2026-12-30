@@ -15,7 +15,7 @@ SCIAMANO   (IC) Qualcuno di molto caro? / Un’anima gemella?
 
 Le **righe** sono anche un’unità di misura: per contratto una riga di copione ha un numero fisso di battute (nel senso di caratteri), e il lavoro si conta a righe oltre che a turni.
 
-Al leggio di Doppiando ogni battuta è il tuo anello. Nella vita vera ne troverai più d’una insieme, con altri personaggi in mezzo: è per questo che esiste la modalità *Tutta la scena*.
+Al leggio di Doppiando ogni battuta è il tuo anello. Nella vita vera ne troverai più d’una insieme, con altri personaggi in mezzo: è per questo che al leggio puoi scegliere di incidere tutta la scena di seguito.
 
 # I segni del copione
 minuti: 5

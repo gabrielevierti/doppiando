@@ -82,12 +82,14 @@ async function play() {
   if (R.t >= R.project.duration - 0.05) R.t = 0;
   $('#r-play span').textContent = 'Pausa';
   $('#r-play use').setAttribute('href', '#i-pause');
-  R.playing = await engine.play({
+  R.playing = {};
+  const p = await engine.play({
     scene: R.scene, from: R.t, to: R.project.duration, video: R.media.video ? $('#r-video') : null, videoOffset: R.project.videoOffset || 0,
     replaced: new Set(R.scene.takes.keys()),
     onTime: (t) => setHead(t, true),
     onEnd: (ended) => { R.playing = null; resetPlay(); if (ended) setHead(R.project.duration); },
-  });
+  }).catch((e) => { resetPlay(); toast(e.message, 6000); return null; });
+  R.playing = p && !p.stopped ? p : null;
 }
 function pause() { const t = R.playing?.now?.() ?? R.t; stopRegia(); resetPlay(); seek(Math.max(0, t)); }
 function resetPlay() { $('#r-play span').textContent = 'Guarda la scena doppiata'; $('#r-play use').setAttribute('href', '#i-play'); }

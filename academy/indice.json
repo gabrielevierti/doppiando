@@ -1,12 +1,14 @@
 [
-  { "id": "mestiere", "file": "01-il-mestiere.md", "titolo": "Il mestiere", "sotto": "Che cosa si fa in sala, chi lo fa, da dove viene." },
-  { "id": "fiato", "file": "02-corpo-e-fiato.md", "titolo": "Il corpo e il fiato", "sotto": "Lo strumento: respirare, scaldarsi, non farsi male." },
-  { "id": "dizione", "file": "03-dizione.md", "titolo": "La dizione", "sotto": "Vocali, consonanti, raddoppiamenti, cadenze." },
-  { "id": "copione", "file": "04-il-copione.md", "titolo": "Il copione", "sotto": "Leggerlo, segnarlo, dirlo a prima vista." },
-  { "id": "sinc", "file": "05-il-sinc.md", "titolo": "Il sinc", "sotto": "Attacco, lunghezza, labiali, fiati, velocità." },
-  { "id": "recitare", "file": "06-recitare-al-leggio.md", "titolo": "Recitare al leggio", "sotto": "Intenzione, ascolto, emozioni forti, personaggi, direzione." },
-  { "id": "generi", "file": "07-i-generi.md", "titolo": "I generi", "sotto": "Cartoni, anime, videogiochi, documentari, spot, audiolibri." },
-  { "id": "microfono", "file": "08-al-microfono.md", "titolo": "Al microfono", "sotto": "Distanza, livelli, stanza, montaggio, effetti." },
-  { "id": "adattare", "file": "09-adattare.md", "titolo": "Adattare i dialoghi", "sotto": "Dal testo originale a una battuta che un italiano direbbe." },
-  { "id": "lavorare", "file": "10-lavorare.md", "titolo": "Farne un lavoro", "sotto": "Scuole, demo, provini, contratti, voce e intelligenza artificiale." }
+  {"id": "mestiere", "file": "01-il-mestiere.md", "titolo": "Il mestiere", "sotto": "Che cosa si fa in sala, chi lo fa, da dove viene."},
+  {"id": "fiato", "file": "02-corpo-e-fiato.md", "titolo": "Il corpo e il fiato", "sotto": "Lo strumento: respirare, scaldarsi, non farsi male."},
+  {"id": "dizione", "file": "03-dizione.md", "titolo": "La dizione", "sotto": "Vocali, consonanti, raddoppiamenti, cadenze."},
+  {"id": "copione", "file": "04-il-copione.md", "titolo": "Il copione", "sotto": "Leggerlo, segnarlo, dirlo a prima vista."},
+  {"id": "sinc", "file": "05-il-sinc.md", "titolo": "Il sinc", "sotto": "Attacco, lunghezza, labiali, fiati, velocità."},
+  {"id": "recitare", "file": "06-recitare-al-leggio.md", "titolo": "Recitare al leggio", "sotto": "Intenzione, ascolto, emozioni forti, personaggi, direzione."},
+  {"id": "generi", "file": "07-i-generi.md", "titolo": "I generi", "sotto": "Cartoni, anime, videogiochi, documentari, spot, audiolibri."},
+  {"id": "microfono", "file": "08-al-microfono.md", "titolo": "Al microfono", "sotto": "Distanza, livelli, stanza, montaggio, effetti."},
+  {"id": "adattare", "file": "09-adattare.md", "titolo": "Adattare i dialoghi", "sotto": "Dal testo originale a una battuta che un italiano direbbe."},
+  {"id": "portfolio", "file": "10-portfolio.md", "titolo": "Il portfolio", "sotto": "Demo, scheda voce, curriculum, pagina: quello che mandi quando ti presenti."},
+  {"id": "cercare", "file": "11-trovare-lavoro.md", "titolo": "Trovare lavoro", "sotto": "Dove cercare, a chi scrivere, che cosa scrivere, quanto chiedere."},
+  {"id": "lavorare", "file": "12-lavorare.md", "titolo": "Dentro il mestiere", "sotto": "Scuole, provini, galateo, contratti, voce e intelligenza artificiale."}
 ]

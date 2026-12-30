@@ -4,6 +4,46 @@ const SR = 44100;
 let MB = null, ac3 = false;
 export async function lib() { return (MB ||= await import('./vendor/mediabunny.min.mjs')); }
 
+const attesa = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/**
+ * Un pezzo esatto di un file in rete, [a, b). Chrome a volte risponde a una richiesta parziale con il file intero preso
+ * dalla sua cache (mezzo gigabyte per un film): per questo la cache è esclusa e una risposta diversa da 206 si rifà.
+ */
+async function fetta(url, a, b) {
+  let err;
+  for (let k = 0; k < 5; k++) {
+    if (k) await attesa(300 * k * k);
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 45000);
+    try {
+      const r = await fetch(url, { headers: { Range: `bytes=${a}-${b - 1}` }, cache: 'no-store', signal: ctl.signal });
+      if (r.status === 206) {
+        const dati = new Uint8Array(await r.arrayBuffer());
+        if (dati.length === b - a) return { dati, tot: +(r.headers.get('content-range') || '').split('/')[1] || 0 };
+        err = new Error('risposta incompleta');
+      } else {
+        ctl.abort();
+        err = new Error('il server ha risposto ' + r.status);
+        if (r.status === 404 || r.status === 410) break;
+      }
+    } catch (e) { err = e; } finally { clearTimeout(timer); }
+  }
+  throw new Error('non riesco a leggere il film dalla rete: ' + (err?.name === 'AbortError' ? 'la connessione è troppo lenta' : err?.message || 'connessione assente'));
+}
+
+async function sorgente(mb, src) {
+  if (typeof src !== 'string') return new mb.BlobSource(src);
+  // blob: e file del sito sono piccoli: si leggono interi
+  if (!/^https?:/.test(src) || new URL(src).origin === location.origin) {
+    const r = await fetch(src);
+    if (!r.ok) throw new Error('non trovo il video della scena');
+    return new mb.BlobSource(await r.blob());
+  }
+  const { tot } = await fetta(src, 0, 2);
+  if (!tot) throw new Error('il server non dice quanto è lungo il film');
+  return new mb.CustomSource({ getSize: () => tot, read: async (a, b) => (await fetta(src, a, b)).dati, prefetchProfile: 'network' });
+}
+
 const LINGUE = { ita: 'Italiano', it: 'Italiano', eng: 'Inglese', en: 'Inglese', fra: 'Francese', fre: 'Francese', fr: 'Francese', spa: 'Spagnolo', es: 'Spagnolo', deu: 'Tedesco', ger: 'Tedesco', de: 'Tedesco', jpn: 'Giapponese', ja: 'Giapponese', por: 'Portoghese', pt: 'Portoghese', rus: 'Russo', kor: 'Coreano', zho: 'Cinese', chi: 'Cinese' };
 
 /**
@@ -11,10 +51,7 @@ const LINGUE = { ita: 'Italiano', it: 'Italiano', eng: 'Inglese', en: 'Inglese',
  * Lancia un errore leggibile se il browser non sa aprire il file.
  */
 export async function apriFilm(src) {
-  const mb = await lib();
-  const source = typeof src === 'string'
-    ? new mb.UrlSource(src, { getRetryDelay: (n) => (n < 3 ? 0.6 * (n + 1) : null) })
-    : new mb.BlobSource(src);
+  const mb = await lib(), source = await sorgente(mb, src);
   const input = new mb.Input({ source, formats: mb.ALL_FORMATS });
   let video = null, audio = [];
   try {
@@ -120,9 +157,25 @@ async function uscita(w, h) {
 
 const pari = (x) => Math.max(2, Math.round(x / 2) * 2);
 
-/** Ritaglia [from, to] in un video a sé, leggero, senza audio. Restituisce null se il browser non ce la fa. */
+/**
+ * Ritaglia [from, to] in un video a sé, leggero, senza audio. Restituisce { blob, offset }: `offset` = dove comincia la scena nel video.
+ * Prima prova a ricodificare (fotogrammi chiave fitti: si salta da una battuta all'altra all'istante), poi a copiare i dati così come sono.
+ * Restituisce null se nessuna delle due strade dà un video che il browser sa mostrare.
+ */
 export async function ritaglia(film, from, to, onP) {
-  if (!film.video || !film.videoOk) return null;
+  if (!film.video) return null;
+  for (const via of [ricodifica, copia]) {
+    try {
+      const r = await via(film, from, to, onP);
+      if (r && (await siVede(r.blob, r.offset + (to - from)))) return r;
+      console.warn('ritaglio scartato', via.name);
+    } catch (e) { console.warn('ritaglio non riuscito', via.name, e); }
+  }
+  return null;
+}
+
+async function ricodifica(film, from, to, onP) {
+  if (!film.videoOk) return null;
   const k = Math.min(1, 1280 / film.w), w = pari(film.w * k), hh = pari(film.h * k);
   const u = await uscita(w, hh);
   if (!u) return null;
@@ -136,7 +189,47 @@ export async function ritaglia(film, from, to, onP) {
   if (!conv.isValid) return null;
   conv.onProgress = (p) => onP?.(p);
   await conv.execute();
-  return new Blob([target.buffer], { type: u.tipo });
+  return { blob: new Blob([target.buffer], { type: u.tipo }), offset: 0 };
+}
+
+/** Copia i dati del video dal fotogramma chiave prima di `from`: niente ricodifica, funziona anche senza WebCodecs. */
+async function copia(film, from, to, onP) {
+  const mb = await lib(), t = film.video, sink = new mb.EncodedPacketSink(t);
+  const primo = (await sink.getKeyPacket(from)) || (await sink.getFirstPacket());
+  if (!primo) return null;
+  const web = /^(vp8|vp9|av1)$/.test(t.codec), target = new mb.BufferTarget();
+  const output = new mb.Output({ format: web ? new mb.WebMOutputFormat() : new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), target });
+  const src = new mb.EncodedVideoPacketSource(t.codec), config = await t.getDecoderConfig(), t0 = primo.timestamp;
+  output.addVideoTrack(src);
+  await output.start();
+  let inizio = true;
+  for await (const p of sink.packets(primo)) {
+    if (p.timestamp > to + 1) break;
+    if (p.timestamp < t0) continue; // fotogrammi che appartengono al gruppo precedente
+    await src.add(p.clone({ timestamp: p.timestamp - t0 }), inizio ? { decoderConfig: config } : undefined);
+    inizio = false;
+    onP?.(Math.min(1, (p.timestamp - t0) / (to - t0)));
+  }
+  src.close();
+  await output.finalize();
+  return { blob: new Blob([target.buffer], { type: web ? 'video/webm' : 'video/mp4' }), offset: Math.max(0, from - t0) };
+}
+
+/** Il browser apre davvero questo video, dura quanto deve e si riesce a saltarci dentro? */
+export async function siVede(blob, durata) {
+  const v = document.createElement('video'), url = URL.createObjectURL(blob);
+  v.muted = true; v.playsInline = true; v.preload = 'auto';
+  const evento = (n, ms) => new Promise((ok) => { const t = setTimeout(() => ok(false), ms); v.addEventListener(n, () => { clearTimeout(t); ok(true); }, { once: true }); v.addEventListener('error', () => { clearTimeout(t); ok(false); }, { once: true }); });
+  try {
+    const pronto = evento('loadeddata', 10000);
+    v.src = url;
+    v.load();
+    if (!(await pronto) || !v.videoWidth) return false;
+    if (Number.isFinite(v.duration) && v.duration < durata - 0.4) return false;
+    const saltato = evento('seeked', 6000);
+    v.currentTime = durata * 0.6;
+    return await saltato;
+  } finally { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(url); }
 }
 
 /** Fotogrammi a certi istanti, come canvas. Restituisce un iteratore: si disegnano man mano che arrivano. */

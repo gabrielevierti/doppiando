@@ -65,8 +65,12 @@ export class Preparazione {
       // video: va in parallelo al resto, usa un'altra parte della macchina
       P('video', 'in-corso', '', 0);
       const clipP = ritaglia(film, from, to, (p) => P('video', null, null, p))
-        .then((b) => { P('video', b ? 'fatto' : 'saltato', b ? `${(b.size / 1048576).toFixed(1).replace('.', ',')} MB` : 'Uso il file così com’è.', 1); return b; })
-        .catch((e) => { console.warn('ritaglio non riuscito', e); P('video', 'saltato', 'Uso il file così com’è.', 1); return null; });
+        .then((r) => {
+          if (r) P('video', 'fatto', `${(r.blob.size / 1048576).toFixed(1).replace('.', ',')} MB`, 1);
+          else if (typeof film.src === 'string') P('video', 'errore', 'Questo browser non riesce a ritagliarlo.', 1);
+          else P('video', 'saltato', 'Uso il file così com’è.', 1);
+          return r;
+        });
       const posterP = fotogramma(film, from + Math.min(dur * 0.4, 6)).catch(() => null);
       // audio
       P('audio', 'in-corso', '', 0);
@@ -151,10 +155,12 @@ export class Preparazione {
       const v = assegnaVoci(personaggi, lines, v16, CHAR_COLORS, voci);
       P('righe', 'fatto', `${v.lines.length} battute, ${v.chars.length === 1 ? 'una voce' : v.chars.length + ' voci'}.`, 1);
       const clip = await clipP, poster = await posterP;
+      // un film in rete senza il suo ritaglio non resta a tempo con l'audio: meglio dirlo che dare una scena rotta
+      if (!clip && typeof film.src === 'string') throw new Error('non riesco a ritagliare il video da questo film. Riprova tra poco, o usa Chrome o Edge aggiornati');
       this._check();
       return {
         durata: dur, lines: v.lines, characters: v.chars.map(({ id, name, color }) => ({ id, name, color })), linguaOrig, avvisi: this.avvisi,
-        clip, poster, from, src: film.src,
+        clip: clip?.blob || null, clipDa: clip?.offset || 0, poster, from, src: film.src,
         media: bed ? { bed: buffer(bed), voice: buffer([voice]), mix: null } : { bed: null, voice: null, mix: buffer([L, R]) },
       };
     } finally { if (mio) film.chiudi(); }
@@ -180,17 +186,34 @@ async function a16k(x) {
 
 const wav = (b) => new Blob([encodeWav(Array.from({ length: b.numberOfChannels }, (_, i) => b.getChannelData(i)), b.sampleRate)], { type: 'audio/wav' });
 
+/** Versione della preparazione. Le scene fatte con una versione più vecchia si rifanno quando si aprono. */
+export const PREP = 2;
+
+/** Le scene preparate con la prima versione potevano restare agganciate al film in rete, fuori tempo: qui si ritaglia il pezzo e si salva. */
+export async function riparaVideo(p, onP) {
+  const film = await apriFilm(p.remoto);
+  try {
+    const r = await ritaglia(film, p.videoOffset, p.videoOffset + p.duration, onP);
+    if (!r) throw new Error('non riesco a ritagliare il video. Riprova tra poco, o usa Chrome o Edge aggiornati');
+    await db.put('media', p.id + ':video', r.blob);
+    (p.mediaKeys ||= {}).video = p.id + ':video';
+    p.videoOffset = r.offset; p.prep = PREP; p.mediaStamp = Date.now();
+    delete p.remoto;
+    forgetMedia(p.id);
+    await saveProject(p);
+  } finally { film.chiudi(); }
+}
+
 /** Salva nell'archivio del browser il risultato di una preparazione. `base` = campi della scena (titolo, crediti…). */
 export async function salvaScena(r, base = {}) {
   const p = {
     id: uid('s-'), createdAt: Date.now(), takes: {}, zones: [], mix: { bed: 1, orig: 1, voice: 1 }, role: null, language: 'it', summary: '', credits: '', license: '',
     ...base,
-    originalLanguage: r.linguaOrig || base.originalLanguage || '', duration: r.durata, videoOffset: 0, characters: r.characters, lines: r.lines, avvisi: r.avvisi,
+    originalLanguage: r.linguaOrig || base.originalLanguage || '', duration: r.durata, videoOffset: r.clipDa || 0, prep: PREP, characters: r.characters, lines: r.lines, avvisi: r.avvisi,
   };
   const keys = {}, put = async (kind, blob) => { if (!blob) return; await db.put('media', p.id + ':' + kind, blob); keys[kind] = p.id + ':' + kind; };
   if (r.clip) await put('video', r.clip);
-  else if (typeof r.src === 'string') { p.remoto = r.src; p.videoOffset = r.from; } // niente ritaglio: il video resta dov'è, in rete
-  else { await put('video', r.src); p.videoOffset = r.from; }
+  else { await put('video', r.src); p.videoOffset = r.from; } // file del computer che non si ritaglia: si usa intero
   for (const k of ['bed', 'voice', 'mix']) if (r.media[k]) await put(k, wav(r.media[k]));
   await put('poster', r.poster);
   p.mediaKeys = keys;

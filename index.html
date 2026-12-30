@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Doppiando, la sala di doppiaggio libera</title>
-<meta name="description" content="Impara a doppiare nel browser, gratis e senza account. Cinquanta scene pronte, cinquanta film liberi da cui scegliere la tua, un’academy completa. Incidi, riguarda la scena con la tua voce, scarica il video.">
+<meta name="description" content="Impara a doppiare nel browser, gratis e senza account. Cinquanta scene pronte, cinquanta film liberi da cui scegliere la tua, un’academy completa fino al portfolio e alla ricerca di lavoro. Incidi, riguarda la scena con la tua voce, scarica il video.">
 <meta name="theme-color" content="#ebca62">
 <meta property="og:title" content="Doppiando, la sala di doppiaggio libera">
 <meta property="og:description" content="Scegli una scena, metti la tua voce, riguardala. Gratis, in italiano, nel browser.">
@@ -37,12 +37,10 @@
     <a class="marchio" href="#scene"><img src="marchio/doppiando.svg" alt="Doppiando, pagina iniziale" width="136" height="38"></a>
     <nav class="nav" aria-label="Sezioni">
       <a href="#scene">Scene</a>
-      <a href="#cineteca">Cineteca</a>
-      <a href="#crea">Importa</a>
+      <a href="#crea">Importa un film</a>
       <a href="#academy">Academy</a>
       <a href="#palestra">Palestra</a>
       <a href="#reel">Il tuo reel</a>
-      <a href="#community">Community</a>
     </nav>
     <span class="spazio"></span>
     <button class="btn-leggero" id="apri-impostazioni" type="button"><svg class="ico"><use href="#i-regola"/></svg>Microfono</button>
@@ -116,19 +114,8 @@
       <div class="scene" id="elenco-mie"></div>
     </div>
 
-    <div class="sezione porte">
-      <div class="porta">
-        <h3>Importa una scena da un tuo film</h3>
-        <p class="mut">Trascini il file e scegli il pezzo. Voci e colonna si separano da sole, le battute si scrivono da sole.</p>
-        <a class="btn btn-pieno" href="#crea">Importa un film</a>
-      </div>
-      <div class="porta" id="porta-pack">
-        <h3>Apri un pack</h3>
-        <p class="mut">Un file <code>.zip</code> esportato da Doppiando, o il solo copione in <code>.json</code>. Puoi anche trascinarlo qui.</p>
-        <label class="btn" for="file-pack">Scegli il file</label>
-        <input type="file" id="file-pack" accept=".zip,.json,application/zip,application/json" hidden>
-      </div>
-    </div>
+    <p class="sezione pack-riga" id="porta-pack">Hai un pack di Doppiando, o il copione di un amico? <label class="btn btn-piccolo" for="file-pack">Apri il file</label> <span class="mut">Puoi anche trascinarlo qui.</span>
+      <input type="file" id="file-pack" accept=".zip,.json,application/zip,application/json" hidden></p>
   </section>
 
   <!-- CINETECA -->
@@ -140,15 +127,18 @@
       <div class="sala-testa">
         <button type="button" class="btn-piccolo" id="l-esci"><svg class="ico"><use href="#i-indietro"/></svg>Scene</button>
         <h2 id="l-titolo">Scena</h2>
-        <span class="cont" id="l-cont"></span>
-        <div class="tacche" id="l-tacche" aria-hidden="true"></div>
         <span class="spazio"></span>
-        <button type="button" class="btn-piccolo" id="l-copione-b" hidden>Copione</button>
-        <button type="button" class="btn-piccolo" id="l-provino" aria-pressed="false">Provino</button>
-        <button type="button" class="btn-piccolo" id="l-regia">Regia ed effetti</button>
-        <button type="button" class="btn-piccolo btn-guarda" id="l-guarda"><svg class="ico"><use href="#i-play"/></svg>Guarda la scena</button>
+        <details class="altro" id="l-altro">
+          <summary class="btn-piccolo">Altro</summary>
+          <div class="altro-voci">
+            <button type="button" id="l-regia"><b>Mix, effetti ed esportazione</b><span>Volumi, eco, telefono, file da scaricare</span></button>
+            <button type="button" id="l-provino" aria-pressed="false"><b id="l-provino-t">Fai un provino</b><span>Un ascolto, due tentativi, il voto alla fine</span></button>
+            <button type="button" id="l-copione-b" hidden><b>Correggi il copione</b><span>Testo, tempi e personaggi</span></button>
+          </div>
+        </details>
+        <button type="button" class="btn-guarda" id="l-guarda"><svg class="ico"><use href="#i-schermo"/></svg>Guarda la scena</button>
       </div>
-      <div class="provino-banda" id="l-provino-banda" hidden>Provino in corso: un solo ascolto e due tentativi per battuta. Le note del direttore arrivano alla fine.</div>
+      <div class="provino-banda" id="l-provino-banda" hidden>Provino in corso: un solo ascolto e due tentativi per battuta. Le note del direttore arrivano alla fine. <button type="button" class="btn-piccolo" id="l-provino-stop">Interrompi</button></div>
       <div class="sala-corpo">
         <div class="schermo" id="l-schermo">
           <video id="l-video" playsinline muted preload="auto"></video>
@@ -157,11 +147,12 @@
           <div class="tc" id="l-tc">00:00,0</div>
           <div class="rec" id="l-rec" hidden><span>pronto</span></div>
           <div class="lancio" id="l-lancio" hidden aria-hidden="true"><i></i></div>
+          <div class="attesa" id="l-attesa" hidden role="status"><i></i><span>Carico la scena…</span></div>
         </div>
         <div class="copione" id="l-copione">
           <div class="cp-testa">
             <span class="cp-chi" id="l-cp-chi"></span><span class="cp-nota" id="l-cp-nota"></span>
-            <span class="cp-durata" id="l-cp-durata"></span>
+            <span class="cp-durata"><span>battuta <span id="l-cont"></span></span><span id="l-cp-durata"></span></span>
           </div>
           <p class="cp-battuta" id="l-battuta"></p>
           <p class="cp-orig" id="l-orig"></p>
@@ -174,59 +165,52 @@
           <div class="cp-legenda"><span><i style="background:var(--blu)"></i>Originale</span><span><i style="background:var(--rosso)"></i>Il tuo take</span><span class="livello" style="margin-left:auto;color:var(--grafite-2)">Microfono <span class="barra" style="background:var(--carta-2)"><i id="l-livello"></i></span></span></div>
         </div>
       </div>
-      <div class="modi-riga"><div class="modi" id="l-modi" role="group" aria-label="Come incidere"></div><span id="l-modo-hint"></span><span class="spazio"></span><span class="salvato" id="l-salvato" aria-live="polite"></span><label class="sr" for="l-ruolo">Personaggio da doppiare</label><select id="l-ruolo"></select></div>
       <div class="comandi">
-        <button type="button" class="b-ascolta" id="b-ascolta"><span><svg class="ico"><use href="#i-cuffie"/></svg> Ascolta l’originale</span><small>Tasto A</small></button>
+        <button type="button" class="b-passo" id="b-prec" aria-label="Battuta precedente" title="Battuta precedente"><svg class="ico"><use href="#i-indietro"/></svg></button>
+        <button type="button" class="b-ascolta" id="b-ascolta"><span><svg class="ico"><use href="#i-cuffie"/></svg> <span id="b-ascolta-t">Ascolta l’originale</span></span><small>Tasto A</small></button>
         <button type="button" class="b-incidi" id="b-incidi"><span><svg class="ico"><use href="#i-rec"/></svg> <span id="b-incidi-t">Incidi</span></span><small id="b-incidi-s">Barra spaziatrice</small></button>
-        <button type="button" class="b-take" id="b-take"><span><svg class="ico"><use href="#i-play"/></svg> Il tuo take</span><small id="b-take-s">Tasto T</small></button>
-        <button type="button" class="b-finqui" id="b-finqui"><span><svg class="ico"><use href="#i-schermo"/></svg> Guarda fin qui</span><small>Tasto V</small></button>
+        <button type="button" class="b-take" id="b-take"><span><svg class="ico"><use href="#i-play"/></svg> <span id="b-take-t">Riascoltati</span></span><small id="b-take-s">Tasto T</small></button>
+        <button type="button" class="b-passo b-succ" id="b-succ" aria-label="Battuta successiva" title="Battuta successiva"><svg class="ico"><use href="#i-avanti"/></svg></button>
       </div>
-      <div class="riga-nav">
-        <button type="button" id="b-prec"><svg class="ico"><use href="#i-indietro"/></svg>Precedente</button>
+      <div class="sala-piede">
         <div class="stato" id="l-stato" aria-live="polite"></div>
-        <button type="button" class="b-succ" id="b-succ">Successiva<svg class="ico"><use href="#i-avanti"/></svg></button>
+        <label>Incidi <select id="l-modo"><option value="una">una battuta alla volta</option><option value="scena">tutta la scena di seguito</option></select></label>
+        <label>Doppi <select id="l-ruolo"></select></label>
       </div>
     </div>
 
     <div class="anello" id="l-anello" role="group" aria-label="Tutte le battute della scena"></div>
     <div class="anello-legenda" id="l-anello-legenda"></div>
 
-    <div class="sotto">
-      <div class="pannello">
-        <h3>Confronto</h3>
-        <div class="riga" style="margin-bottom:.7rem">
-          <button type="button" class="btn-piccolo" id="c-orig"><svg class="ico" style="color:var(--blu)"><use href="#i-play"/></svg>Solo l’originale</button>
-          <button type="button" class="btn-piccolo" id="c-tu"><svg class="ico" style="color:var(--rosso)"><use href="#i-play"/></svg>Solo la tua voce</button>
-          <button type="button" class="btn-piccolo" id="c-alterna">Prima l’originale, poi tu</button>
-          <button type="button" class="btn-piccolo" id="c-scena">La tua voce sul video</button>
-        </div>
-        <div class="proposta" id="c-proposta" hidden>
-          <p><span class="matita-blu">Il direttore:</span> <span id="c-proposta-t"></span></p>
-          <button type="button" class="btn-piccolo btn-rosso" id="c-proposta-b">Rifalla così</button>
-          <button type="button" class="btn-piccolo" id="c-proposta-altra">Un’altra indicazione</button>
-        </div>
+    <div class="pannello dopo-take" id="l-dopo" hidden>
+      <div class="proposta" id="c-proposta">
+        <p><span class="matita-blu">Il direttore:</span> <span id="c-proposta-t"></span></p>
+        <button type="button" class="btn-piccolo btn-rosso" id="c-proposta-b">Rifalla così</button>
+        <button type="button" class="btn-piccolo" id="c-proposta-altra">Un’altra indicazione</button>
+      </div>
+      <div class="riga"><button type="button" class="btn-piccolo" id="c-alterna"><svg class="ico"><use href="#i-play"/></svg>Confronta: prima l’originale, poi tu</button></div>
+      <details class="sistema" id="l-sistema">
+        <summary>Sistema questo take</summary>
         <ul class="take-lista" id="c-take"></ul>
         <div class="riga">
-          <span class="mut">Sposta il take</span>
+          <span class="mut">Sposta</span>
           <button type="button" class="btn-piccolo" id="c-prima">Prima di 0,05 s</button>
           <button type="button" class="btn-piccolo" id="c-dopo">Dopo di 0,05 s</button>
           <span class="mut" id="c-sposta"></span>
         </div>
-        <div class="riga" style="margin-top:.8rem">
-          <button type="button" class="btn-piccolo" id="c-parole">Controlla le parole</button>
-          <span class="mut" id="c-parole-stato" style="font-size:.9rem"></span>
+        <div class="riga">
+          <label for="c-effetto" class="mut">Effetto</label>
+          <select id="c-effetto"></select>
+          <span class="mut" id="c-effetto-hint"></span>
         </div>
-        <ul class="note" id="c-parole-note" style="margin-top:.4rem"></ul>
-      </div>
-      <div class="pannello">
-        <h3>Effetto su questa battuta</h3>
-        <p class="mut" style="font-size:.95rem">Telefono, chiesa, pensiero… Lo senti mentre riascolti e finisce nel video esportato. Per sfumarlo o farlo cambiare a metà battuta usa la regia.</p>
-        <label class="sr" for="c-effetto">Effetto</label>
-        <select id="c-effetto" style="width:100%"></select>
-        <p class="mut" id="c-effetto-hint" style="font-size:.9rem;margin:.5rem 0 0"></p>
-        <div class="avviso" id="c-cuffie" hidden>Stai sentendo l’originale in cuffia mentre incidi. Con le casse finirebbe nel microfono.</div>
-      </div>
+        <div class="riga">
+          <button type="button" class="btn-piccolo" id="c-parole">Controlla le parole</button>
+          <span class="mut" id="c-parole-stato"></span>
+        </div>
+        <ul class="note" id="c-parole-note"></ul>
+      </details>
     </div>
+    <div class="avviso" id="c-cuffie" hidden>Stai sentendo l’originale in cuffia mentre incidi. Con le casse finirebbe nel microfono.</div>
   </section>
 
   <!-- REGIA -->
@@ -293,7 +277,7 @@
 <footer class="piede">
   <div class="piede-in">
     <span>Doppiando è libero e gratuito. Codice MIT, testi CC BY-SA 4.0, © Gabriele Vierti e chi contribuisce.</span>
-    <span><button type="button" class="btn-leggero btn-piccolo" id="apri-crediti">Crediti e licenze</button></span>
+    <span class="piede-link"><a href="#community">Community</a><button type="button" class="btn-leggero btn-piccolo" id="apri-crediti">Crediti e licenze</button></span>
   </div>
 </footer>
 

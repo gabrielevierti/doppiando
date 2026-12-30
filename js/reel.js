@@ -52,7 +52,7 @@ export async function openReel() {
   box.innerHTML = '';
   box.append(h('div.pagina', {},
     h('h1', { id: 't-reel', style: { font: '700 clamp(2rem,4vw,3rem)/1.05 var(--f-script)', letterSpacing: '-0.03em' } }, 'Il tuo reel'),
-    h('p.mut', { style: { fontSize: '1.08rem' } }, 'Scegli le battute che ti vengono meglio: Doppiando le monta in un video con il tuo nome in apertura e i crediti in coda. Un reel da mandare a una scuola o a uno studio dura un minuto, un minuto e mezzo.'),
+    h('p.mut', { style: { fontSize: '1.08rem' } }, 'Scegli le battute che ti vengono meglio: Doppiando le monta in un video con il tuo nome in apertura e i crediti in coda. Da mandare a una scuola o a uno studio dura un minuto, un minuto e mezzo: ', h('a', { href: '#academy/portfolio/2' }, 'come scegliere i pezzi'), '.'),
     h('div.avviso', {}, h('b', {}, 'Prima di pubblicarlo. '), 'Le scene del catalogo hanno licenza libera: il reel si può mettere online lasciando i crediti in coda, che Doppiando aggiunge da solo. Le scene che hai creato tu da film o serie protetti restano per esercizio: il reel che le contiene tienilo per te, o mandalo in privato a chi te lo chiede.'),
     h('div.riga', { style: { gap: '1rem', flexWrap: 'wrap', margin: '1rem 0' } },
       h('div.campo', { style: { flex: '1 1 220px' } }, h('label', { for: 'reel-nome' }, 'Il tuo nome'), h('input', { id: 'reel-nome', value: R.name, placeholder: 'Nome e cognome', oninput: (e) => { R.name = e.target.value; prefs.write('reel-nome', R.name); } })),

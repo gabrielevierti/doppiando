@@ -2,7 +2,8 @@
 import { $, $$, h, toast, drawGrade, download, slug } from './ui.js';
 import { engine, settings, saveSettings } from './audio.js';
 import { importPack, exportPack } from './pack.js';
-import { listProjects, deleteProject } from './store.js';
+import { listProjects, deleteProject, loadProject } from './store.js';
+import { PREP } from './preparatore.js';
 import { initLeggio, openLeggio, stopAll } from './leggio.js';
 import { catalogo, immagine, apriScena } from './catalogo.js';
 import { tesseraScena, avanzamento } from './tessere.js';
@@ -24,11 +25,11 @@ async function route() {
   if (key !== 'regia') lazy.regia?.stopRegia?.();
   $('#d-proiezione')?.open && $('#d-proiezione').close();
   for (const [k, sel] of Object.entries(views)) $(sel).classList.toggle('on', k === key);
-  for (const a of $$('.nav a')) { if (a.getAttribute('href') === '#' + (key === 'leggio' || key === 'regia' ? 'scene' : key)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  for (const a of $$('.nav a')) { if (a.getAttribute('href') === '#' + (key === 'leggio' || key === 'regia' || key === 'cineteca' ? 'scene' : key)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   window.scrollTo(0, 0);
   try {
     if (key === 'scene') await renderHome();
-    else if (key === 'leggio') await openLeggio(arg);
+    else if (key === 'leggio') { if (await aggiorna(arg)) await openLeggio(arg); }
     else if (key === 'cineteca') { lazy.cineteca ||= await import('./cineteca.js'); await lazy.cineteca.openCineteca(arg, { navigate }); }
     else if (key === 'regia') { lazy.regia ||= await import('./regia.js'); await lazy.regia.openRegia(arg, { navigate }); }
     else if (key === 'reel') { lazy.reel ||= await import('./reel.js'); await lazy.reel.openReel({ navigate }); }
@@ -49,6 +50,16 @@ const PRIME = 12;
 let cat = { film: [], scene: [] }, perId = new Map();
 
 const progettoDi = (s) => { const a = perId.get('cat-' + s.id), b = perId.get('pack-' + s.id); return a && Object.keys(a.takes || {}).length ? a : b || a || null; };
+/** Una scena del catalogo preparata da una versione vecchia del sito si rifà adesso. Falso se la persona annulla. */
+async function aggiorna(id) {
+  const p = id.startsWith('cat-') ? await loadProject(id) : null;
+  if (!p || (p.prep || 1) >= PREP) return true;
+  const s = (await catalogo()).scene.find((x) => 'cat-' + x.id === id);
+  if (!s) return true;
+  try { if (await apriScena(s, true)) return true; } catch (e) { toast('Non riesco a rifare la scena: ' + e.message, 9000); }
+  navigate('#scene');
+  return false;
+}
 async function doppia(s) { const p = await apriScena(s); if (p) navigate('#leggio/' + p.id); }
 
 /** Alterna i generi, così le prime scene che si vedono non sono tutte dello stesso film. */

@@ -22,9 +22,9 @@ Niente account, niente server: la voce di chi incide resta sul suo computer.
 
 1. **Ascolta** l’originale (tasto <kbd>A</kbd>).
 2. **Incidi** (<kbd>barra</kbd>). Una riga attraversa lo schermo per meno di un secondo: quando tocca il fondo, tocca a te. Niente bip, e in cuffia mai la tua voce di prima: solo la colonna e gli altri personaggi.
-3. **Guarda** la scena con la tua voce sopra (<kbd>V</kbd>), quando vuoi: anche dopo una battuta sola. Finita l’ultima, la proiezione parte da sé.
+3. **Guarda la scena** con la tua voce sopra (<kbd>V</kbd>), quando vuoi: anche dopo una battuta sola. Finita l’ultima, la proiezione parte da sé.
 
-Si può incidere una battuta per volta, di fila senza fermarsi, o tutta la scena in un colpo. A ogni take il direttore ti dice se sei in tempo, se sfori, se sei piatto, e ti propone un’altra intenzione.
+Si può incidere una battuta alla volta o tutta la scena di seguito. A ogni take il direttore ti dice se sei in tempo, se sfori, se sei piatto, e ti propone un’altra intenzione.
 
 ## Che cosa c’è dentro
 
@@ -42,14 +42,14 @@ Si può incidere una battuta per volta, di fila senza fermarsi, o tutta la scena
 <td><img src="docs/palestra.jpg" alt="L’allenamento del giorno in palestra"></td>
 </tr>
 <tr>
-<td valign="top"><b>L’academy.</b> 65 lezioni in 10 moduli: fiato, dizione, copione, sinc, recitazione, generi, adattamento, home studio, lavoro. Ogni lezione finisce con qualcosa da fare: una prova al microfono, una domanda, una scena. Più un glossario di 71 voci.</td>
+<td valign="top"><b>L’academy.</b> 79 lezioni in 12 moduli: fiato, dizione, copione, sinc, recitazione, generi, adattamento, home studio. Gli ultimi tre insegnano a farsi un portfolio e a cercare lavoro, con i modelli da copiare. Ogni lezione finisce con qualcosa da fare: una prova al microfono, una domanda, una scena. Più un glossario di 71 voci.</td>
 <td valign="top"><b>La palestra.</b> Riscaldamento, fiato, 18 scioglilingua, vocali e doppie, battute a tempo, una frase in 14 intenzioni, versi e reazioni, letture, copioni a prima vista. Ogni giorno un allenamento diverso.</td>
 </tr>
 </table>
 
 E poi:
 
-- **Regia**: mix, 15 effetti (telefono, radio, chiesa, pensiero…) disegnati sulla linea del tempo, take da trascinare per correggere il sinc.
+- **Mix, effetti ed esportazione**: volumi, 15 effetti (telefono, radio, chiesa, pensiero…) disegnati sulla linea del tempo, take da trascinare per correggere il sinc.
 - **Provino**: un ascolto, due tentativi, il voto solo alla fine. Come in sala.
 - **In coppia**: mandi un file con le tue battute, l’altra persona incide le sue.
 - **Il tuo reel**: le battute migliori montate in un video, orizzontale o verticale.
@@ -106,7 +106,7 @@ Se il repository cambia nome o proprietario, aggiorna `REPO` in `js/community.js
 <details>
 <summary><b>Una scena</b></summary>
 
-Il modo semplice: apri un film in cineteca, prepara la scena, correggi il copione, poi dalla Regia esporta *Solo il copione*.
+Il modo semplice: apri un film in cineteca, prepara la scena, correggi il copione, poi dal leggio, in *Altro*, apri *Mix, effetti ed esportazione* ed esporta *Solo il copione*.
 
 Per metterla nel catalogo si aggiunge una voce a `catalogo/scene.json`. I tempi sono in secondi dall’inizio del film.
 
@@ -160,6 +160,14 @@ D: La domanda?
 ::: scena terrore-barone
 Che cosa allenare in questa scena.
 :::
+
+::: modello Mail a uno studio
+Testo da copiare, con il suo pulsante.
+:::
+
+::: lista nome-della-lista
+Una riga per ogni casella da spuntare
+:::
 ```
 </details>
 
@@ -207,7 +215,7 @@ js/app.js                  avvio, navigazione, pagina delle scene
 js/leggio.js               il leggio
 js/audio.js                microfono, trasporto, mix
 js/proiezione.js           rivedere la scena doppiata
-js/regia.js  js/fx.js      regia ed effetti
+js/regia.js  js/fx.js      mix ed effetti
 js/export.js  js/media.js  video in entrata e in uscita
 js/crea.js  js/scegli.js   importare un film e scegliere il pezzo
 js/preparatore.js          da un pezzo di film a una scena pronta

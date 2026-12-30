@@ -20,7 +20,9 @@ function monta() {
     h('div.pr-schermo', { id: 'pr-schermo' },
       h('video', { id: 'pr-video', playsinline: true, muted: true, preload: 'auto' }),
       h('p.pr-sotto', { id: 'pr-sotto', 'aria-live': 'off' }),
-      h('button.pr-via', { type: 'button', id: 'pr-via', html: '<svg class="ico"><use href="#i-play"/></svg><span></span>' })),
+      h('div.pr-fine', { id: 'pr-fine' },
+        h('button.pr-via', { type: 'button', id: 'pr-via', html: '<svg class="ico"><use href="#i-play"/></svg><span></span>' }),
+        h('button.pr-resto', { type: 'button', id: 'pr-resto', hidden: true }, 'Vedi anche il resto'))),
     h('div.pr-barra', {},
       h('button.pr-play', { type: 'button', id: 'pr-play', 'aria-label': 'Riproduci', html: '<svg class="ico"><use href="#i-play"/></svg>' }),
       h('div.pr-linea', { id: 'pr-linea', role: 'slider', tabindex: 0, 'aria-label': 'Posizione nella scena', 'aria-valuemin': 0 }, h('div.pr-battute', { id: 'pr-battute' }), h('i', { id: 'pr-testina' })),
@@ -30,15 +32,15 @@ function monta() {
       h('label', { for: 'pr-mancanti' }, 'Battute che mancano'),
       h('select', { id: 'pr-mancanti' }, h('option', { value: 'originale' }, 'con la voce originale'), h('option', { value: 'mute' }, 'mute')),
       h('span.spazio'),
-      h('button.btn-piccolo', { type: 'button', id: 'pr-regia' }, 'Regia ed effetti'),
+      h('button.btn-piccolo', { type: 'button', id: 'pr-regia' }, 'Mix ed effetti'),
       h('button.btn-giallo', { type: 'button', id: 'pr-esporta' }, 'Scarica il video')),
     h('div.pr-stato', { id: 'pr-stato', hidden: true }, h('div.progresso', {}, h('i', { id: 'pr-prog' })), h('p', { id: 'pr-msg' })));
   document.body.append(d);
   $('#pr-mancanti').value = opz.mancanti;
   $('#pr-c-sotto').onchange = (e) => { opz.sotto = e.target.checked; prefs.write('proiezione', opz); sottotitolo(P.t); };
   $('#pr-mancanti').onchange = (e) => { opz.mancanti = e.target.value; prefs.write('proiezione', opz); if (P.player) suona(); };
-  $('#pr-play').onclick = $('#pr-via').onclick = () => (P.player ? pausa() : suona());
-  $('#pr-video').onclick = () => (P.player ? pausa() : suona());
+  $('#pr-play').onclick = $('#pr-via').onclick = $('#pr-video').onclick = () => (P.player ? pausa() : suona());
+  $('#pr-resto').onclick = () => { P.o.to = P.o.project.duration; $('#pr-linea').classList.remove('parziale'); suona(); };
   $('#pr-chiudi').onclick = () => d.close();
   $('#pr-regia').onclick = () => { const go = P.o.onNavigate, id = P.o.project.id; d.close(); go('#regia/' + id); };
   $('#pr-esporta').onclick = esporta;
@@ -59,21 +61,20 @@ function monta() {
   d.addEventListener('close', () => { P.cancelled = true; pausa(); $('#pr-video').removeAttribute('src'); $('#pr-video').load(); });
 }
 
-/**
- * Apre la proiezione. `to` = dove fermarsi (per «fin qui»), `fine` = hai appena completato la scena.
- */
-export async function apriProiezione({ project, media, scene, from = 0, to, fine = false, finQui = false, onNavigate, onBattuta }) {
+/** Apre la proiezione. `parziale` = la scena non è finita: ci si ferma a `to`, dopo l'ultima battuta incisa. `fine` = l'hai appena completata. */
+export async function apriProiezione({ project, media, scene, from = 0, to, fine = false, parziale = false, onNavigate, onBattuta }) {
   monta();
   P.o = { project, media, scene, onNavigate, onBattuta, to: to ?? project.duration };
   P.busy = false; P.cancelled = false;
   const incise = project.lines.filter((l) => activeTake(project, l.id)).length;
-  $('#pr-titolo').textContent = fine ? 'Scena completa: ecco il tuo doppiaggio' : finQui ? 'La scena fin qui' : project.title;
-  $('#pr-via span').textContent = fine ? 'Guarda la tua scena' : finQui ? 'Guarda fin qui' : 'Guarda la scena doppiata';
+  $('#pr-titolo').textContent = fine ? 'Scena completa: ecco il tuo doppiaggio' : parziale ? `${project.title}, fin dove sei arrivato` : project.title;
+  $('#pr-via span').textContent = fine ? 'Guarda la tua scena' : 'Guarda la scena';
+  $('#pr-resto').hidden = true;
   $('#pr-stato').hidden = true;
   $('#pr-esporta').hidden = !media.video || !incise;
   $('#pr-esporta').disabled = false;
   const v = $('#pr-video');
-  if (media.video) { v.src = media.video; if (media.remoto) v.crossOrigin = 'anonymous'; v.hidden = false; } else v.hidden = true;
+  if (media.video) { v.src = media.video; v.hidden = false; } else v.hidden = true;
   const box = $('#pr-battute');
   box.innerHTML = '';
   for (const l of project.lines) {
@@ -87,10 +88,10 @@ export async function apriProiezione({ project, media, scene, from = 0, to, fine
   }
   $('#pr-linea').setAttribute('aria-valuemax', Math.round(project.duration));
   $('#pr-linea').style.setProperty('--fin', (P.o.to / project.duration) * 100 + '%');
-  $('#pr-linea').classList.toggle('parziale', finQui);
+  $('#pr-linea').classList.toggle('parziale', parziale);
   if (!$('#d-proiezione').open) $('#d-proiezione').showModal();
   posiziona(from);
-  $('#pr-via').hidden = false;
+  $('#pr-fine').hidden = false;
   if (!fine) suona();
   else $('#pr-via').focus();
 }
@@ -125,27 +126,28 @@ async function suona() {
   if (P.busy) return;
   const o = P.o, { project, scene } = o;
   if (P.t >= o.to - 0.05) P.t = P.t >= project.duration - 0.1 || o.to < project.duration ? 0 : P.t;
-  $('#pr-via').hidden = true;
+  $('#pr-fine').hidden = true;
   $('#pr-play use').setAttribute('href', '#i-pause');
   $('#pr-play').setAttribute('aria-label', 'Pausa');
   const fatte = [...scene.takes.keys()];
   const muto = opz.mancanti === 'mute';
-  const p = await engine.play({
-    scene, from: P.t, to: P.t < o.to ? o.to : project.duration, video: o.media.video ? $('#pr-video') : null, videoOffset: project.videoOffset || 0,
-    replaced: new Set(muto ? project.lines.map((l) => l.id) : fatte),
-    onTime: mostraTempo,
-    onEnd: (finita) => {
-      if (P.player === p) P.player = null;
-      $('#pr-play use').setAttribute('href', '#i-play');
-      $('#pr-play').setAttribute('aria-label', 'Riproduci');
-      if (finita) { $('#pr-via').hidden = false; $('#pr-via span').textContent = 'Riguarda'; }
-    },
-  });
-  P.player = p;
-  if (p.stopped) P.player = null;
+  const io = (P.player = {}); // segnaposto: mentre il video si mette in posizione si può già premere pausa
+  const giu = () => { $('#pr-play use').setAttribute('href', '#i-play'); $('#pr-play').setAttribute('aria-label', 'Riproduci'); };
+  try {
+    await engine.play({
+      scene, from: P.t, to: P.t < o.to ? o.to : project.duration, video: o.media.video ? $('#pr-video') : null, videoOffset: project.videoOffset || 0,
+      replaced: new Set(muto ? project.lines.map((l) => l.id) : fatte),
+      onTime: mostraTempo,
+      onEnd: (finita) => {
+        if (P.player === io) P.player = null;
+        if (!P.player) giu();
+        if (finita) { $('#pr-fine').hidden = false; $('#pr-via span').textContent = 'Riguarda'; $('#pr-resto').hidden = o.to >= project.duration - 0.05; }
+      },
+    });
+  } catch (e) { if (P.player === io) P.player = null; giu(); $('#pr-fine').hidden = false; toast(e.message, 6000); }
 }
 
-function pausa() { const p = P.player; P.player = null; p?.stop(false); }
+function pausa() { if (!P.player) return; P.player = null; engine.stop(); }
 
 async function esporta() {
   if (P.busy) { P.cancelled = true; return; }

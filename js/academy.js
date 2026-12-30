@@ -62,6 +62,15 @@ export function rendi(testo) {
 function blocco(tipo, arg, righe) {
   const campi = () => Object.fromEntries(righe.map((r) => r.match(/^(\w+):\s*(.*)$/)).filter(Boolean).map((m) => [m[1], m[2]]));
   if (tipo === 'copione') return h('pre.copione-es', {}, righe.join('\n'));
+  if (tipo === 'modello') {
+    const testo = righe.join('\n'), b = h('button.btn-piccolo', { type: 'button' }, 'Copia');
+    b.onclick = async () => { try { await navigator.clipboard.writeText(testo); b.textContent = 'Copiato'; } catch { b.textContent = 'Selezionalo e copialo a mano'; } setTimeout(() => (b.textContent = 'Copia'), 2500); };
+    return h('figure.modello', {}, h('figcaption', {}, h('b', {}, arg || 'Modello'), b), h('pre', {}, testo));
+  }
+  if (tipo === 'lista') {
+    const chiave = 'lista-' + arg, fatti = new Set(prefs.read(chiave, []));
+    return h('ul.lista-spunte', {}, ...righe.filter((r) => r.trim()).map((r, i) => h('li', {}, h('label', {}, h('input', { type: 'checkbox', checked: fatti.has(i), onchange: (e) => { e.target.checked ? fatti.add(i) : fatti.delete(i); prefs.write(chiave, [...fatti]); } }), h('span', { html: inline(r.trim()) })))));
+  }
   if (tipo === 'nota') return h('aside.nota', {}, ...rendi(righe.join('\n')).childNodes);
   if (tipo === 'prova') {
     const c = campi();
@@ -111,7 +120,7 @@ async function copertina(v, mod, tutte) {
   const tappe = h('div.tappe', { id: 'tappe' });
   v.append(
     h('h1.titolone', { id: 't-academy' }, 'L’academy del doppiaggio'),
-    h('p.mut.sommario', {}, `${tutte.length} lezioni in ${mod.length} moduli, dal primo respiro al contratto. Ogni lezione finisce con qualcosa da fare: registrarti, rispondere, aprire una scena al leggio.`),
+    h('p.mut.sommario', {}, `${tutte.length} lezioni in ${mod.length} moduli, dal primo respiro alla prima mail a uno studio. Ogni lezione finisce con qualcosa da fare: registrarti, rispondere, aprire una scena al leggio.`),
     h('div.ac-avvio', {},
       prossima ? h('a.btn.btn-pieno.btn-grande', { href: '#academy/' + prossima.l.id }, n ? `Continua: ${prossima.l.titolo}` : 'Comincia dalla prima lezione') : h('p', {}, h('b', {}, 'Le hai fatte tutte.'), ' Torna su quelle che ti sono sembrate facili: di solito erano le più importanti.'),
       h('a.btn.btn-grande', { href: '#academy/glossario' }, 'Il glossario'),
@@ -124,7 +133,7 @@ async function copertina(v, mod, tutte) {
         h('ol', {}, ...m.lezioni.map((l) => h('li', { class: fatte.has(l.id) ? 'fatta' : '' }, h('a', { href: '#academy/' + l.id }, l.titolo), h('span', {}, `${l.minuti} min`)))));
     })),
     h('h2', { style: { marginTop: '2.4rem' } }, 'Il tuo percorso'),
-    h('p.mut', {}, 'Quattro tappe, dalla prima battuta al reel. Le spunte si mettono da sole mentre lavori.'), tappe);
+    h('p.mut', {}, 'Quattro tappe, dalla prima battuta al portfolio. Le spunte si mettono da sole mentre lavori.'), tappe);
   await percorso(tappe, mod);
 }
 
@@ -183,9 +192,9 @@ async function percorso(box, mod) {
       mo('Moduli 7, 8 e 9', 7, 8, 9),
       [fin('avanzato') >= 1, 'Doppia per intero una scena avanzata', scene('avanzato', 'Vai alle scene')],
       [projs.some((p) => !p.builtin && !p.catalogo && completa(p)), 'Doppia una scena scelta o importata da te', h('a', { href: '#cineteca' }, 'Apri la cineteca')],
-      [takes.some((t) => t.from === 'coppia'), 'Doppia una scena in coppia (da Regia, «Invita a doppiare in coppia»)', null]]],
-    ['Il tuo reel', 'Le battute migliori, montate, con il tuo nome sopra.', [
-      mo('Modulo 10', 10),
+      [takes.some((t) => t.from === 'coppia'), 'Doppia una scena in coppia (al leggio: «Altro», «Mix, effetti ed esportazione», «Invita a doppiare in coppia»)', null]]],
+    ['Presentarsi', 'Il demo, la pagina, le prime mail.', [
+      mo('Moduli 10, 11 e 12', 10, 11, 12),
       [buone >= 6, `Metti da parte sei battute con almeno 70 (${Math.min(6, buone)} su 6)`, null],
       [prefs.read('reel-esportato', false), 'Esporta il tuo reel', h('a', { href: '#reel' }, 'Apri il reel')]]],
   ];

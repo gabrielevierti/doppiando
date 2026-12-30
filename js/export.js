@@ -59,7 +59,6 @@ async function registra({ project, media, mixBuf, onProgress, credits, cancelled
   const ctx = await engine.ready();
   const video = document.createElement('video');
   video.muted = true; video.playsInline = true; video.preload = 'auto';
-  if (media.remoto) video.crossOrigin = 'anonymous';
   video.src = media.video;
   await new Promise((res, rej) => { video.onloadeddata = res; video.onerror = () => rej(new Error('Non riesco ad aprire il video della scena.')); });
   const off = project.videoOffset || 0, dur = project.duration;

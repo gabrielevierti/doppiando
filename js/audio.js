@@ -10,6 +10,43 @@ const salvate = prefs.read('settings', {});
 export const settings = Object.assign({}, PREDEFINITE, salvate.v === 2 ? salvate : { latencyMs: salvate.latencyMs || 0, micId: salvate.micId || '', guide: salvate.guide || 0 });
 export const saveSettings = () => prefs.write('settings', settings);
 
+const pausa = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Porta il video su un istante e aspetta che il fotogramma ci sia davvero. */
+export async function posiziona(video, t, ms = 4000) {
+  video.pause();
+  video.playbackRate = 1;
+  if (video.readyState >= 2 && !video.seeking && Math.abs(video.currentTime - t) < 0.02) return true;
+  if (video.readyState < 1 && !(await arriva(video, 'loadedmetadata', ms, () => video.readyState >= 1))) return false;
+  const ok = arriva(video, 'seeked', ms, () => !video.seeking && video.readyState >= 2 && Math.abs(video.currentTime - t) < 0.05);
+  try { video.currentTime = t; } catch { return false; }
+  return ok;
+}
+function arriva(video, evento, ms, gia) {
+  return new Promise((ok) => {
+    const fine = (v) => { clearTimeout(t); clearInterval(c); video.removeEventListener(evento, si); ok(v); }, si = () => fine(true);
+    const t = setTimeout(() => fine(false), ms), c = setInterval(() => { if (gia()) fine(true); }, 60);
+    video.addEventListener(evento, si);
+  });
+}
+
+/** Fa partire il video e dice, appena si muove, quale istante è sullo schermo e quando: { media, perf }. */
+async function parte(video, da, ms = 1500) {
+  const limite = performance.now() + ms, conFotogrammi = 'requestVideoFrameCallback' in video && document.visibilityState === 'visible';
+  try { await Promise.race([video.play(), pausa(ms)]); } catch { return null; }
+  while (performance.now() < limite) {
+    if (conFotogrammi) {
+      const f = await Promise.race([new Promise((r) => video.requestVideoFrameCallback((ora, m) => r({ media: m.mediaTime, perf: m.expectedDisplayTime || ora }))), pausa(400)]);
+      if (f && f.media > da + 0.005) return f;
+      if (!f && video.currentTime > da + 0.03) return { media: video.currentTime, perf: performance.now() };
+    } else {
+      if (video.currentTime > da + 0.03) return { media: video.currentTime, perf: performance.now() };
+      await pausa(8);
+    }
+  }
+  return null;
+}
+
 /** Inviluppo per righe: `base` fuori dagli intervalli, `v` dentro, rampe brevi ai bordi. */
 function intervalPoints(intervals, base, v, ramp = 0.06) {
   if (!intervals.length || base === v) return [[0, base]];
@@ -96,13 +133,26 @@ export class Engine {
     this.player = null;
   }
 
-  async ready() {
-    if (!this.ctx) {
+  /** Crea il motore senza farlo suonare: si può chiamare in ogni momento, anche prima che la persona tocchi la pagina. */
+  prepara() {
+    return (this._pronto ||= (async () => {
       this.ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: 'interactive' });
       await this.ctx.audioWorklet.addModule(WORKLETS);
+      return this.ctx;
+    })().catch((e) => { this._pronto = null; this.ctx = null; throw e; }));
+  }
+
+  /** Motore acceso e uscita audio davvero in moto. Senza un clic il browser lo tiene fermo: non si aspetta all'infinito. */
+  async ready() {
+    const ctx = await this.prepara();
+    if (ctx.state !== 'running') {
+      await Promise.race([ctx.resume(), pausa(2500)]);
+      if (ctx.state !== 'running') throw new Error('Il browser tiene fermo l’audio finché non tocchi la pagina: premi di nuovo.');
+      // cuffie Bluetooth e schede audio ci mettono un attimo a svegliarsi: si parte quando l'orologio audio cammina
+      const t = ctx.currentTime;
+      for (let i = 0; i < 40 && ctx.currentTime < t + 0.05; i++) await pausa(20);
     }
-    if (this.ctx.state !== 'running') await this.ctx.resume();
-    return this.ctx;
+    return ctx;
   }
 
   get outLatency() { const c = this.ctx; return c ? (c.outputLatency || 0) + (c.baseLatency || 0) : 0; }
@@ -177,46 +227,64 @@ export class Engine {
 
   /* ---------------- trasporto ---------------- */
   /**
-   * Suona la scena da `from` a `to`. L'orologio può partire prima (`clockFrom`) quando la battuta è all'inizio del video:
-   * in quel tempo il video resta fermo sul primo fotogramma.
+   * Suona la scena da `from` a `to`. Il video comanda la partenza: prima si porta il fotogramma giusto, poi si fa partire il video,
+   * e l'audio si aggancia all'istante che è davvero sullo schermo. Così restano insieme anche se il video ci mette un attimo.
+   * L'orologio può partire prima (`clockFrom`) quando la battuta è all'inizio: in quel tempo il video resta fermo sul primo fotogramma.
    */
   async play({ scene, from, to, clockFrom = from, video, videoOffset = 0, onTime, onEnd, replaced, guide = 0, withTakes = true, takes, beepAt = [], mix }) {
-    const ctx = await this.ready();
     this.stop();
-    const whenClock = ctx.currentTime + 0.05;
-    const whenAudio = whenClock + (from - clockFrom);
-    const g = sceneGraph(ctx, ctx.destination, {
-      media: scene.media, takes: withTakes ? takes || scene.takes : null, lines: scene.lines, zones: scene.zones, mix: mix || scene.mix,
-      t0: from, when: whenAudio, until: to, replaced, guide,
-      beeps: beepAt.map((b) => whenClock + (b - clockFrom)),
-    });
-    if (video) {
-      video.pause();
-      video.playbackRate = 1;
-      try { video.currentTime = from + videoOffset; } catch { /* */ }
-    }
-    const player = { whenClock, clockFrom, from, to, stopped: false, graph: g };
-    const lat = () => this.outLatency;
-    player.now = () => clockFrom + (ctx.currentTime - whenClock) - lat();
+    const player = { whenClock: 0, clockFrom, from, to, stopped: false, graph: null };
+    this.player = player;
     player.stop = (ended = false) => {
       if (player.stopped) return;
       player.stopped = true;
-      g.stop();
+      player.graph?.stop();
       if (video) { video.pause(); video.playbackRate = 1; }
       cancelAnimationFrame(player.raf);
       if (this.player === player) this.player = null;
       onEnd?.(ended);
     };
+    let ctx;
+    try { ctx = await this.ready(); } catch (e) { player.stopped = true; if (this.player === player) this.player = null; throw e; }
+    if (player.stopped) return player;
+    const attesaVideo = from - clockFrom > 0.01;
+    let t0 = from, when;
+    if (video) {
+      await posiziona(video, from + videoOffset);
+      if (player.stopped) return player;
+    }
+    if (video && !attesaVideo) {
+      const f = await parte(video, from + videoOffset);
+      if (player.stopped) return player;
+      const anticipo = 0.03, lat = this.outLatency;
+      const ora = f ? f.media - videoOffset + (performance.now() - f.perf) / 1000 : from;
+      t0 = Math.max(0, ora + anticipo + lat);
+      when = ctx.currentTime + anticipo;
+    } else when = ctx.currentTime + 0.05 + (from - clockFrom);
+    player.whenClock = when - (t0 - clockFrom);
+    player.graph = sceneGraph(ctx, ctx.destination, {
+      media: scene.media, takes: withTakes ? takes || scene.takes : null, lines: scene.lines, zones: scene.zones, mix: mix || scene.mix,
+      t0, when, until: to, replaced, guide,
+      beeps: beepAt.map((b) => player.whenClock + (b - clockFrom)).filter((b) => b > ctx.currentTime),
+    });
+    player.now = () => clockFrom + (ctx.currentTime - player.whenClock) - this.outLatency;
+    let corretto = performance.now(), fuori = 0;
     const tick = () => {
       if (player.stopped) return;
       const t = player.now();
-      if (video) {
-        if (t < from) { if (!video.paused) video.pause(); }
-        else {
-          const target = t + videoOffset, diff = target - video.currentTime;
-          if (video.paused && video.readyState >= 2) video.play().catch(() => {});
-          if (Math.abs(diff) > 0.2) { try { video.currentTime = target; } catch { /* */ } }
-          else video.playbackRate = Math.abs(diff) > 0.03 ? 1 + Math.max(-0.08, Math.min(0.08, diff * 0.6)) : 1;
+      if (video && t >= from) {
+        const target = t + videoOffset, diff = target - video.currentTime, adesso = performance.now();
+        player.scarto = diff;
+        if (video.ended || (video.duration && target >= video.duration - 0.05)) { /* il video è finito, resta l'ultimo fotogramma */ }
+        else if (video.paused) video.play().catch(() => {});
+        else if (!video.seeking && video.readyState >= 2) {
+          // un salto solo quando serve, mai a raffica: ripetuto a ogni fotogramma bloccherebbe il video
+          fuori = Math.abs(diff) > 0.2 ? fuori + 1 : 0;
+          if (fuori > 6 && adesso - corretto > 1200) { corretto = adesso; fuori = 0; video.playbackRate = 1; try { video.currentTime = target + 0.03; } catch { /* */ } }
+          else {
+            const v = Math.abs(diff) > 0.045 || (video.playbackRate !== 1 && Math.abs(diff) > 0.015) ? 1 + Math.max(-0.1, Math.min(0.1, diff)) : 1;
+            if (Math.abs(video.playbackRate - v) > 0.01) video.playbackRate = v;
+          }
         }
       }
       onTime?.(t);
@@ -224,7 +292,6 @@ export class Engine {
       player.raf = requestAnimationFrame(tick);
     };
     player.raf = requestAnimationFrame(tick);
-    this.player = player;
     return player;
   }
 
@@ -246,7 +313,8 @@ export class Engine {
     const done = new Promise((r) => (resolveEnd = r));
     this.startCapture();
     let quiet = 0, prevT = null;
-    const p = await this.play({
+    let p;
+    try { p = await this.play({
       scene, from, to, clockFrom, video, videoOffset, beepAt, takes,
       replaced: mute || new Set(lines.map((l) => l.id)), guide: settings.guide,
       onTime: (t) => {
@@ -259,10 +327,10 @@ export class Engine {
         prevT = t;
       },
       onEnd: (ended) => resolveEnd(ended),
-    });
+    }); } catch (e) { await this.stopCapture(); throw e; }
     const ended = await done;
     const cap = await this.stopCapture();
-    if (!cap) return { takes: [], complete: ended };
+    if (!cap || !p.graph) return { takes: [], complete: false }; // fermato prima ancora di partire
     const lat = this.outLatency + (this.mic?.inLatency || 0) + settings.latencyMs / 1000;
     const sceneFirst = p.clockFrom + (cap.ctxTime - p.whenClock) - lat; // tempo di scena del primo campione
     const capEnd = sceneFirst + cap.data.length / cap.sr;

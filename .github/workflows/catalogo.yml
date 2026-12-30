@@ -1,0 +1,71 @@
+name: Prepara le scene del catalogo
+
+# Facoltativa ma utile: costruisce in anticipo le scene di catalogo/scene.json, così sul sito si aprono subito.
+# Parte da sola quando cambia il catalogo (anche al primo caricamento) e si può lanciare a mano:
+# scheda Actions → «Prepara le scene del catalogo» → Run workflow.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "catalogo/scene.json"
+      - "catalogo/film.json"
+      - "tools/catalogo/**"
+      - ".github/workflows/catalogo.yml"
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: "Id delle scene o dei film, separati da spazi. Vuoto = tutte quelle che mancano"
+        required: false
+      forza:
+        description: "Rifai anche quelle che esistono già"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: catalogo
+  cancel-in-progress: false
+
+jobs:
+  prepara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Strumenti
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          npm ci --prefix tools/catalogo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Costruisci e pubblica a gruppi
+        env:
+          SCENE: ${{ inputs.scene }}
+          FORZA: ${{ inputs.forza }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # sei scene alla volta: se qualcosa si interrompe, quelle fatte restano
+          salva() {
+            git add packs
+            git diff --cached --quiet && return 1
+            git commit -q -m "Catalogo: scene pronte"
+            git pull -q --rebase --autostash
+            git push -q
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null 2>&1 || true
+          }
+          if [ -n "$SCENE" ] || [ "$FORZA" = "true" ]; then
+            node tools/catalogo/costruisci.mjs $SCENE $([ "$FORZA" = "true" ] && echo --forza) || true
+            salva || true
+            exit 0
+          fi
+          for giro in $(seq 1 20); do
+            node tools/catalogo/costruisci.mjs --lotto 6 || true
+            salva || break
+          done

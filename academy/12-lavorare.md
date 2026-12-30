@@ -20,26 +20,6 @@ Che cosa deve farti alzare un sopracciglio:
 Doppiando ti fa arrivare allenato. Non sostituisce qualcuno che ti ascolta e ti corregge dal vivo: quello, prima o poi, serve.
 :::
 
-# Il demo
-minuti: 5
-
-Il demo è il tuo biglietto da visita. Chi lo ascolta decide **nei primi dieci secondi**.
-
-- **Un minuto e mezzo**, due al massimo.
-- **La cosa migliore per prima.** Niente introduzioni, niente musichetta.
-- **Quattro o cinque pezzi** da quindici, venti secondi, molto diversi: drammatico, brillante, voce fuori campo, animazione, una cosa tua.
-- Almeno uno **in video**, per far vedere il sinc.
-- La tua voce **naturale** ci deve essere. È quella che assumeranno più spesso.
-- Niente imitazioni di doppiatori famosi: dimostrano che quel posto è già occupato.
-
-Aggiornalo ogni sei mesi e tieni il vecchio: sentire la differenza fa bene.
-
-Nella pagina [Il tuo reel](#reel) scegli le battute migliori che hai inciso, le monti in un video con il tuo nome e i crediti dei film, ed esporti anche la versione solo audio.
-
-::: compito
-Metti insieme un primo reel con quattro battute di quattro scene diverse. Fallo ascoltare a due persone e chiedi una cosa sola: quale ti ricordi?
-:::
-
 # Il provino
 minuti: 5
 
@@ -62,10 +42,10 @@ Funziona così: entri, ti danno due o tre anelli mai visti, un ascolto, una prov
 - Ringrazia ed esci. Non chiedere «com’è andata?».
 - Dimenticatelo. Un provino perso spesso non dice niente su di te: cercavano una voce più vecchia di dieci anni.
 
-La modalità **Provino** al leggio riproduce le condizioni vere: un ascolto, due tentativi, nessuna nota fino alla fine.
+Il **provino** di Doppiando (al leggio, da «Altro») riproduce le condizioni vere: un ascolto, due tentativi, nessuna nota fino alla fine.
 
 ::: scena venerdi-anello
-Falla in modalità Provino, Hildy o Walter, senza aver mai ascoltato la scena prima.
+Falla come provino (da «Altro»), Hildy o Walter, senza aver mai ascoltato la scena prima.
 :::
 
 # In sala: regole e galateo
@@ -142,9 +122,9 @@ Un piano semplice, un’ora al giorno quando puoi e venti minuti quando non puoi
 
 **Terzo mese: il personaggio**
 
-- Una scena avanzata a settimana, con *Tutta la scena*.
+- Una scena avanzata a settimana, incidendo *tutta la scena di seguito*.
 - Un genere nuovo a settimana dal modulo 7, e i copioni della palestra.
 - Adatta tu due scene. Doppiane una in coppia.
-- A fine mese, il **reel**.
+- A fine mese il [reel](#reel), poi il modulo sul portfolio.
 
 Una regola tiene insieme tutto: **ogni domenica riascolta un take di sette giorni prima**. È l’unico modo per accorgersi che stai migliorando. E stai migliorando.

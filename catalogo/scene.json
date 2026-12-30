@@ -825,11 +825,11 @@
   {
    "id": "notte-barbara",
    "film": "notte-morti-viventi",
-   "title": "Stanno venendo a prenderti, Barbra",
+   "title": "Stanno venendo a prenderti, Barbara",
    "level": "base",
    "in": 359.5,
    "out": 394,
-   "summary": "Un cimitero, un fratello che scherza troppo. La battuta più citata del cinema horror: Johnny fa la voce da film di paura, Barbra non ride.",
+   "summary": "Un cimitero, un fratello che scherza troppo. La battuta più citata del cinema horror: Johnny fa la voce da film di paura, Barbara non ride.",
    "characters": [
     {
      "id": "johnny",
@@ -837,7 +837,7 @@
     },
     {
      "id": "barbra",
-     "name": "Barbra"
+     "name": "Barbara"
     }
    ],
    "lines": [
@@ -867,7 +867,7 @@
      "start": 370.9,
      "end": 374.1,
      "char": "johnny",
-     "text": "Stanno venendo a prenderti, / Barbra…",
+     "text": "Stanno venendo a prenderti, / Barbara…",
      "original": "They're coming to get you, Barbra.",
      "dir": "Imita un vecchio attore di film dell’orrore: vocali lunghe, voce di gola. Deve essere ridicolo, non bravo."
     },
@@ -882,7 +882,7 @@
      "start": 377.1,
      "end": 379.4,
      "char": "johnny",
-     "text": "Vengono per te, Barbra…",
+     "text": "Vengono per te, Barbara…",
      "original": "They're coming for you, Barbra."
     },
     {

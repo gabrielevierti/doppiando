@@ -158,14 +158,9 @@ button.tessera:hover .tes-foto, .tessera.mia a:hover .tes-foto, .film:hover .fil
 .sala button:hover { background: var(--sala-3); }
 .sala-testa { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; padding: 0.1rem 0.2rem 0.8rem; }
 .sala-testa h2 { font: 700 1.25rem/1.2 var(--f-ui); margin: 0; color: var(--giallo); }
-.sala-testa .cont { font: 700 0.95rem/1 var(--f-script); color: var(--sala-testo); }
 .sala-testa .spazio { flex: 1; }
 .salvato { font-size: 0.86rem; color: var(--sala-mut); }
 .salvato.si::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--blu-2); margin-right: 0.4em; vertical-align: 1px; }
-.tacche { display: flex; gap: 3px; flex: 0 1 220px; min-width: 90px; }
-.tacche i { flex: 1; height: 6px; border-radius: 1px; background: var(--sala-3); }
-.tacche i.fatta { background: var(--blu-2); }
-.tacche i.qui { background: var(--giallo); }
 .sala select { background: var(--sala-2); color: var(--sala-testo); border-color: var(--sala-3); padding: 0.35em 0.5em; }
 
 .sala-corpo { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.9rem; }
@@ -191,7 +186,7 @@ button.tessera:hover .tes-foto, .tessera.mia a:hover .tes-foto, .film:hover .fil
 .cp-testa { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; font-family: var(--f-script); }
 .cp-chi { font-weight: 700; font-size: 1.05rem; text-transform: uppercase; color: var(--c, var(--grafite)); }
 .cp-nota { color: var(--grafite-2); }
-.cp-durata { margin-left: auto; color: var(--grafite-2); font-size: 0.92rem; }
+.cp-durata { margin-left: auto; display: inline-flex; gap: 1.1rem; color: var(--grafite-2); font-size: 0.92rem; }
 .cp-battuta { font: 700 clamp(1.45rem, 2.4vw, 2rem)/1.32 var(--f-script); margin: 0.65rem 0 0.35rem; min-height: 2.6em; letter-spacing: -0.01em; }
 .cp-battuta .p { transition: color 0.12s; }
 .cp-battuta .p.passata { color: var(--grafite-3); }
@@ -246,13 +241,9 @@ button.tessera:hover .tes-foto, .tessera.mia a:hover .tes-foto, .film:hover .fil
 .cp-legenda { display: flex; gap: 1.1rem; font-size: 0.82rem; color: var(--grafite-2); margin-top: 0.25rem; }
 .cp-legenda i { display: inline-block; width: 14px; height: 3px; margin-right: 0.35em; vertical-align: 3px; }
 
-.modi-riga { display: flex; align-items: center; gap: 0.4rem 1rem; flex-wrap: wrap; margin-top: 0.9rem; font-size: 0.9rem; color: var(--sala-mut); }
-.modi-riga .spazio { flex: 1; }
-.modi { display: inline-flex; border: 1.5px solid var(--sala-3); border-radius: var(--r); overflow: hidden; }
-.sala .modi button { border: 0; border-radius: 0; font-size: 0.92rem; padding: 0.5em 0.85em; background: transparent; color: var(--sala-mut); }
-.sala .modi button:hover { color: var(--sala-testo); }
-.sala .modi button[aria-pressed=true] { background: var(--sala-testo); color: var(--sala); }
-.comandi { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0.6rem; margin-top: 0.6rem; }
+.comandi { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) auto; gap: 0.6rem; margin-top: 0.8rem; }
+.sala .comandi .b-passo { align-items: center; justify-content: center; padding: 0 0.9rem; background: transparent; }
+.comandi .b-passo .ico { width: 1.5rem; height: 1.5rem; }
 .comandi button { flex-direction: column; align-items: flex-start; padding: 0.75rem 1rem; gap: 0.15rem; font-size: 1.08rem; min-height: 4.2rem; }
 .comandi button > span { display: inline-flex; align-items: center; gap: 0.45rem; }
 .comandi button small { font: 400 0.82rem/1.2 var(--f-ui); color: var(--sala-mut); }
@@ -262,12 +253,35 @@ button.tessera:hover .tes-foto, .tessera.mia a:hover .tes-foto, .film:hover .fil
 .sala .comandi .b-incidi small { color: #fde3dd; }
 .sala .comandi .b-incidi:hover { background: var(--rosso); }
 .sala .comandi .b-incidi.attivo { background: #7e2e21; border-color: #7e2e21; }
-.riga-nav { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.6rem; align-items: center; margin-top: 0.6rem; }
-.riga-nav .b-succ { justify-self: end; }
-.riga-nav #b-prec { justify-self: start; }
-.stato { text-align: center; font: 400 0.92rem/1.3 var(--f-script); color: var(--sala-mut); }
-.sala .comandi .b-finqui { border-color: var(--giallo); }
-.sala .comandi .b-finqui .ico { color: var(--giallo); }
+.sala-piede { display: flex; align-items: center; gap: 0.5rem 1.4rem; flex-wrap: wrap; margin-top: 0.7rem; color: var(--sala-mut); font-size: 0.95rem; }
+.sala-piede .stato { flex: 1 1 18rem; text-align: left; }
+.sala-piede label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 400; }
+.altro { position: relative; }
+.altro summary { list-style: none; cursor: pointer; border: 1.5px solid var(--sala-3); border-radius: var(--r); padding: 0.42em 0.9em; font-weight: 600; color: var(--sala-testo); }
+.altro summary::-webkit-details-marker { display: none; }
+.altro summary::after { content: ''; display: inline-block; width: 0.42em; height: 0.42em; margin: 0 0 0.18em 0.55em; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.altro summary:hover, .altro[open] summary { border-color: var(--sala-testo); }
+.altro-voci { position: absolute; right: 0; top: calc(100% + 0.4rem); z-index: 20; width: min(21rem, 86vw); background: var(--foglio); border: 1.5px solid var(--grafite); border-radius: var(--r); overflow: hidden; }
+.sala .altro-voci button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; width: 100%; text-align: left; white-space: normal; background: none; color: var(--grafite); border: 0; border-radius: 0; padding: 0.7rem 0.95rem; }
+.sala .altro-voci button + button { border-top: 1.5px solid var(--carta-2); }
+.sala .altro-voci button:hover { background: var(--carta); }
+.sala .altro-voci button[hidden] { display: none; }
+.altro-voci span { font-weight: 400; font-size: 0.9rem; color: var(--grafite-2); }
+.attesa { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; padding: 1.5rem; text-align: center; background: rgba(12, 12, 11, 0.82); color: var(--sala-testo); font-weight: 600; }
+.attesa[hidden] { display: none; }
+.attesa i { width: 2.1rem; height: 2.1rem; border-radius: 50%; border: 3px solid var(--sala-3); border-top-color: var(--giallo); animation: gira 0.9s linear infinite; }
+.attesa.ferma i { display: none; }
+@keyframes gira { to { transform: rotate(360deg); } }
+.dopo-take { margin-top: 1rem; }
+.dopo-take .riga { margin-top: 0.8rem; }
+.sistema { margin-top: 0.9rem; border-top: 1.5px solid var(--carta-2); padding-top: 0.7rem; }
+.sistema summary { cursor: pointer; font-weight: 600; width: max-content; }
+.sistema .take-lista { margin-top: 0.7rem; }
+.pr-fine { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.7rem; pointer-events: none; }
+.pr-fine[hidden] { display: none; }
+.pr-fine button { pointer-events: auto; }
+.piede-link { display: inline-flex; align-items: center; gap: 1rem; }
+.pack-riga { display: flex; align-items: center; gap: 0.5rem 0.8rem; flex-wrap: wrap; }
 .livello { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--sala-mut); }
 .livello .barra { width: 70px; height: 6px; background: var(--sala-3); border-radius: 3px; overflow: hidden; }
 .livello .barra i { display: block; height: 100%; width: 0; background: var(--blu-2); }
@@ -373,6 +387,7 @@ button.tessera:hover .tes-foto, .tessera.mia a:hover .tes-foto, .film:hover .fil
 .pr-tempo { font: 400 0.95rem/1 var(--f-script); }
 .pr-comandi { display: flex; align-items: center; gap: 0.6rem 1rem; flex-wrap: wrap; font-size: 0.95rem; }
 .pr-comandi label { font-weight: 400; }
+.proiezione .pr-resto { background: rgba(12, 12, 11, 0.75); color: var(--sala-testo); border-color: var(--sala-3); }
 .pr-comandi select { background: var(--sala-2); color: var(--sala-testo); border-color: var(--sala-3); padding: 0.35em 0.5em; }
 .pr-stato p { margin: 0.35rem 0 0; font-size: 0.92rem; color: var(--sala-mut); }
 .pr-stato .progresso { background: var(--sala-3); }
@@ -480,6 +495,13 @@ button.tessera:hover .tes-foto, .tessera.mia a:hover .tes-foto, .film:hover .fil
 .glossario div { display: grid; grid-template-columns: 12rem 1fr; gap: 0.4rem 1.4rem; padding: 0.7rem 0; border-top: 1px solid var(--velina); }
 .glossario dt { font: 700 1.05rem/1.4 var(--f-script); }
 .glossario dd { margin: 0; }
+.modello { margin: 1.4rem 0; background: var(--foglio); border: 1.5px solid var(--grafite); border-radius: var(--r); overflow: hidden; }
+.modello figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.55rem 0.7rem 0.55rem 1.1rem; border-bottom: 1.5px solid var(--carta-2); }
+.modello pre { margin: 0; padding: 1rem 1.1rem 1.1rem; font: 400 0.98rem/1.5 var(--f-script); white-space: pre-wrap; overflow-wrap: anywhere; }
+.lista-spunte { list-style: none; padding: 0; margin: 1.4rem 0; }
+.lista-spunte label { display: flex; gap: 0.7rem; align-items: baseline; padding: 0.5rem 0; font-weight: 400; cursor: pointer; }
+.lista-spunte li + li { border-top: 1.5px solid var(--carta-2); }
+.lista-spunte input:checked + span { color: var(--grafite-2); text-decoration: line-through; }
 .copione-es { background: var(--foglio); border: 1.5px solid var(--velina); font: 400 0.98rem/1.5 var(--f-script); padding: 0.9rem 1.1rem; white-space: pre-wrap; margin: 1.2rem 0; overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; margin: 0.7rem 0; }
 td, th { text-align: left; vertical-align: top; padding: 0.5rem 0.7rem 0.5rem 0; border-bottom: 1px solid var(--velina); }
@@ -542,10 +564,10 @@ dialog h2 { font-size: 1.35rem; }
   .lez-indice ol, .lez-indice p { display: none; }
   .vetrina .foglio { right: 0.4rem; }
   .sc-copione { max-height: 24rem; }
-  .comandi { grid-template-columns: 1fr 1fr; }
+  .comandi { grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto; }
   .comandi .b-incidi { grid-column: 1 / -1; order: -1; }
-  .comandi .b-finqui { grid-column: 1 / -1; }
-  .comandi button { min-height: 3.4rem; font-size: 1rem; justify-content: center; text-align: left; }
+  .comandi button { min-height: 3.4rem; font-size: 1rem; justify-content: center; text-align: left; padding: 0.6rem 0.7rem; }
+  .sala .comandi .b-passo { padding: 0 0.55rem; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
@@ -554,13 +576,9 @@ dialog h2 { font-size: 1.35rem; }
   .nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; margin: 0 -0.4rem; scrollbar-width: none; }
   .nav a { white-space: nowrap; padding: 0.3rem 0.55rem; }
   .testata .btn-leggero { font-size: 0.9rem; padding: 0.3em 0.4em; }
-  .riga-nav { grid-template-columns: 1fr 1fr; }
-  .riga-nav .stato { grid-column: 1 / -1; order: -1; }
   main { padding-inline: 0.8rem; }
   .sala { padding: 0.6rem; margin-inline: -0.4rem; }
   .comandi button small { display: none; }
-  .modi { width: 100%; }
-  .modi button { flex: 1; justify-content: center; }
   .scene, .film-griglia { grid-template-columns: 1fr 1fr; gap: 1.2rem 0.8rem; }
   .tes-trama, .film .film-trama { display: none; }
   .tes-titolo { font-size: 0.98rem; }

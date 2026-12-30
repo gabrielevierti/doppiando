@@ -126,7 +126,7 @@ Il metodo è a scala: battuta a metà velocità, pulita. Poi tre quarti. Poi int
 Nelle scene **sovrapposte** si incide quasi sempre su piste separate, uno alla volta. Il rischio è recitare come se fossi solo. Ascolta l’altro nella colonna originale e **taglia la battuta dove lui ti interrompe**, senza finirla in gola: una frase interrotta va verso qualcosa, si ferma perché qualcuno la ferma.
 
 ::: scena venerdi-licenza
-La prova del fuoco. Prima solo Hildy, poi solo Walter. Usa *Tutta la scena*: fermarsi a ogni battuta qui è più difficile che andare di fila.
+La prova del fuoco. Prima solo Hildy, poi solo Walter. Sotto al leggio scegli «Incidi tutta la scena di seguito»: fermarsi a ogni battuta qui è più difficile che andare avanti.
 :::
 
 ::: prova
