@@ -1,0 +1,67 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sintel-cucciolo",
+  "title": "Sintel, il cucciolo",
+  "summary": "Sintel cura un cucciolo di drago ferito. Tre battute, tutte sottovoce: la scena per imparare a stare piccoli al microfono.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Sintel",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 36,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sintel (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+  "characters": [
+    {
+      "id": "sintel",
+      "name": "Sintel",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 5.76,
+      "end": 9.12,
+      "char": "sintel",
+      "text": "Abbiamo quasi finito. / Shhh…",
+      "original": "We're almost done. Shhh...",
+      "dir": "Sottovoce e tenera: il cucciolo ha paura."
+    },
+    {
+      "id": "l02",
+      "start": 9.13,
+      "end": 12.1,
+      "char": "sintel",
+      "text": "Ehi, sta’ fermo.",
+      "original": "Hey, sit still.",
+      "dir": "Un rimprovero col sorriso."
+    },
+    {
+      "id": "l03",
+      "start": 26.57,
+      "end": 28.85,
+      "char": "sintel",
+      "text": "Buonanotte, Squama.",
+      "original": "Good night, Scales.",
+      "dir": "Quasi un sussurro: si sta addormentando. Avvicinati al microfono."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

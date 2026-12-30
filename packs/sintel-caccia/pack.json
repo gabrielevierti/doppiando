@@ -1,0 +1,58 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sintel-caccia",
+  "title": "Sintel, la caccia",
+  "summary": "Sintel insegna al drago a cacciare, poi lo perde di vista. Un grido e una domanda: allenamento per la voce in movimento.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "Sintel",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 27,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sintel (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+  "characters": [
+    {
+      "id": "sintel",
+      "name": "Sintel",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 4.37,
+      "end": 8.15,
+      "char": "sintel",
+      "text": "Prendilo, Squama! Dai!",
+      "original": "Get him, Scales! Come on!",
+      "dir": "Grido d’incitamento mentre corre: il fiato è corto, non la voce."
+    },
+    {
+      "id": "l02",
+      "start": 19.91,
+      "end": 20.44,
+      "char": "sintel",
+      "text": "Squama?",
+      "original": "Scales?",
+      "dir": "Preoccupata: non lo vede più. Cala di volume, sale di tono."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

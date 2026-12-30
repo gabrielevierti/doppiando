@@ -1,0 +1,81 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sintel-terra-draghi",
+  "title": "Sintel, terra di draghi",
+  "summary": "Sintel crede di aver fallito, lo sciamano le dice il contrario. Quattro battute lente, tra disperazione e consolazione.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Sintel",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 27,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sintel (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+  "characters": [
+    {
+      "id": "sintel",
+      "name": "Sintel",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "sciamano",
+      "name": "Sciamano",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 4.69,
+      "end": 5.7,
+      "char": "sintel",
+      "text": "Ho fallito.",
+      "original": "I have failed.",
+      "dir": "Svuotata, quasi senza voce."
+    },
+    {
+      "id": "l02",
+      "start": 10.9,
+      "end": 13.15,
+      "char": "sciamano",
+      "text": "Hai fallito / solo nel vedere…",
+      "original": "You've only failed to see...",
+      "dir": "Calmo, con un mezzo sorriso: sa qualcosa che lei non sa."
+    },
+    {
+      "id": "l03",
+      "start": 15.55,
+      "end": 18.31,
+      "char": "sciamano",
+      "text": "Questa è terra di draghi, Sintel.",
+      "original": "These are dragon lands, Sintel.",
+      "dir": "Lento, ogni parola pesa."
+    },
+    {
+      "id": "l04",
+      "start": 19.4,
+      "end": 20.65,
+      "char": "sciamano",
+      "text": "Sei più vicina di quanto credi.",
+      "original": "You are closer than you know.",
+      "dir": "Una promessa, a voce bassa."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

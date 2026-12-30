@@ -1,0 +1,106 @@
+[
+  {
+    "id": "sintel-guardiano",
+    "path": "packs/sintel-guardiano/",
+    "title": "Sintel, il guardiano",
+    "film": "Sintel",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "base",
+    "duration": 52,
+    "lines": 0,
+    "characters": [
+      "Sciamano",
+      "Sintel"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/sintel-guardiano/poster.jpg",
+    "summary": "Una cacciatrice ferita si risveglia nella capanna di un vecchio sciamano. Dodici battute, due voci, ritmo lento: la scena ideale per cominciare."
+  },
+  {
+    "id": "sintel-cucciolo",
+    "path": "packs/sintel-cucciolo/",
+    "title": "Sintel, il cucciolo",
+    "film": "Sintel",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "base",
+    "duration": 36,
+    "lines": 3,
+    "characters": [
+      "Sintel"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/sintel-cucciolo/poster.jpg",
+    "summary": "Sintel cura un cucciolo di drago ferito. Tre battute, tutte sottovoce: la scena per imparare a stare piccoli al microfono."
+  },
+  {
+    "id": "sintel-caccia",
+    "path": "packs/sintel-caccia/",
+    "title": "Sintel, la caccia",
+    "film": "Sintel",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "avanzato",
+    "duration": 27,
+    "lines": 2,
+    "characters": [
+      "Sintel"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/sintel-caccia/poster.jpg",
+    "summary": "Sintel insegna al drago a cacciare, poi lo perde di vista. Un grido e una domanda: allenamento per la voce in movimento."
+  },
+  {
+    "id": "sintel-rapito",
+    "path": "packs/sintel-rapito/",
+    "title": "Sintel, il rapimento",
+    "film": "Sintel",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "avanzato",
+    "duration": 48,
+    "lines": 2,
+    "characters": [
+      "Sintel"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/sintel-rapito/poster.jpg",
+    "summary": "Dalla gioia al terrore in mezzo minuto: un grande drago porta via il cucciolo. Due battute, due estremi."
+  },
+  {
+    "id": "sintel-terra-draghi",
+    "path": "packs/sintel-terra-draghi/",
+    "title": "Sintel, terra di draghi",
+    "film": "Sintel",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "base",
+    "duration": 27,
+    "lines": 4,
+    "characters": [
+      "Sintel",
+      "Sciamano"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/sintel-terra-draghi/poster.jpg",
+    "summary": "Sintel crede di aver fallito, lo sciamano le dice il contrario. Quattro battute lente, tra disperazione e consolazione."
+  },
+  {
+    "id": "sintel-finale",
+    "path": "packs/sintel-finale/",
+    "title": "Sintel, il finale",
+    "film": "Sintel",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "avanzato",
+    "duration": 21,
+    "lines": 2,
+    "characters": [
+      "Sintel"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/sintel-finale/poster.jpg",
+    "summary": "La scena più dura del film: due volte lo stesso nome, con dentro tutto. Attenzione, svela il finale."
+  }
+]

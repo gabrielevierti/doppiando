@@ -1,0 +1,58 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sintel-finale",
+  "title": "Sintel, il finale",
+  "summary": "La scena più dura del film: due volte lo stesso nome, con dentro tutto. Attenzione, svela il finale.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "Sintel",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 21,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sintel (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+  "characters": [
+    {
+      "id": "sintel",
+      "name": "Sintel",
+      "color": "#3E63A8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 9.25,
+      "end": 10.4,
+      "char": "sintel",
+      "text": "Squama?",
+      "original": "Scales?",
+      "dir": "Incredula: ha appena capito. Non anticipare il pianto."
+    },
+    {
+      "id": "l02",
+      "start": 13.47,
+      "end": 15.73,
+      "char": "sintel",
+      "text": "Squama…",
+      "original": "Scales...",
+      "dir": "Il pianto arriva a metà parola. Niente pianto finto: se non viene, resta sul vuoto."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

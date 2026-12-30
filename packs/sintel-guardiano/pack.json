@@ -1,0 +1,44 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "sintel-guardiano",
+  "title": "Sintel, il guardiano",
+  "summary": "Una cacciatrice ferita si risveglia nella capanna di un vecchio sciamano. Dodici battute, due voci, ritmo lento: la scena ideale per cominciare.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Sintel",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 52,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Sintel (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+  "characters": [
+    {
+      "id": "sciamano",
+      "name": "Sciamano",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "sintel",
+      "name": "Sintel",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}
