@@ -1,37 +1,1204 @@
 {
-  "_nota": "Film da cui la procedura «Costruisci il catalogo» ricava le scene. Solo opere con licenza libera. video = file del film; colonna = traccia ufficiale senza voci (facoltativa).",
-  "film": [
-    {
-      "id": "sintel",
-      "title": "Sintel",
-      "year": 2010,
-      "kind": "animazione",
-      "originalLanguage": "en",
-      "credits": "Sintel (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
-      "source": "https://durian.blender.org/",
-      "video": [
-        "http://ftp.nluug.nl/pub/graphics/blender/demo/movies/Sintel.2010.720p.mkv",
-        "http://ftp.halifax.rwth-aachen.de/blender/demo/movies/Sintel.2010.720p.mkv"
-      ],
-      "colonna": ["https://download.blender.org/durian/movies/sintel-m%2Be-st.flac"],
-      "sottotitoli": "https://durian.blender.org/wp-content/content/subtitles/sintel_en.srt"
-    },
-    {
-      "id": "tears-of-steel",
-      "title": "Tears of Steel",
-      "year": 2012,
-      "kind": "attori",
-      "originalLanguage": "en",
-      "credits": "Tears of Steel (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org",
-      "license": "CC BY 3.0",
-      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
-      "licenseNote": "La colonna sonora pubblicata a parte (Joram Letwory) ha licenza CC BY-ND 3.0: nel pack resta com'è nel film, senza modifiche.",
-      "source": "https://mango.blender.org/",
-      "video": ["https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov"],
-      "colonna": ["https://download.blender.org/demo/movies/ToS/TOS_MUSIC%2BFX_NO_DIALOGUE.aif"],
-      "sottotitoli": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt"
-    }
-  ]
+ "_nota": "I film della cineteca. commons = nome del file su Wikimedia Commons, video = copia leggera (480p) che il sito legge a pezzi, thumb = fotogramma ({w} larghezza, {t} secondo), sottotitoli = lingue disponibili su Commons, colonna = traccia ufficiale senza voci (solo per la procedura di costruzione). Qui entrano solo opere con licenza libera o in pubblico dominio negli Stati Uniti, con autori non europei.",
+ "film": [
+  {
+   "id": "sintel",
+   "title": "Sintel",
+   "year": 2010,
+   "genere": "animazione",
+   "kind": "animazione",
+   "originalLanguage": "en",
+   "durata": 888,
+   "commons": "Sintel movie 4K.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/Sintel_movie_4K.webm/Sintel_movie_4K.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Sintel_movie_4K.webm/{w}px-seek%3D{t}-Sintel_movie_4K.webm.jpg",
+   "posterAt": 112,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "Una ragazza cerca il drago che ha cresciuto. Fantasy cupo, poche battute e tutte pesanti.",
+   "credits": "Sintel (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Sintel_movie_4K.webm",
+   "colonna": [
+    "https://download.blender.org/durian/movies/sintel-m%2Be-st.flac"
+   ]
+  },
+  {
+   "id": "tears-of-steel",
+   "title": "Tears of Steel",
+   "year": 2012,
+   "genere": "fantascienza",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 734,
+   "commons": "Tears of Steel in 4k - Official Blender Foundation release.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/10/Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm/Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm/{w}px-seek%3D{t}-Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm.jpg",
+   "posterAt": 24,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Amsterdam, robot giganti e un cuore spezzato. Attori veri e labiale in primo piano.",
+   "credits": "Tears of Steel (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org",
+   "license": "CC BY 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+   "colonna": [
+    "https://download.blender.org/demo/movies/ToS/TOS_MUSIC%2BFX_NO_DIALOGUE.aif"
+   ],
+   "licenseNote": "La colonna sonora pubblicata a parte (Joram Letwory) ha licenza CC BY-ND 3.0: nel pack resta com'è nel film, senza modifiche."
+  },
+  {
+   "id": "sprite-fright",
+   "title": "Sprite Fright",
+   "year": 2021,
+   "genere": "animazione",
+   "kind": "animazione",
+   "originalLanguage": "en",
+   "durata": 630,
+   "commons": "Sprite Fright - Blender Open Movie-full movie.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Sprite_Fright_-_Blender_Open_Movie-full_movie.webm/{w}px-seek%3D{t}-Sprite_Fright_-_Blender_Open_Movie-full_movie.webm.jpg",
+   "posterAt": 198,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "Ragazzi maleducati contro folletti gentilissimi. Commedia horror con cinque caratteri diversi.",
+   "credits": "Sprite Fright (2021), regia di Matthew Luhn e Hjalti Hjalmarsson, © Blender Studio, studio.blender.org",
+   "license": "CC BY 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Sprite_Fright_-_Blender_Open_Movie-full_movie.webm"
+  },
+  {
+   "id": "cosmos-laundromat",
+   "title": "Cosmos Laundromat",
+   "year": 2015,
+   "genere": "animazione",
+   "kind": "animazione",
+   "originalLanguage": "en",
+   "durata": 731,
+   "commons": "Cosmos Laundromat - First Cycle - Official Blender Foundation release.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/36/Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm/Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm/{w}px-seek%3D{t}-Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm.jpg",
+   "posterAt": 182,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "Una pecora stanca di tutto incontra un venditore di vite nuove.",
+   "credits": "Cosmos Laundromat: First Cycle (2015), regia di Mathieu Auvray, © Blender Foundation, gooseberry.blender.org",
+   "license": "CC BY-SA 3.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Cosmos_Laundromat_-_First_Cycle_-_Official_Blender_Foundation_release.webm"
+  },
+  {
+   "id": "elephants-dream",
+   "title": "Elephants Dream",
+   "year": 2006,
+   "genere": "animazione",
+   "kind": "animazione",
+   "originalLanguage": "en",
+   "durata": 658,
+   "commons": "Elephants Dream (2006).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a2/Elephants_Dream_%282006%29.webm/Elephants_Dream_%282006%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Elephants_Dream_%282006%29.webm/{w}px-seek%3D{t}-Elephants_Dream_%282006%29.webm.jpg",
+   "posterAt": 180,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "Un vecchio e un ragazzo dentro una macchina senza fine.",
+   "credits": "Elephants Dream (2006), regia di Bassam Kurdali, © Blender Foundation / Netherlands Media Art Institute, orange.blender.org",
+   "license": "CC BY 2.5",
+   "licenseUrl": "https://creativecommons.org/licenses/by/2.5/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_%282006%29.webm"
+  },
+  {
+   "id": "sita",
+   "title": "Sita Sings the Blues",
+   "year": 2008,
+   "genere": "animazione",
+   "kind": "animazione",
+   "originalLanguage": "en",
+   "durata": 4891,
+   "commons": "Sita Sings the Blues.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e4/Sita_Sings_the_Blues.webm/Sita_Sings_the_Blues.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Sita_Sings_the_Blues.webm/{w}px-seek%3D{t}-Sita_Sings_the_Blues.webm.jpg",
+   "posterAt": 905,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Il Ramayana raccontato tra jazz, ombre cinesi e un divorzio via e-mail.",
+   "credits": "Sita Sings the Blues (2008), di Nina Paley, sitasingstheblues.com",
+   "license": "CC0 1.0",
+   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Sita_Sings_the_Blues.webm"
+  },
+  {
+   "id": "gulliver",
+   "title": "I viaggi di Gulliver",
+   "originalTitle": "Gulliver's Travels",
+   "year": 1939,
+   "genere": "animazione",
+   "kind": "animazione",
+   "originalLanguage": "en",
+   "durata": 4581,
+   "commons": "Gulliver's Travels (1939).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bb/Gulliver%27s_Travels_%281939%29.webm/Gulliver%27s_Travels_%281939%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Gulliver%27s_Travels_%281939%29.webm/{w}px-seek%3D{t}-Gulliver%27s_Travels_%281939%29.webm.jpg",
+   "posterAt": 1500,
+   "sottotitoli": [],
+   "summary": "Il classico animato dei fratelli Fleischer: re litigiosi, spie e un gigante gentile.",
+   "credits": "Gulliver's Travels (1939), regia di Dave Fleischer, Fleischer Studios",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Gulliver%27s_Travels_%281939%29.webm"
+  },
+  {
+   "id": "destination-earth",
+   "title": "Destination Earth",
+   "year": 1956,
+   "genere": "animazione",
+   "kind": "animazione",
+   "originalLanguage": "en",
+   "durata": 809,
+   "commons": "Destination Earth (1956) by Carl Urbano.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/1d/Destination_Earth_%281956%29_by_Carl_Urbano.webm/Destination_Earth_%281956%29_by_Carl_Urbano.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Destination_Earth_%281956%29_by_Carl_Urbano.webm/{w}px-seek%3D{t}-Destination_Earth_%281956%29_by_Carl_Urbano.webm.jpg",
+   "posterAt": 300,
+   "sottotitoli": [],
+   "summary": "Un marziano in missione sulla Terra scopre il petrolio. Cartone di propaganda, voci sopra le righe.",
+   "credits": "Destination Earth (1956), regia di Carl Urbano, John Sutherland Productions",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Destination_Earth_%281956%29_by_Carl_Urbano.webm"
+  },
+  {
+   "id": "signora-del-venerdi",
+   "title": "La signora del venerdì",
+   "originalTitle": "His Girl Friday",
+   "year": 1940,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 5518,
+   "commons": "His Girl Friday (1940).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fb/His_Girl_Friday_%281940%29.webm/His_Girl_Friday_%281940%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/His_Girl_Friday_%281940%29.webm/{w}px-seek%3D{t}-His_Girl_Friday_%281940%29.webm.jpg",
+   "posterAt": 430,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Cary Grant e Rosalind Russell, la commedia parlata più veloce di sempre.",
+   "credits": "His Girl Friday (1940), regia di Howard Hawks, Columbia Pictures",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:His_Girl_Friday_%281940%29.webm"
+  },
+  {
+   "id": "sciarada",
+   "title": "Sciarada",
+   "originalTitle": "Charade",
+   "year": 1963,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 6804,
+   "commons": "Charade (1963).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/dc/Charade_%281963%29.webm/Charade_%281963%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Charade_%281963%29.webm/{w}px-seek%3D{t}-Charade_%281963%29.webm.jpg",
+   "posterAt": 372,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Audrey Hepburn, Cary Grant, Parigi e un tesoro scomparso. A colori.",
+   "credits": "Charade (1963), regia di Stanley Donen, Universal Pictures",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Charade_%281963%29.webm"
+  },
+  {
+   "id": "piccola-bottega",
+   "title": "La piccola bottega degli orrori",
+   "originalTitle": "The Little Shop of Horrors",
+   "year": 1960,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4309,
+   "commons": "The Little Shop of Horrors (1960) by Roger Corman.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/20/The_Little_Shop_of_Horrors_%281960%29_by_Roger_Corman.webm/The_Little_Shop_of_Horrors_%281960%29_by_Roger_Corman.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/The_Little_Shop_of_Horrors_%281960%29_by_Roger_Corman.webm/{w}px-seek%3D{t}-The_Little_Shop_of_Horrors_%281960%29_by_Roger_Corman.webm.jpg",
+   "posterAt": 2220,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Una pianta carnivora, un fioraio timido e un paziente che adora il dentista.",
+   "credits": "The Little Shop of Horrors (1960), regia di Roger Corman",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Little_Shop_of_Horrors_%281960%29_by_Roger_Corman.webm"
+  },
+  {
+   "id": "vita-col-padre",
+   "title": "Vita col padre",
+   "originalTitle": "Life with Father",
+   "year": 1947,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 7055,
+   "commons": "Life with Father (1947) by Michael Curtiz.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c3/Life_with_Father_%281947%29_by_Michael_Curtiz.webm/Life_with_Father_%281947%29_by_Michael_Curtiz.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Life_with_Father_%281947%29_by_Michael_Curtiz.webm/{w}px-seek%3D{t}-Life_with_Father_%281947%29_by_Michael_Curtiz.webm.jpg",
+   "posterAt": 525,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Un padre convinto di comandare e una famiglia che glielo lascia credere.",
+   "credits": "Life with Father (1947), regia di Michael Curtiz, Warner Bros.",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Life_with_Father_%281947%29_by_Michael_Curtiz.webm"
+  },
+  {
+   "id": "disordine-in-tribunale",
+   "title": "Disordine in tribunale",
+   "originalTitle": "Disorder in the Court",
+   "year": 1936,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 998,
+   "commons": "Three Stooges Disorder In The Court (Blu-ray restoration).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ed/Three_Stooges_Disorder_In_The_Court_%28Blu-ray_restoration%29.webm/Three_Stooges_Disorder_In_The_Court_%28Blu-ray_restoration%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Three_Stooges_Disorder_In_The_Court_%28Blu-ray_restoration%29.webm/{w}px-seek%3D{t}-Three_Stooges_Disorder_In_The_Court_%28Blu-ray_restoration%29.webm.jpg",
+   "posterAt": 270,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "I tre marmittoni testimoni in un processo per omicidio. Slapstick puro.",
+   "credits": "Disorder in the Court (1936), regia di Preston Black, Columbia Pictures",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Three_Stooges_Disorder_In_The_Court_%28Blu-ray_restoration%29.webm"
+  },
+  {
+   "id": "nulla-sul-serio",
+   "title": "Nulla sul serio",
+   "originalTitle": "Nothing Sacred",
+   "year": 1937,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4411,
+   "commons": "Nothing Sacred (1937) by William A. Wellman.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7b/Nothing_Sacred_%281937%29_by_William_A._Wellman.webm/Nothing_Sacred_%281937%29_by_William_A._Wellman.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nothing_Sacred_%281937%29_by_William_A._Wellman.webm/{w}px-seek%3D{t}-Nothing_Sacred_%281937%29_by_William_A._Wellman.webm.jpg",
+   "posterAt": 1400,
+   "sottotitoli": [],
+   "summary": "Una ragazza finge di essere in fin di vita, un giornale ci costruisce un caso.",
+   "credits": "Nothing Sacred (1937), regia di William A. Wellman",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Nothing_Sacred_%281937%29_by_William_A._Wellman.webm"
+  },
+  {
+   "id": "john-doe",
+   "title": "Arriva John Doe",
+   "originalTitle": "Meet John Doe",
+   "year": 1941,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 7387,
+   "commons": "Meet John Doe (1941) by Frank Capra.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/3e/Meet_John_Doe_%281941%29_by_Frank_Capra.webm/Meet_John_Doe_%281941%29_by_Frank_Capra.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Meet_John_Doe_%281941%29_by_Frank_Capra.webm/{w}px-seek%3D{t}-Meet_John_Doe_%281941%29_by_Frank_Capra.webm.jpg",
+   "posterAt": 2700,
+   "sottotitoli": [],
+   "summary": "Un uomo qualunque diventa un simbolo. Grandi discorsi alla radio, perfetti per il monologo.",
+   "credits": "Meet John Doe (1941), regia di Frank Capra",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Meet_John_Doe_%281941%29_by_Frank_Capra.webm"
+  },
+  {
+   "id": "diavoli-volanti",
+   "title": "I diavoli volanti",
+   "originalTitle": "The Flying Deuces",
+   "year": 1939,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4121,
+   "commons": "The Flying Deuces (1939) by A. Edward Sutherland.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/The_Flying_Deuces_%281939%29_by_A._Edward_Sutherland.webm/The_Flying_Deuces_%281939%29_by_A._Edward_Sutherland.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/The_Flying_Deuces_%281939%29_by_A._Edward_Sutherland.webm/{w}px-seek%3D{t}-The_Flying_Deuces_%281939%29_by_A._Edward_Sutherland.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [],
+   "summary": "Stanlio e Ollio nella Legione straniera.",
+   "credits": "The Flying Deuces (1939), regia di A. Edward Sutherland",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Flying_Deuces_%281939%29_by_A._Edward_Sutherland.webm"
+  },
+  {
+   "id": "africa-screams",
+   "title": "Africa Screams",
+   "year": 1949,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4751,
+   "commons": "Africa Screams (1949).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/28/Africa_Screams_%281949%29.webm/Africa_Screams_%281949%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Africa_Screams_%281949%29.webm/{w}px-seek%3D{t}-Africa_Screams_%281949%29.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [],
+   "summary": "Gianni e Pinotto a caccia di diamanti.",
+   "credits": "Africa Screams (1949), regia di Charles Barton",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Africa_Screams_%281949%29.webm"
+  },
+  {
+   "id": "principessa-bali",
+   "title": "La principessa di Bali",
+   "originalTitle": "Road to Bali",
+   "year": 1952,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 5455,
+   "commons": "Road To Bali (1952).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/7c/Road_To_Bali_%281952%29.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Road_To_Bali_%281952%29.webm/{w}px-seek%3D{t}-Road_To_Bali_%281952%29.webm.jpg",
+   "posterAt": 1500,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Bob Hope e Bing Crosby, battute a raffica.",
+   "credits": "Road to Bali (1952), regia di Hal Walker",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Road_To_Bali_%281952%29.webm"
+  },
+  {
+   "id": "topper-returns",
+   "title": "Topper Returns",
+   "year": 1941,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 5303,
+   "commons": "Topper Returns (1941) by Roy Del Ruth.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/88/Topper_Returns_%281941%29_by_Roy_Del_Ruth.webm/Topper_Returns_%281941%29_by_Roy_Del_Ruth.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Topper_Returns_%281941%29_by_Roy_Del_Ruth.webm/{w}px-seek%3D{t}-Topper_Returns_%281941%29_by_Roy_Del_Ruth.webm.jpg",
+   "posterAt": 1200,
+   "sottotitoli": [],
+   "summary": "Un fantasma vivace indaga sul proprio omicidio.",
+   "credits": "Topper Returns (1941), regia di Roy Del Ruth",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Topper_Returns_%281941%29_by_Roy_Del_Ruth.webm"
+  },
+  {
+   "id": "papa-diventa-nonno",
+   "title": "Papà diventa nonno",
+   "originalTitle": "Father's Little Dividend",
+   "year": 1951,
+   "genere": "commedia",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4904,
+   "commons": "Father's Little Dividend (1951) by Vincente Minnelli.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/34/Father%27s_Little_Dividend_%281951%29_by_Vincente_Minnelli.webm/Father%27s_Little_Dividend_%281951%29_by_Vincente_Minnelli.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Father%27s_Little_Dividend_%281951%29_by_Vincente_Minnelli.webm/{w}px-seek%3D{t}-Father%27s_Little_Dividend_%281951%29_by_Vincente_Minnelli.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [],
+   "summary": "Spencer Tracy alle prese con l’idea di diventare nonno.",
+   "credits": "Father's Little Dividend (1951), regia di Vincente Minnelli, MGM",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Father%27s_Little_Dividend_%281951%29_by_Vincente_Minnelli.webm"
+  },
+  {
+   "id": "cyrano",
+   "title": "Cyrano de Bergerac",
+   "year": 1950,
+   "genere": "dramma",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 6785,
+   "commons": "Cyrano de Bergerac (1950).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a1/Cyrano_de_Bergerac_%281950%29.webm/Cyrano_de_Bergerac_%281950%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Cyrano_de_Bergerac_%281950%29.webm/{w}px-seek%3D{t}-Cyrano_de_Bergerac_%281950%29.webm.jpg",
+   "posterAt": 590,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "José Ferrer, versi e spada. La scuola del monologo.",
+   "credits": "Cyrano de Bergerac (1950), regia di Michael Gordon, dalla commedia di Edmond Rostand",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Cyrano_de_Bergerac_%281950%29.webm"
+  },
+  {
+   "id": "addio-alle-armi",
+   "title": "Addio alle armi",
+   "originalTitle": "A Farewell to Arms",
+   "year": 1932,
+   "genere": "dramma",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 5329,
+   "commons": "A Farewell to Arms (1932).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/a7/A_Farewell_to_Arms_%281932%29.webm/A_Farewell_to_Arms_%281932%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/A_Farewell_to_Arms_%281932%29.webm/{w}px-seek%3D{t}-A_Farewell_to_Arms_%281932%29.webm.jpg",
+   "posterAt": 1270,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Gary Cooper e Helen Hayes, amore e guerra sul fronte italiano.",
+   "credits": "A Farewell to Arms (1932), regia di Frank Borzage, Paramount Pictures",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Farewell_to_Arms_%281932%29.webm"
+  },
+  {
+   "id": "ho-sognato-un-angelo",
+   "title": "Ho sognato un angelo",
+   "originalTitle": "Penny Serenade",
+   "year": 1941,
+   "genere": "dramma",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 7185,
+   "commons": "Penny Serenade (1941) by George Stevens.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/14/Penny_Serenade_%281941%29_by_George_Stevens.webm/Penny_Serenade_%281941%29_by_George_Stevens.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Penny_Serenade_%281941%29_by_George_Stevens.webm/{w}px-seek%3D{t}-Penny_Serenade_%281941%29_by_George_Stevens.webm.jpg",
+   "posterAt": 1500,
+   "sottotitoli": [],
+   "summary": "La storia di un matrimonio raccontata da una pila di dischi.",
+   "credits": "Penny Serenade (1941), regia di George Stevens, Columbia Pictures",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Penny_Serenade_%281941%29_by_George_Stevens.webm"
+  },
+  {
+   "id": "piccola-principessa",
+   "title": "La piccola principessa",
+   "originalTitle": "The Little Princess",
+   "year": 1939,
+   "genere": "dramma",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 5569,
+   "commons": "The Little Princess (1939).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/7c/The_Little_Princess_%281939%29.webm/The_Little_Princess_%281939%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/The_Little_Princess_%281939%29.webm/{w}px-seek%3D{t}-The_Little_Princess_%281939%29.webm.jpg",
+   "posterAt": 1500,
+   "sottotitoli": [],
+   "summary": "Shirley Temple in collegio: per chi vuole provare le voci di bambina.",
+   "credits": "The Little Princess (1939), regia di Walter Lang, 20th Century Fox",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Little_Princess_%281939%29.webm"
+  },
+  {
+   "id": "ultima-conquista",
+   "title": "L’ultima conquista",
+   "originalTitle": "Angel and the Badman",
+   "year": 1947,
+   "genere": "dramma",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 5981,
+   "commons": "Angel and the Badman (1947) by James Edward Grant.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/ec/Angel_and_the_Badman_%281947%29_by_James_Edward_Grant.webm/Angel_and_the_Badman_%281947%29_by_James_Edward_Grant.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Angel_and_the_Badman_%281947%29_by_James_Edward_Grant.webm/{w}px-seek%3D{t}-Angel_and_the_Badman_%281947%29_by_James_Edward_Grant.webm.jpg",
+   "posterAt": 1500,
+   "sottotitoli": [],
+   "summary": "John Wayne, un pistolero ferito e una famiglia di quaccheri. Western.",
+   "credits": "Angel and the Badman (1947), regia di James Edward Grant",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Angel_and_the_Badman_%281947%29_by_James_Edward_Grant.webm"
+  },
+  {
+   "id": "notte-morti-viventi",
+   "title": "La notte dei morti viventi",
+   "originalTitle": "Night of the Living Dead",
+   "year": 1968,
+   "genere": "horror",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 5753,
+   "commons": "Night of the Living Dead (1968).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/24/Night_of_the_Living_Dead_%281968%29.webm/Night_of_the_Living_Dead_%281968%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Night_of_the_Living_Dead_%281968%29.webm/{w}px-seek%3D{t}-Night_of_the_Living_Dead_%281968%29.webm.jpg",
+   "posterAt": 1640,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "Il film che ha inventato gli zombi moderni. Una casa, sette persone, tanta paura.",
+   "credits": "Night of the Living Dead (1968), regia di George A. Romero",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Night_of_the_Living_Dead_%281968%29.webm"
+  },
+  {
+   "id": "carnival-of-souls",
+   "title": "Carnival of Souls",
+   "year": 1962,
+   "genere": "horror",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4663,
+   "commons": "Carnival of Souls (1962) by Herk Harvey.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/69/Carnival_of_Souls_%281962%29_by_Herk_Harvey.webm/Carnival_of_Souls_%281962%29_by_Herk_Harvey.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Carnival_of_Souls_%281962%29_by_Herk_Harvey.webm/{w}px-seek%3D{t}-Carnival_of_Souls_%281962%29_by_Herk_Harvey.webm.jpg",
+   "posterAt": 1700,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "Un’organista perseguitata da un volto. Sussurri, silenzi, inquietudine.",
+   "credits": "Carnival of Souls (1962), regia di Herk Harvey",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Carnival_of_Souls_%281962%29_by_Herk_Harvey.webm"
+  },
+  {
+   "id": "terrore",
+   "title": "La vergine di cera",
+   "originalTitle": "The Terror",
+   "year": 1963,
+   "genere": "horror",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4755,
+   "commons": "The Terror (1963).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e7/The_Terror_%281963%29.webm/The_Terror_%281963%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/The_Terror_%281963%29.webm/{w}px-seek%3D{t}-The_Terror_%281963%29.webm.jpg",
+   "posterAt": 1260,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Boris Karloff e un giovanissimo Jack Nicholson in un castello sul mare.",
+   "credits": "The Terror (1963), regia di Roger Corman",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Terror_%281963%29.webm"
+  },
+  {
+   "id": "sposa-del-mostro",
+   "title": "La sposa del mostro",
+   "originalTitle": "Bride of the Monster",
+   "year": 1955,
+   "genere": "horror",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4123,
+   "commons": "Bride of the Monster (1955).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/4/4d/Bride_of_the_Monster_%281955%29.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Bride_of_the_Monster_%281955%29.webm/{w}px-seek%3D{t}-Bride_of_the_Monster_%281955%29.webm.jpg",
+   "posterAt": 2495,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "Bela Lugosi al suo ultimo ruolo parlato. Follia e grandi monologhi.",
+   "credits": "Bride of the Monster (1955), regia di Edward D. Wood Jr.",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Bride_of_the_Monster_%281955%29.webm"
+  },
+  {
+   "id": "dementia-13",
+   "title": "Dementia 13",
+   "year": 1963,
+   "genere": "horror",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 3944,
+   "commons": "Dementia 13 (1963) by Francis Ford Coppola 3.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/1/10/Dementia_13_%281963%29_by_Francis_Ford_Coppola_3.webm/Dementia_13_%281963%29_by_Francis_Ford_Coppola_3.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Dementia_13_%281963%29_by_Francis_Ford_Coppola_3.webm/{w}px-seek%3D{t}-Dementia_13_%281963%29_by_Francis_Ford_Coppola_3.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "L’esordio di Coppola: un castello irlandese, un’eredità, un’ascia.",
+   "credits": "Dementia 13 (1963), regia di Francis Ford Coppola",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Dementia_13_%281963%29_by_Francis_Ford_Coppola_3.webm"
+  },
+  {
+   "id": "cervello",
+   "title": "The Brain That Wouldn’t Die",
+   "year": 1962,
+   "genere": "horror",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4255,
+   "commons": "The Brain That Wouldn't Die (webm version).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/9/91/The_Brain_That_Wouldn%27t_Die_%28webm_version%29.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/The_Brain_That_Wouldn%27t_Die_%28webm_version%29.webm/{w}px-seek%3D{t}-The_Brain_That_Wouldn%27t_Die_%28webm_version%29.webm.jpg",
+   "posterAt": 1500,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Una testa in una bacinella che ha molto da dire.",
+   "credits": "The Brain That Wouldn't Die (1962), regia di Joseph Green",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Brain_That_Wouldn%27t_Die_%28webm_version%29.webm"
+  },
+  {
+   "id": "white-zombie",
+   "title": "L’isola degli zombies",
+   "originalTitle": "White Zombie",
+   "year": 1932,
+   "genere": "horror",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4030,
+   "commons": "White Zombie (1932) by Victor Hugo Halperin HR.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/3/38/White_Zombie_%281932%29_by_Victor_Hugo_Halperin_HR.webm/White_Zombie_%281932%29_by_Victor_Hugo_Halperin_HR.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/White_Zombie_%281932%29_by_Victor_Hugo_Halperin_HR.webm/{w}px-seek%3D{t}-White_Zombie_%281932%29_by_Victor_Hugo_Halperin_HR.webm.jpg",
+   "posterAt": 1500,
+   "sottotitoli": [],
+   "summary": "Bela Lugosi padrone di morti viventi ad Haiti.",
+   "credits": "White Zombie (1932), regia di Victor Halperin",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:White_Zombie_%281932%29_by_Victor_Hugo_Halperin_HR.webm"
+  },
+  {
+   "id": "devil-bat",
+   "title": "The Devil Bat",
+   "year": 1940,
+   "genere": "horror",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4091,
+   "commons": "The Devil Bat (1940) by Jean Yarbrough.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/c/c4/The_Devil_Bat_%281940%29_by_Jean_Yarbrough.webm/The_Devil_Bat_%281940%29_by_Jean_Yarbrough.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/The_Devil_Bat_%281940%29_by_Jean_Yarbrough.webm/{w}px-seek%3D{t}-The_Devil_Bat_%281940%29_by_Jean_Yarbrough.webm.jpg",
+   "posterAt": 600,
+   "sottotitoli": [],
+   "summary": "Un profumiere vendicativo e i suoi pipistrelli giganti.",
+   "credits": "The Devil Bat (1940), regia di Jean Yarbrough",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Devil_Bat_%281940%29_by_Jean_Yarbrough.webm"
+  },
+  {
+   "id": "sanguisughe",
+   "title": "Attack of the Giant Leeches",
+   "year": 1959,
+   "genere": "horror",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 3761,
+   "commons": "Attack of the Giant Leeches (1959) by Bernard L. Kowalski.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/2/25/Attack_of_the_Giant_Leeches_%281959%29_by_Bernard_L._Kowalski.webm/Attack_of_the_Giant_Leeches_%281959%29_by_Bernard_L._Kowalski.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Attack_of_the_Giant_Leeches_%281959%29_by_Bernard_L._Kowalski.webm/{w}px-seek%3D{t}-Attack_of_the_Giant_Leeches_%281959%29_by_Bernard_L._Kowalski.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [],
+   "summary": "Una palude, gente che sparisce, accenti da reinventare.",
+   "credits": "Attack of the Giant Leeches (1959), regia di Bernard L. Kowalski",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Attack_of_the_Giant_Leeches_%281959%29_by_Bernard_L._Kowalski.webm"
+  },
+  {
+   "id": "plan-9",
+   "title": "Plan 9 from Outer Space",
+   "year": 1959,
+   "genere": "fantascienza",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4697,
+   "commons": "Plan 9 from Outer Space (1959 film).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e8/Plan_9_from_Outer_Space_%281959_film%29.webm/Plan_9_from_Outer_Space_%281959_film%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Plan_9_from_Outer_Space_%281959_film%29.webm/{w}px-seek%3D{t}-Plan_9_from_Outer_Space_%281959_film%29.webm.jpg",
+   "posterAt": 40,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "Il «peggior film della storia», e uno dei più divertenti da doppiare.",
+   "credits": "Plan 9 from Outer Space (1959), regia di Edward D. Wood Jr.",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Plan_9_from_Outer_Space_%281959_film%29.webm"
+  },
+  {
+   "id": "teenagers",
+   "title": "Teenagers from Outer Space",
+   "year": 1959,
+   "genere": "fantascienza",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 5117,
+   "commons": "Teenagers from Outer Space (1959) by Tom Graeff.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8c/Teenagers_from_Outer_Space_%281959%29_by_Tom_Graeff.webm/Teenagers_from_Outer_Space_%281959%29_by_Tom_Graeff.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Teenagers_from_Outer_Space_%281959%29_by_Tom_Graeff.webm/{w}px-seek%3D{t}-Teenagers_from_Outer_Space_%281959%29_by_Tom_Graeff.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [],
+   "summary": "Alieni adolescenti e aragoste giganti.",
+   "credits": "Teenagers from Outer Space (1959), regia di Tom Graeff",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Teenagers_from_Outer_Space_%281959%29_by_Tom_Graeff.webm"
+  },
+  {
+   "id": "santa-claus-marziani",
+   "title": "Santa Claus Conquers the Martians",
+   "year": 1964,
+   "genere": "fantascienza",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4180,
+   "commons": "Santa Claus Conquers the Martians (1964) by Nicholas Webster.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/83/Santa_Claus_Conquers_the_Martians_%281964%29_by_Nicholas_Webster.webm/Santa_Claus_Conquers_the_Martians_%281964%29_by_Nicholas_Webster.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Santa_Claus_Conquers_the_Martians_%281964%29_by_Nicholas_Webster.webm/{w}px-seek%3D{t}-Santa_Claus_Conquers_the_Martians_%281964%29_by_Nicholas_Webster.webm.jpg",
+   "posterAt": 1200,
+   "sottotitoli": [],
+   "summary": "I marziani rapiscono Babbo Natale. A colori, voci da recita scolastica.",
+   "credits": "Santa Claus Conquers the Martians (1964), regia di Nicholas Webster",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Santa_Claus_Conquers_the_Martians_%281964%29_by_Nicholas_Webster.webm"
+  },
+  {
+   "id": "gangster-in-agguato",
+   "title": "Gangsters in agguato",
+   "originalTitle": "Suddenly",
+   "year": 1954,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4603,
+   "commons": "Suddenly (1954).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/66/Suddenly_%281954%29.webm/Suddenly_%281954%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Suddenly_%281954%29.webm/{w}px-seek%3D{t}-Suddenly_%281954%29.webm.jpg",
+   "posterAt": 2380,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Frank Sinatra prende in ostaggio una famiglia per uccidere il presidente.",
+   "credits": "Suddenly (1954), regia di Lewis Allen",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Suddenly_%281954%29.webm"
+  },
+  {
+   "id": "lo-straniero",
+   "title": "Lo straniero",
+   "originalTitle": "The Stranger",
+   "year": 1946,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 5698,
+   "commons": "The stranger (1946).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2b/The_stranger_%281946%29.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/The_stranger_%281946%29.webm/{w}px-seek%3D{t}-The_stranger_%281946%29.webm.jpg",
+   "posterAt": 1830,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Orson Welles è un criminale nazista nascosto in un paesino del Connecticut.",
+   "credits": "The Stranger (1946), regia di Orson Welles",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_stranger_%281946%29.webm"
+  },
+  {
+   "id": "sherlock-arma-segreta",
+   "title": "Sherlock Holmes e l’arma segreta",
+   "originalTitle": "Sherlock Holmes and the Secret Weapon",
+   "year": 1943,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4116,
+   "commons": "Sherlock Holmes and the Secret Weapon (1943).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2a/Sherlock_Holmes_and_the_Secret_Weapon_%281943%29.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Sherlock_Holmes_and_the_Secret_Weapon_%281943%29.webm/{w}px-seek%3D{t}-Sherlock_Holmes_and_the_Secret_Weapon_%281943%29.webm.jpg",
+   "posterAt": 3650,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Basil Rathbone contro Moriarty.",
+   "credits": "Sherlock Holmes and the Secret Weapon (1943), regia di Roy William Neill, Universal Pictures",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Sherlock_Holmes_and_the_Secret_Weapon_%281943%29.webm"
+  },
+  {
+   "id": "terrore-nella-notte",
+   "title": "Terrore nella notte",
+   "originalTitle": "Terror by Night",
+   "year": 1946,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 3494,
+   "commons": "Terror by Night (1946).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/22/Terror_by_Night_%281946%29.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Terror_by_Night_%281946%29.webm/{w}px-seek%3D{t}-Terror_by_Night_%281946%29.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [],
+   "summary": "Holmes, un diamante e un treno di notte.",
+   "credits": "Terror by Night (1946), regia di Roy William Neill, Universal Pictures",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Terror_by_Night_%281946%29.webm"
+  },
+  {
+   "id": "dressed-to-kill",
+   "title": "Dressed to Kill",
+   "year": 1946,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4310,
+   "commons": "Dressed to Kill (1946).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/e/e5/Dressed_to_Kill_%281946%29.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Dressed_to_Kill_%281946%29.webm/{w}px-seek%3D{t}-Dressed_to_Kill_%281946%29.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [],
+   "summary": "L’ultimo Holmes di Basil Rathbone: tre carillon e un codice.",
+   "credits": "Dressed to Kill (1946), regia di Roy William Neill, Universal Pictures",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Dressed_to_Kill_%281946%29.webm"
+  },
+  {
+   "id": "pericolosa-partita",
+   "title": "La pericolosa partita",
+   "originalTitle": "The Most Dangerous Game",
+   "year": 1932,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 3743,
+   "commons": "The Most Dangerous Game (1932) High Quality.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/d/da/The_Most_Dangerous_Game_%281932%29_High_Quality.webm/The_Most_Dangerous_Game_%281932%29_High_Quality.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/The_Most_Dangerous_Game_%281932%29_High_Quality.webm/{w}px-seek%3D{t}-The_Most_Dangerous_Game_%281932%29_High_Quality.webm.jpg",
+   "posterAt": 1510,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Un conte russo caccia l’unica preda che ragiona.",
+   "credits": "The Most Dangerous Game (1932), regia di Ernest B. Schoedsack e Irving Pichel, RKO",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Most_Dangerous_Game_%281932%29_High_Quality.webm"
+  },
+  {
+   "id": "autostoppista",
+   "title": "La belva dell’autostrada",
+   "originalTitle": "The Hitch-Hiker",
+   "year": 1953,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4258,
+   "commons": "The Hitch-Hiker.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fa/The_Hitch-Hiker.webm/The_Hitch-Hiker.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/The_Hitch-Hiker.webm/{w}px-seek%3D{t}-The_Hitch-Hiker.webm.jpg",
+   "posterAt": 1320,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Due amici danno un passaggio all’uomo sbagliato.",
+   "credits": "The Hitch-Hiker (1953), regia di Ida Lupino, RKO",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Hitch-Hiker.webm"
+  },
+  {
+   "id": "il-mostro-che-uccide",
+   "title": "Il mostro che uccide",
+   "originalTitle": "The Bat",
+   "year": 1959,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4804,
+   "commons": "The Bat (1959) by Crane Wilbur.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/81/The_Bat_%281959%29_by_Crane_Wilbur.webm/The_Bat_%281959%29_by_Crane_Wilbur.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/The_Bat_%281959%29_by_Crane_Wilbur.webm/{w}px-seek%3D{t}-The_Bat_%281959%29_by_Crane_Wilbur.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "Vincent Price, una scrittrice di gialli e una villa piena di passaggi segreti.",
+   "credits": "The Bat (1959), regia di Crane Wilbur",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:The_Bat_%281959%29_by_Crane_Wilbur.webm"
+  },
+  {
+   "id": "detour",
+   "title": "Detour",
+   "year": 1945,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4079,
+   "commons": "Detour (1945) by Edgar G. Ulmer.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b7/Detour_%281945%29_by_Edgar_G._Ulmer.webm/Detour_%281945%29_by_Edgar_G._Ulmer.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Detour_%281945%29_by_Edgar_G._Ulmer.webm/{w}px-seek%3D{t}-Detour_%281945%29_by_Edgar_G._Ulmer.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [],
+   "summary": "Noir poverissimo e perfetto, quasi tutto in voce fuori campo.",
+   "credits": "Detour (1945), regia di Edgar G. Ulmer",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Detour_%281945%29_by_Edgar_G._Ulmer.webm"
+  },
+  {
+   "id": "tardi-per-piangere",
+   "title": "È tardi per piangere",
+   "originalTitle": "Too Late for Tears",
+   "year": 1949,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 6070,
+   "commons": "Too Late for Tears (1949) by Byron Haskin.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/fb/Too_Late_for_Tears_%281949%29_by_Byron_Haskin.webm/Too_Late_for_Tears_%281949%29_by_Byron_Haskin.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Too_Late_for_Tears_%281949%29_by_Byron_Haskin.webm/{w}px-seek%3D{t}-Too_Late_for_Tears_%281949%29_by_Byron_Haskin.webm.jpg",
+   "posterAt": 1500,
+   "sottotitoli": [],
+   "summary": "Una borsa di soldi e una donna disposta a tutto per tenerla.",
+   "credits": "Too Late for Tears (1949), regia di Byron Haskin",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Too_Late_for_Tears_%281949%29_by_Byron_Haskin.webm"
+  },
+  {
+   "id": "woman-on-the-run",
+   "title": "Woman on the Run",
+   "year": 1950,
+   "genere": "thriller",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4713,
+   "commons": "Woman On The Run 1950.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/e/e7/Woman_On_The_Run_1950.webm/Woman_On_The_Run_1950.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Woman_On_The_Run_1950.webm/{w}px-seek%3D{t}-Woman_On_The_Run_1950.webm.jpg",
+   "posterAt": 1200,
+   "sottotitoli": [],
+   "summary": "San Francisco, un testimone in fuga e una moglie dalla lingua affilata.",
+   "credits": "Woman on the Run (1950), regia di Norman Foster",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Woman_On_The_Run_1950.webm"
+  },
+  {
+   "id": "sette-minuti",
+   "title": "Sette minuti di terrore",
+   "originalTitle": "Curiosity's Seven Minutes of Terror",
+   "year": 2012,
+   "genere": "documentario",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 306,
+   "commons": "Curiosity's Seven Minutes of Terror.ogv",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/96/Curiosity%27s_Seven_Minutes_of_Terror.ogv/Curiosity%27s_Seven_Minutes_of_Terror.ogv.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Curiosity%27s_Seven_Minutes_of_Terror.ogv/{w}px-seek%3D{t}-Curiosity%27s_Seven_Minutes_of_Terror.ogv.jpg",
+   "posterAt": 70,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Come si fa atterrare un’auto su Marte senza nessuno al volante.",
+   "credits": "Curiosity's Seven Minutes of Terror (2012), NASA/JPL-Caltech",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Curiosity%27s_Seven_Minutes_of_Terror.ogv"
+  },
+  {
+   "id": "duck-and-cover",
+   "title": "Duck and Cover",
+   "year": 1951,
+   "genere": "documentario",
+   "kind": "animazione",
+   "originalLanguage": "en",
+   "durata": 551,
+   "commons": "Duck and Cover (1951).webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/transcoded/a/af/Duck_and_Cover_%281951%29.webm/Duck_and_Cover_%281951%29.webm.480p.vp9.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Duck_and_Cover_%281951%29.webm/{w}px-seek%3D{t}-Duck_and_Cover_%281951%29.webm.jpg",
+   "posterAt": 66,
+   "sottotitoli": [
+    "it",
+    "en"
+   ],
+   "summary": "La tartaruga Bert insegna ai bambini a ripararsi dall’atomica.",
+   "credits": "Duck and Cover (1951), Archer Productions per la Federal Civil Defense Administration",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Duck_and_Cover_%281951%29.webm"
+  },
+  {
+   "id": "atomo",
+   "title": "A Is for Atom",
+   "year": 1953,
+   "genere": "documentario",
+   "kind": "animazione",
+   "originalLanguage": "en",
+   "durata": 883,
+   "commons": "A Is for Atom 1953.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/e/ee/A_Is_for_Atom_1953.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/A_Is_for_Atom_1953.webm/{w}px-seek%3D{t}-A_Is_for_Atom_1953.webm.jpg",
+   "posterAt": 102,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "L’energia atomica spiegata a cartoni animati.",
+   "credits": "A Is for Atom (1953), regia di Carl Urbano, John Sutherland Productions",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:A_Is_for_Atom_1953.webm"
+  },
+  {
+   "id": "reefer-madness",
+   "title": "Reefer Madness",
+   "year": 1936,
+   "genere": "documentario",
+   "kind": "attori",
+   "originalLanguage": "en",
+   "durata": 4098,
+   "commons": "Reefer madness1938.webm",
+   "video": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/7f/Reefer_madness1938.webm"
+   ],
+   "thumb": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Reefer_madness1938.webm/{w}px-seek%3D{t}-Reefer_madness1938.webm.jpg",
+   "posterAt": 900,
+   "sottotitoli": [
+    "en"
+   ],
+   "summary": "Propaganda contro la marijuana, così esagerata da diventare un cult.",
+   "credits": "Reefer Madness (1936), regia di Louis Gasnier",
+   "license": "Pubblico dominio",
+   "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/deed.it",
+   "source": "https://commons.wikimedia.org/wiki/File:Reefer_madness1938.webm"
+  }
+ ]
 }

@@ -1,16 +1,15 @@
-// Doppiando — il laboratorio: da un video qualsiasi a una scena pronta da doppiare.
+// Doppiando — importare una scena: da un film o una clip a una scena pronta da doppiare, in automatico. Poi, se serve, si ritocca il copione.
 import { $, h, toast, download, slug } from './ui.js';
 import { engine } from './audio.js';
-import { envelope, mono, voicePrint, clusterVoices, guessVoiceCount, encodeWav, fmtTime, fmtSec } from './dsp.js';
-import { buildLines } from './analisi.js';
-import { CHAR_COLORS, loadMedia, forgetMedia, exportPack } from './pack.js';
-import { db, saveProject, loadProject, uid } from './store.js';
+import { fmtTime, fmtSec } from './dsp.js';
+import { leggiSottotitoli, linguaTesto } from './analisi.js';
+import { CHAR_COLORS, loadMedia, exportPack } from './pack.js';
+import { saveProject, loadProject, uid } from './store.js';
+import { apriFilm, tracciaMigliore, fotogrammi } from './media.js';
+import { conPreparazione } from './preparazione-ui.js';
+import { salvaScena } from './preparatore.js';
+import { selettore } from './scegli.js';
 
-const SR = 44100;
-const MODELLO = [
-  'models/UVR-MDX-NET-Inst_HQ_3.onnx',
-  'https://huggingface.co/Acapellas/uvr5-models/resolve/main/UVR-MDX-NET-Inst_HQ_3.onnx',
-];
 const NOTE = ['', 'IC', 'FC', 'DS', 'SOVR'];
 let nav = () => {};
 let C = null;
@@ -18,18 +17,18 @@ let C = null;
 export async function openCrea(id, { navigate }) {
   nav = navigate;
   engine.stop();
-  C = { step: 1, editId: id || null, opts: { sep: 'ia', lang: 'italian', model: 'Xenova/whisper-base', voices: 'auto' }, workers: [] };
+  C?.film?.chiudi();
+  C = { step: 1, editId: id || null, opts: { separa: 'auto', lingua: '', modello: 'auto', voci: 'auto', traduci: true }, cue: [] };
   if (id) {
     const p = await loadProject(id);
     if (!p) { toast('Questa scena non c’è più in questo browser.'); return navigate('#crea'); }
-    if (p.builtin) { toast('Le scene incluse non si modificano: creane una tua.'); return navigate('#crea'); }
+    if (p.builtin) { toast('Le scene incluse non si modificano: importane una tua.'); return navigate('#crea'); }
     C.project = p;
-    C.title = p.title; C.credits = p.credits || ''; C.license = p.license || ''; C.summary = p.summary || '';
+    C.title = p.title; C.credits = p.credits || ''; C.license = p.license || ''; C.summary = p.summary || ''; C.avvisi = p.avvisi || [];
     C.lines = JSON.parse(JSON.stringify(p.lines));
     C.characters = JSON.parse(JSON.stringify(p.characters));
     C.in = p.videoOffset || 0; C.out = C.in + p.duration;
-    const has = p.mediaKeys?.video || p.mediaKeys?.bed || p.mediaKeys?.mix;
-    if (has) {
+    if (p.remoto || p.mediaKeys?.video || p.mediaKeys?.bed || p.mediaKeys?.mix) {
       const m = await loadMedia(p);
       C.url = m.video;
       C.media = { bed: m.bed, voice: m.voice, mix: m.bed ? null : m.mix };
@@ -46,70 +45,55 @@ function render(step) {
   const v = $('#v-crea');
   v.innerHTML = '';
   v.append(
-    h('h1', { id: 't-crea', style: { font: "700 clamp(2rem,4vw,3rem)/1.05 var(--f-script)", letterSpacing: '-0.03em' } }, C.reattach ? 'Ricollega il video' : C.editId ? 'Modifica la scena' : 'Crea una scena'),
-    h('p.mut', { style: { maxWidth: '46rem', fontSize: '1.08rem' } }, C.reattach
-      ? 'Questo pack contiene solo copione e tempi. Scegli il video da cui viene la scena: preparo la colonna e la voce originale, le battute restano quelle del pack.'
-      : 'Dai un video, ottieni una scena pronta per il leggio: voci separate dalla colonna, battute trascritte e messe a tempo, personaggi riconosciuti. Tutto gira nel tuo browser, il video non lascia il tuo computer.'),
-    h('ol.passi', {}, ...['Il video', 'L’analisi', 'Il copione'].map((t, i) => h('li', { class: i + 1 === step ? 'on' : i + 1 < step ? 'fatto' : '' }, t))),
-  );
-  if (step === 1) v.append(stepVideo());
-  if (step === 2) v.append(stepAnalisi());
-  if (step === 3) v.append(stepCopione());
+    h('h1.titolone', { id: 't-crea' }, C.reattach ? 'Ricollega il video' : C.editId ? 'Il copione della scena' : 'Importa una scena'),
+    h('p.mut.sommario', {}, C.reattach
+      ? 'Questo pack contiene solo copione e tempi. Scegli il video da cui viene la scena: al resto penso io, le battute restano quelle del pack.'
+      : step === 3 ? 'Tempi, personaggi e testo delle battute. Correggi quello che serve, poi torna a doppiare.'
+        : 'Trascina un film intero o una clip e scegli il pezzo. Doppiando separa le voci da musica ed effetti, scrive le battute, prepara la bozza in italiano se si parla inglese e riconosce chi parla. A te resta solo da doppiare. Il video non lascia il tuo computer.'));
+  v.append(step === 1 ? stepVideo() : stepCopione());
 }
 
 /* ---------------- 1. il video ---------------- */
 function stepVideo() {
   const box = h('div');
-  const drop = h('div.porta', { style: { padding: '2.2rem 1.6rem', textAlign: 'center' } },
-    h('h3', {}, 'Trascina qui il video della scena'),
-    h('p.mut', {}, 'Mp4, mov o webm. Fino a 10 minuti: per un film intero taglia prima la scena che ti interessa.'),
-    h('label.btn.btn-pieno', { for: 'cr-file' }, 'Scegli il video'),
-    h('input', { type: 'file', id: 'cr-file', accept: 'video/*,audio/*', hidden: true, onchange: (e) => pick(e.target.files[0]) }));
-  drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('trascina'); });
-  drop.addEventListener('dragleave', () => drop.classList.remove('trascina'));
-  drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('trascina'); pick(e.dataTransfer.files[0]); });
-  if (!C.file) { box.append(drop, avvisoDiritti()); return box; }
-
-  const video = h('video', { id: 'cr-video', src: C.url, controls: true, playsinline: true, muted: true, preload: 'metadata' });
-  video.addEventListener('loadedmetadata', () => {
-    C.duration = video.duration;
-    if (!C.reattach && C.out == null) { C.in = 0; C.out = Math.min(video.duration, 600); }
-    if (!C.reattach) { $('#cr-in').max = $('#cr-out').max = video.duration.toFixed(2); }
-    $('#cr-in').value = (C.in ?? 0).toFixed(1);
-    $('#cr-out').value = (C.out ?? 0).toFixed(1);
-    showRange();
-    try { video.currentTime = C.in || 0; } catch { /* */ }
-  }, { once: true });
-  const num = (id, key) => h('input', { type: 'number', id, step: '0.1', min: '0', value: (C[key] ?? 0).toFixed(1), disabled: !!C.reattach, style: { width: '7em' }, oninput: (e) => { C[key] = +e.target.value; showRange(); } });
-  const sep = (val, label, hint) => h('label', { style: { display: 'flex', gap: '.6rem', alignItems: 'flex-start', fontWeight: 400, marginBottom: '.5rem' } },
-    h('input', { type: 'radio', name: 'cr-sep', value: val, checked: C.opts.sep === val, onchange: () => (C.opts.sep = val) }),
-    h('span', {}, h('b', {}, label), h('br'), h('span.mut', { style: { fontSize: '.92rem' } }, hint)));
-  box.append(h('div.revisione', {},
+  if (!C.film) {
+    const drop = h('div.porta.grande', {},
+      h('h2', {}, 'Trascina qui il film'),
+      h('p.mut', {}, 'Mp4, mov, mkv o webm, di qualunque durata. Se hai i sottotitoli (.srt) trascinali insieme: le battute saranno perfette.'),
+      h('label.btn.btn-pieno', { for: 'cr-file' }, 'Scegli il file'),
+      h('input', { type: 'file', id: 'cr-file', multiple: true, accept: 'video/*,audio/*,.mkv,.srt,.vtt', hidden: true, onchange: (e) => scelti(e.target.files) }),
+      h('p.stato-file', { id: 'cr-apro', 'aria-live': 'polite' }));
+    drop.addEventListener('dragover', (e) => { e.preventDefault(); drop.classList.add('trascina'); });
+    drop.addEventListener('dragleave', () => drop.classList.remove('trascina'));
+    drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('trascina'); scelti(e.dataTransfer.files); });
+    box.append(drop, C.reattach ? '' : h('p.mut', { style: { marginTop: '1rem' } }, 'Non hai un film sottomano? ', h('a', { href: '#cineteca' }, 'Scegline uno dalla cineteca'), ': sono tutti liberi, e la scena si prepara allo stesso modo.'), avvisoDiritti());
+    return box;
+  }
+  const f = C.film, O = C.opts;
+  const striscia = h('div.sc-striscia');
+  (async () => { try { for await (const c of fotogrammi(f, Array.from({ length: 8 }, (_, i) => ((i + 0.5) / 8) * f.durata), 160)) { if (!striscia.isConnected && striscia.childElementCount) return; if (c) striscia.append(c); } } catch { /* anteprima facoltativa */ } })();
+  const vai = h('button.btn-pieno.btn-grande', { type: 'button', onclick: prepara }, C.reattach ? 'Prepara la scena' : 'Prepara la scena e doppia');
+  if (!C.reattach) {
+    C.sel = selettore({ url: C.url, durata: f.durata, cue: C.cue, striscia, riserva: () => anteprima(f), onCambia: (v) => { vai.disabled = !v.ok; } });
+    box.append(C.sel.el);
+  } else box.append(h('p', {}, `Uso il pezzo da ${fmtTime(C.in)} a ${fmtTime(C.out)} del video, come indicato nel pack.`));
+  const campo = (id, nome, opts, k, aiuto) => h('div.campo', {}, h('label', { for: id }, nome), select(id, opts, O[k], (v) => (O[k] = v)), aiuto ? h('span', {}, aiuto) : null);
+  const buone = f.tracce.filter((t) => t.leggibile);
+  O.traccia ??= Math.max(0, f.tracce.indexOf(tracciaMigliore(f.tracce)));
+  if (!buone.length) box.append(h('p.avviso.rosso', {}, f.tracce.length ? `L’audio di questo file è in ${f.tracce[0].codec}, che il browser non sa leggere. Convertilo in mp4 con HandBrake (gratuito) e riprova.` : 'Questo file non ha una traccia audio.'));
+  box.append(h('div.importa-fondo', {},
     h('div', {},
-      h('div.sala', { style: { padding: '.6rem' } }, h('div.schermo', {}, video)),
-      h('p.mut', { style: { marginTop: '.5rem', fontSize: '.92rem' } }, C.file.name, ', ', C.file.size < 1048576 ? Math.ceil(C.file.size / 1024) + ' kB' : (C.file.size / 1048576).toFixed(0) + ' MB')),
-    h('div.pannello', {},
       C.reattach ? null : h('div.campo', {}, h('label', { for: 'cr-titolo' }, 'Titolo della scena'), h('input', { type: 'text', id: 'cr-titolo', value: C.title || '', oninput: (e) => (C.title = e.target.value) })),
-      h('div.campo', {},
-        h('label', {}, C.reattach ? 'Il pezzo del video usato dal pack' : 'Il pezzo da usare'),
-        h('div.riga', {}, 'Dal secondo', num('cr-in', 'in'), C.reattach ? null : h('button.btn-piccolo', { type: 'button', onclick: () => { C.in = video.currentTime; $('#cr-in').value = C.in.toFixed(1); showRange(); } }, 'Da qui')),
-        h('div.riga', { style: { marginTop: '.4rem' } }, 'al secondo', num('cr-out', 'out'), C.reattach ? null : h('button.btn-piccolo', { type: 'button', onclick: () => { C.out = video.currentTime; $('#cr-out').value = C.out.toFixed(1); showRange(); } }, 'Fino a qui')),
-        h('span', { id: 'cr-durata' })),
-      h('fieldset', { style: { border: 0, padding: 0, margin: '0 0 .8rem' } },
-        h('legend', { style: { fontWeight: 600, marginBottom: '.4rem' } }, 'Voci e colonna'),
-        sep('ia', 'Separale con l’intelligenza artificiale', 'Consigliato. La prima volta scarica un modello di 67 MB, poi resta nel browser. Con una scheda video recente ci vuole poco, altrimenti alcuni minuti per ogni minuto di scena.'),
-        sep('nessuna', 'Non separarle', 'Più veloce. Mentre doppi l’audio originale si abbassa sotto la tua voce, ma la musica si abbassa con lei.')),
-      C.reattach ? null : h('div', {},
-        h('div.campo', {}, h('label', { for: 'cr-lang' }, 'Trascrivi le battute'),
-          select('cr-lang', [['italian', 'In italiano'], ['english', 'In inglese'], ['', 'Riconosci la lingua da solo'], ['no', 'Non trascrivere, solo i tempi']], C.opts.lang, (v) => (C.opts.lang = v))),
-        h('div.campo', {}, h('label', { for: 'cr-model' }, 'Precisione della trascrizione'),
-          select('cr-model', [['Xenova/whisper-base', 'Veloce, circa 80 MB da scaricare'], ['Xenova/whisper-small', 'Più precisa, circa 250 MB e più lenta']], C.opts.model, (v) => (C.opts.model = v))),
-        h('div.campo', {}, h('label', { for: 'cr-voci' }, 'Quanti personaggi parlano'),
-          select('cr-voci', [['auto', 'Contali tu'], ['1', 'Uno'], ['2', 'Due'], ['3', 'Tre'], ['4', 'Quattro']], C.opts.voices, (v) => (C.opts.voices = v)))),
-      h('div.azioni', {},
-        h('button.btn-pieno', { type: 'button', onclick: analizza }, C.reattach ? 'Prepara la scena' : 'Analizza la scena'),
-        h('button', { type: 'button', onclick: () => { C.file = null; render(1); } }, 'Cambia video')))),
-    avvisoDiritti());
+      f.tracce.length > 1 ? h('div.campo', {}, h('label', { for: 'cr-traccia' }, 'Traccia audio del film'), select('cr-traccia', f.tracce.map((t, i) => [String(i), t.nome + (t.leggibile ? '' : ' (non leggibile)')]), String(O.traccia), (v) => (O.traccia = +v)), h('span', {}, 'Con quella italiana le battute escono già in italiano.')) : null,
+      C.reattach ? null : h('div.campo', {}, h('label', {}, 'Sottotitoli'), h('div.riga', {}, h('label.btn.btn-piccolo', { for: 'cr-srt' }, C.cue.length ? 'Cambia file' : 'Aggiungi un file .srt'), h('span.mut', {}, C.cue.length ? `${C.cue.length} sottotitoli${C.cueNome ? ' da ' + C.cueNome : ''}.` : 'Facoltativi: senza, le battute le scrivo ascoltando.')), h('input', { type: 'file', id: 'cr-srt', accept: '.srt,.vtt', hidden: true, onchange: (e) => scelti(e.target.files) })),
+      h('details.opzioni', {}, h('summary', {}, 'Altre opzioni'),
+        C.reattach ? null : campo('cr-lang', 'Nel film si parla', [['', 'Riconoscilo da solo'], ['it', 'Italiano'], ['en', 'Inglese'], ['fr', 'Francese'], ['es', 'Spagnolo'], ['de', 'Tedesco'], ['ja', 'Giapponese'], ['no', 'Non scrivere le battute, solo i tempi']], 'lingua'),
+        C.reattach ? null : campo('cr-voci', 'Personaggi che parlano', [['auto', 'Contali da solo'], ['1', 'Uno'], ['2', 'Due'], ['3', 'Tre'], ['4', 'Quattro'], ['5', 'Cinque']], 'voci'),
+        campo('cr-sep', 'Voci e colonna', [['auto', 'Separale se il computer ce la fa'], ['si', 'Separale sempre'], ['no', 'Non separarle (più veloce)']], 'separa'),
+        C.reattach ? null : campo('cr-model', 'Quanto ascoltare bene', [['auto', 'Automatico'], ['base', 'Veloce, 80 MB da scaricare'], ['small', 'Preciso, circa 300 MB'], ['turbo', 'Il massimo, circa 800 MB (serve una buona scheda video)']], 'modello'))),
+    h('div.importa-via', {}, vai, h('button', { type: 'button', onclick: () => { C.film?.chiudi(); C.film = null; C.cue = []; URL.revokeObjectURL(C.url); render(1); } }, 'Cambia film'),
+      h('p.mut', {}, 'La prima volta si scaricano i modelli di intelligenza artificiale, poi restano nel browser. Per un minuto di scena, con una scheda video recente, ci vuole circa un minuto.'))), avvisoDiritti());
+  if (!buone.length) vai.disabled = true;
   return box;
 }
 
@@ -119,165 +103,71 @@ function select(id, opts, value, onchange) {
   return s;
 }
 
-function showRange() {
-  const el = $('#cr-durata');
-  if (!el) return;
-  const d = (C.out ?? 0) - (C.in ?? 0);
-  el.textContent = d > 0 ? `Durata: ${fmtTime(d)}${d > 600 ? '. Oltre i 10 minuti l’analisi può esaurire la memoria del browser.' : ''}` : 'La fine deve venire dopo l’inizio.';
-  el.className = d > 0 && d <= 600 ? '' : 'errore';
+/** Al posto del video quando il browser non sa riprodurre il file: un fotogramma alla volta con un cursore. */
+function anteprima(film) {
+  const tela = h('div.schermo-tela'), cur = h('input', { type: 'range', min: 0, max: Math.floor(film.durata), step: 0.5, value: 0, 'aria-label': 'Punto del film' });
+  let t = 0, busy = false, next = null;
+  const disegna = async () => {
+    if (busy) { next = t; return; }
+    busy = true;
+    try { for await (const c of fotogrammi(film, [t], Math.min(960, film.w))) if (c) tela.replaceChildren(c); } catch { /* */ }
+    busy = false;
+    if (next != null && next !== t) { next = null; disegna(); }
+  };
+  const o = { el: h('div.anteprima', {}, tela, cur), get currentTime() { return t; }, set currentTime(x) { t = Math.max(0, Math.min(film.durata, x)); cur.value = t; o.onTempo?.(); disegna(); }, play() {}, pause() {} };
+  cur.oninput = () => { o.currentTime = +cur.value; };
+  return o;
 }
 
-const avvisoDiritti = () => h('p.avviso', {}, 'Puoi usare qualunque video per esercitarti per conto tuo. Un pack che contiene video o audio protetti però resta tuo: nel repository pubblico entrano solo scene con licenza libera. Il copione da solo si condivide sempre.');
+const avvisoDiritti = () => h('p.avviso', {}, 'Per esercitarti puoi usare i video che hai, sul tuo computer. Un pack con dentro video o audio protetti però resta tuo: non si pubblica e non entra nel catalogo. Il copione da solo si può sempre condividere.');
 
-function pick(file) {
-  if (!file) return;
-  if (C.url && C.file) URL.revokeObjectURL(C.url);
-  C.file = file;
-  C.url = URL.createObjectURL(file);
-  if (!C.reattach) { C.title ||= file.name.replace(/\.[^.]+$/, '').replace(/[_.]+/g, ' '); C.in = null; C.out = null; }
-  render(1);
-}
-
-/* ---------------- 2. l'analisi ---------------- */
-const JOBS = [
-  ['audio', 'Estraggo l’audio del pezzo'],
-  ['sep', 'Separo le voci dalla colonna'],
-  ['asr', 'Trascrivo le battute'],
-  ['righe', 'Divido in battute e riconosco chi parla'],
-];
-
-function stepAnalisi() {
-  return h('div.pannello', { style: { maxWidth: '760px' } },
-    h('h3', {}, 'Sto analizzando la scena'),
-    h('p.mut', {}, 'Puoi cambiare scheda, ma non chiudere questa pagina.'),
-    h('ul.lavori', { id: 'cr-lavori' }, ...JOBS.map(([k, t]) => h('li', { 'data-k': k }, h('span.stato-l', {}, '·'), h('span', {}, t), h('span.mut', { class: 'mut nota' }), h('div.progresso', {}, h('i'))))),
-    h('div.azioni', {}, h('button', { type: 'button', onclick: annulla }, 'Annulla')));
-}
-
-function job(k, state, note, p) {
-  const li = document.querySelector(`#cr-lavori li[data-k="${k}"]`);
-  if (!li) return;
-  if (state) { li.className = state; li.querySelector('.stato-l').textContent = { 'in-corso': '›', fatto: '✓', errore: '!', saltato: '–' }[state] || '·'; }
-  if (note != null) li.querySelector('.nota').textContent = note;
-  if (p != null) li.querySelector('.progresso i').style.width = Math.round(p * 100) + '%';
-}
-
-function annulla() {
-  for (const w of C.workers) w.terminate();
-  C.workers = [];
-  C.cancelled = true;
-  render(1);
-}
-
-function runWorker(file, msg, transfer, onProgress) {
-  return new Promise((resolve, reject) => {
-    const w = new Worker(new URL(file, import.meta.url), { type: 'module' });
-    C.workers.push(w);
-    w.onmessage = (e) => {
-      const m = e.data;
-      if (m.type === 'progress') onProgress?.(m);
-      else { w.terminate(); C.workers = C.workers.filter((x) => x !== w); m.type === 'done' ? resolve(m) : reject(new Error(m.message)); }
-    };
-    w.onerror = (e) => { w.terminate(); reject(new Error(e.message || 'il worker non parte (serve un browser recente)')); };
-    w.postMessage(msg, transfer);
-  });
-}
-
-async function to16k(x) {
-  const n = Math.ceil((x.length * 16000) / SR), ctx = new OfflineAudioContext(1, n, 16000);
-  const b = ctx.createBuffer(1, x.length, SR);
-  b.copyToChannel(x, 0);
-  const s = ctx.createBufferSource();
-  s.buffer = b; s.connect(ctx.destination); s.start();
-  return (await ctx.startRendering()).getChannelData(0);
-}
-
-async function analizza() {
-  const d = (C.out ?? 0) - (C.in ?? 0);
-  if (!(d > 0.5)) return toast('Scegli un pezzo di almeno mezzo secondo.');
-  C.cancelled = false;
-  render(2);
-  const warn = [];
-  try {
-    // 1. audio
-    job('audio', 'in-corso', 'Leggo il file…', 0.1);
-    const ab = await C.file.arrayBuffer();
-    if (C.cancelled) return;
-    let full;
-    try { full = await new OfflineAudioContext(2, 1, SR).decodeAudioData(ab); }
-    catch { throw new Error('non riesco a leggere l’audio di questo file. Prova a convertirlo in mp4 (H.264 + AAC).'); }
-    const a = Math.floor(C.in * SR), b = Math.min(full.length, Math.floor(C.out * SR));
-    if (b - a < SR * 0.5) throw new Error('il pezzo scelto è fuori dalla durata dell’audio');
-    const L = full.getChannelData(0).slice(a, b), R = (full.numberOfChannels > 1 ? full.getChannelData(1) : full.getChannelData(0)).slice(a, b);
-    full = null;
-    const dur = L.length / SR;
-    C.out = C.in + dur;
-    job('audio', 'fatto', `${fmtSec(dur)} di audio`, 1);
-    // 2. separazione
-    let bedL = null, bedR = null;
-    if (C.opts.sep === 'ia') {
-      job('sep', 'in-corso', 'Preparo il modello…', 0);
-      try {
-        const r = await runWorker('./separatore.worker.js', { left: L.slice(), right: R.slice(), urls: MODELLO.map((u) => new URL(u, location.href).href) }, [], (m) => job('sep', null, m.note, m.phase === 'run' ? m.p : m.p * 0.3));
-        bedL = r.bedL; bedR = r.bedR;
-        job('sep', 'fatto', r.ep === 'webgpu' ? 'Fatto con la scheda video.' : 'Fatto.', 1);
-      } catch (e) {
-        if (C.cancelled) return;
-        job('sep', 'errore', 'Non riuscita: ' + e.message + '. Continuo senza separare.', 1);
-        warn.push('La separazione non è riuscita: la scena usa l’audio originale abbassato.');
-      }
-    } else job('sep', 'saltato', 'Scelto di non separare.', 1);
-    if (C.cancelled) return;
-    let voice = null;
-    if (bedL) { voice = new Float32Array(L.length); for (let i = 0; i < L.length; i++) voice[i] = (L[i] - bedL[i] + R[i] - bedR[i]) / 2; }
-    const ref = voice || mono([L, R]);
-    const v16 = await to16k(ref);
-    // 3. trascrizione
-    let chunks = [], mode = 'word';
-    if (C.reattach) job('asr', 'saltato', 'Le battute vengono dal pack.', 1);
-    else if (C.opts.lang === 'no') job('asr', 'saltato', 'Solo i tempi: il testo lo scrivi tu.', 1);
-    else {
-      job('asr', 'in-corso', 'Preparo il modello…', 0);
-      try {
-        const r = await runWorker('./trascrittore.worker.js', { audio: v16, language: C.opts.lang || null, model: C.opts.model }, [], (m) => job('asr', null, m.note, m.phase === 'run' ? 0.5 + m.p * 0.5 : m.p * 0.5));
-        chunks = r.chunks; mode = r.mode;
-        job('asr', 'fatto', `${chunks.length} ${mode === 'word' ? 'parole' : 'frasi'} trascritte.`, 1);
-      } catch (e) {
-        if (C.cancelled) return;
-        job('asr', 'errore', 'Non riuscita: ' + e.message + '. Metto solo i tempi.', 1);
-        warn.push('La trascrizione non è riuscita: le battute hanno i tempi ma il testo va scritto a mano.');
-      }
-    }
-    if (C.cancelled) return;
-    // 4. battute e voci
-    job('righe', 'in-corso', '', 0.3);
-    const env = envelope(ref, SR);
-    if (!C.reattach) {
-      const lines = buildLines({ chunks, mode, env: voice || !chunks.length ? env : null, duration: dur });
-      const prints = lines.map((l) => voicePrint(v16, 16000, l.start, l.end));
-      const k = C.opts.voices === 'auto' ? guessVoiceCount(prints) : +C.opts.voices;
-      const lab = clusterVoices(prints, k);
-      const used = Math.max(1, ...lab.map((x) => x + 1));
-      C.characters = Array.from({ length: used }, (_, i) => ({ id: 'voce-' + String.fromCharCode(97 + i), name: 'Voce ' + String.fromCharCode(65 + i), color: CHAR_COLORS[i % CHAR_COLORS.length] }));
-      C.lines = lines.map((l, i) => ({ id: 'l' + String(i + 1).padStart(2, '0'), start: l.start, end: l.end, text: l.text, char: C.characters[lab[i] || 0].id, note: '' }));
-      job('righe', 'fatto', `${C.lines.length} battute, ${used === 1 ? 'una voce' : used + ' voci'}.`, 1);
-    } else job('righe', 'fatto', `${C.lines.length} battute dal pack.`, 1);
-    const buf = (chs) => { const x = new AudioBuffer({ length: chs[0].length, numberOfChannels: chs.length, sampleRate: SR }); chs.forEach((c, i) => x.copyToChannel(c, i)); return x; };
-    C.media = bedL ? { bed: buf([bedL, bedR]), voice: buf([voice]), mix: null } : { bed: null, voice: null, mix: buf([L, R]) };
-    C.fresh = true;
-    C.warn = warn;
-    render(3);
-  } catch (e) {
-    if (C.cancelled) return;
-    console.error(e);
-    const li = document.querySelector('#cr-lavori li.in-corso');
-    if (li) job(li.dataset.k, 'errore', e.message);
-    toast('Analisi interrotta: ' + e.message, 8000);
-    $('#v-crea .pannello')?.append(h('div.azioni', {}, h('button', { type: 'button', onclick: () => render(1) }, 'Torna al video')));
+async function scelti(files) {
+  const f = [...files], srt = f.find((x) => /\.(srt|vtt)$/i.test(x.name)), film = f.find((x) => x !== srt);
+  if (srt) {
+    let testo = await srt.text();
+    if (testo.includes('\uFFFD')) testo = new TextDecoder('windows-1252').decode(await srt.arrayBuffer()); // molti .srt italiani non sono in UTF-8
+    C.cue = leggiSottotitoli(testo);
+    C.cueNome = srt.name;
+    toast(C.cue.length ? `${C.cue.length} sottotitoli letti.` : 'In questo file non trovo sottotitoli.');
   }
+  if (film) {
+    const st = $('#cr-apro');
+    if (st) st.textContent = 'Apro il film…';
+    try {
+      C.film?.chiudi();
+      C.film = await apriFilm(film);
+      if (!(C.film.durata > 0.5)) throw new Error('il file è vuoto o danneggiato');
+      if (C.url) URL.revokeObjectURL(C.url);
+      C.url = URL.createObjectURL(film);
+      C.title = film.name.replace(/\.[^.]+$/, '').replace(/[_.]+/g, ' ').trim();
+      C.opts.traccia = undefined;
+    } catch (e) { C.film = null; if (st) st.textContent = ''; return toast('Non riesco ad aprire il file: ' + e.message, 9000); }
+  }
+  if (film || srt) render(1);
 }
 
-/* ---------------- 3. il copione ---------------- */
+async function prepara() {
+  const f = C.film, O = C.opts, z = C.reattach ? { da: C.in, a: C.out } : C.sel.valore();
+  const lc = C.cue.length ? linguaTesto(C.cue.slice(0, 200).map((c) => c.text).join(' ')) : '';
+  engine.stop();
+  const r = await conPreparazione({
+    titolo: C.title || 'La tua scena', nota: 'Tieni aperta questa pagina finché non ha finito.',
+    opzioni: {
+      film: f, from: z.da, to: Math.min(z.a, f.durata), traccia: f.tracce[O.traccia], separa: O.separa, lingua: O.lingua, modello: O.modello, voci: O.voci,
+      ...(C.reattach ? { battute: C.lines, personaggi: C.characters } : { cue: lc === 'it' ? C.cue : null, cueOrig: lc === 'it' ? null : C.cue }),
+    },
+  });
+  if (!r) return;
+  const p = C.reattach
+    ? await salvaScena(r, { ...C.project, avvisi: r.avvisi })
+    : await salvaScena(r, { title: (C.title || 'Scena senza titolo').trim() });
+  f.chiudi();
+  C.film = null;
+  for (const a of r.avvisi.slice(0, 1)) toast(a, 9000);
+  nav('#leggio/' + p.id);
+}
+
+/* ---------------- 2. il copione ---------------- */
 let selLine = -1;
 function scene() {
   return { media: C.media, takes: null, lines: C.lines, zones: [], mix: { bed: 1, orig: 1, voice: 1 }, duration: C.out - C.in };
@@ -285,7 +175,7 @@ function scene() {
 
 function stepCopione() {
   const wrap = h('div');
-  if (C.warn?.length) for (const w of C.warn) wrap.append(h('p.avviso.rosso', {}, w));
+  for (const w of C.avvisi || []) wrap.append(h('p.avviso', {}, w));
   const video = h('video', { id: 'cr-video', src: C.url || '', playsinline: true, muted: true, preload: 'auto' });
   video.addEventListener('loadedmetadata', () => { try { video.currentTime = C.in || 0; } catch { /* */ } }, { once: true });
   const meta = h('div.pannello', { style: { marginBottom: '1rem' } },
@@ -361,7 +251,8 @@ function renderRows() {
         selectOf(NOTE.map((n) => [n, n || 'nota']), l.note || '', (v) => (l.note = v), 'Nota di campo'),
         h('span', { style: { flex: 1 } }),
         h('button.btn-piccolo', { type: 'button', onclick: () => { C.lines.splice(i, 1); renderRows(); renderChars(); } }, 'Elimina')),
-      h('textarea', { rows: 2, 'aria-label': `Testo della battuta ${i + 1}`, placeholder: 'Scrivi la battuta…', oninput: (e) => (l.text = e.target.value) }, l.text));
+      h('textarea', { rows: 2, 'aria-label': `Testo della battuta ${i + 1}`, placeholder: 'Scrivi la battuta…', oninput: (e) => (l.text = e.target.value) }, l.text),
+      l.original ? h('p.rc-orig', {}, l.original) : null);
     row.addEventListener('focusin', () => { if (selLine !== i) { selLine = i; markSel(); const v = $('#cr-video'); if (C.url) { try { v.currentTime = l.start + (C.in || 0); } catch { /* */ } } } });
     box.append(row);
   });
@@ -386,20 +277,6 @@ function addLine() {
   markSel();
 }
 
-async function poster() {
-  const v = $('#cr-video');
-  if (!C.url || !v.videoWidth) return null;
-  const at = (C.lines[0]?.start ?? 0) + (C.in || 0) + 0.2;
-  try {
-    v.currentTime = at;
-    await new Promise((r) => { v.onseeked = r; setTimeout(r, 1500); });
-    const w = Math.min(720, v.videoWidth), hh = Math.round((w * v.videoHeight) / v.videoWidth);
-    const c = h('canvas', { width: w, height: hh });
-    c.getContext('2d').drawImage(v, 0, 0, w, hh);
-    return await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.82));
-  } catch { return null; }
-}
-
 async function salva(apri, esporta) {
   const msg = $('#cr-salva');
   const bad = C.lines.find((l) => !(l.end > l.start));
@@ -410,24 +287,11 @@ async function salva(apri, esporta) {
   Object.assign(p, {
     title: (C.title || 'Scena senza titolo').trim(), credits: C.credits || '', license: C.license || '', summary: C.summary || '',
     duration: +(C.out - C.in).toFixed(3), videoOffset: +(C.in || 0).toFixed(3),
-    characters: C.characters, lines: C.lines.map(({ id, start, end, char, note, text, original }) => ({ id, start, end, char, note, text, original })),
+    characters: C.characters, lines: C.lines.map(({ id, start, end, char, note, text, original, dir }) => ({ id, start, end, char, note, text, original, dir })),
   });
   if (C.project?.builtin) delete p.builtin;
   p.edited = true;
-  if (C.fresh) {
-    const keys = { ...(p.mediaKeys || {}) };
-    const put = async (kind, blob) => { if (!blob) return; const k = p.id + ':' + kind; await db.put('media', k, blob); keys[kind] = k; };
-    msg.textContent = 'Salvo il video e le tracce…';
-    if (C.file) await put('video', C.file);
-    const wav = (b) => new Blob([encodeWav(Array.from({ length: b.numberOfChannels }, (_, i) => b.getChannelData(i)), b.sampleRate)], { type: 'audio/wav' });
-    for (const k of ['bed', 'voice', 'mix']) { if (C.media[k]) await put(k, wav(C.media[k])); else if (keys[k]) { await db.del('media', keys[k]); delete keys[k]; } }
-    const pst = await poster();
-    if (pst) await put('poster', pst);
-    p.mediaKeys = keys;
-    p.mediaStamp = Date.now();
-    forgetMedia(p.id);
-    C.fresh = false;
-  }
+  p.avvisi = [];
   await saveProject(p);
   C.project = p; C.editId = p.id; C.reattach = false;
   msg.textContent = 'Salvata tra le tue scene.';

@@ -1,13 +1,15 @@
-// Doppiando — avvio, navigazione e pagina delle scene.
+// Doppiando — avvio, navigazione e pagina iniziale.
 import { $, $$, h, toast, drawGrade, download, slug } from './ui.js';
 import { engine, settings, saveSettings } from './audio.js';
-import { builtinPacks, openBuiltin, importPack, exportPack } from './pack.js';
+import { importPack, exportPack } from './pack.js';
 import { listProjects, deleteProject } from './store.js';
 import { initLeggio, openLeggio, stopAll } from './leggio.js';
+import { catalogo, immagine, apriScena } from './catalogo.js';
+import { tesseraScena, avanzamento } from './tessere.js';
 
-const views = { scene: '#v-scene', leggio: '#v-leggio', regia: '#v-regia', reel: '#v-reel', crea: '#v-crea', corso: '#v-corso', palestra: '#v-palestra', community: '#v-community' };
+const views = { scene: '#v-scene', cineteca: '#v-cineteca', leggio: '#v-leggio', regia: '#v-regia', reel: '#v-reel', crea: '#v-crea', academy: '#v-academy', palestra: '#v-palestra', community: '#v-community' };
+const VECCHI = { corso: 'academy' };
 const lazy = {};
-let packs = [];
 
 export function navigate(hash) {
   if (location.hash === hash) route();
@@ -15,133 +17,140 @@ export function navigate(hash) {
 }
 
 async function route() {
-  const [name, arg] = (location.hash.slice(1) || 'scene').split('/');
-  const key = views[name] ? name : 'scene';
+  let [name, ...resto] = (location.hash.slice(1) || 'scene').split('/');
+  name = VECCHI[name] || name;
+  const key = views[name] ? name : 'scene', arg = resto.map(decodeURIComponent).join('/');
   if (key !== 'leggio') stopAll();
   if (key !== 'regia') lazy.regia?.stopRegia?.();
+  $('#d-proiezione')?.open && $('#d-proiezione').close();
   for (const [k, sel] of Object.entries(views)) $(sel).classList.toggle('on', k === key);
-  for (const a of $$('.nav a')) a.toggleAttribute('aria-current', a.getAttribute('href') === '#' + (key === 'leggio' || key === 'regia' ? 'scene' : key));
-  if (a11yFocus) $(views[key]).querySelector('h1,h2')?.focus?.();
+  for (const a of $$('.nav a')) { if (a.getAttribute('href') === '#' + (key === 'leggio' || key === 'regia' ? 'scene' : key)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
   window.scrollTo(0, 0);
   try {
     if (key === 'scene') await renderHome();
-    else if (key === 'leggio') await openLeggio(decodeURIComponent(arg || ''));
-    else if (key === 'regia') { lazy.regia ||= await import('./regia.js'); await lazy.regia.openRegia(decodeURIComponent(arg || ''), { navigate }); }
+    else if (key === 'leggio') await openLeggio(arg);
+    else if (key === 'cineteca') { lazy.cineteca ||= await import('./cineteca.js'); await lazy.cineteca.openCineteca(arg, { navigate }); }
+    else if (key === 'regia') { lazy.regia ||= await import('./regia.js'); await lazy.regia.openRegia(arg, { navigate }); }
     else if (key === 'reel') { lazy.reel ||= await import('./reel.js'); await lazy.reel.openReel({ navigate }); }
-    else if (key === 'crea') { lazy.crea ||= await import('./crea.js'); await lazy.crea.openCrea(arg ? decodeURIComponent(arg) : null, { navigate }); }
-    else if (key === 'corso' || key === 'palestra' || key === 'community') { lazy.corso ||= await import('./corso.js'); lazy.corso.openPagina(key); }
+    else if (key === 'crea') { lazy.crea ||= await import('./crea.js'); await lazy.crea.openCrea(arg || null, { navigate }); }
+    else if (key === 'academy') { lazy.academy ||= await import('./academy.js'); await lazy.academy.openAcademy(arg, { navigate }); }
+    else if (key === 'palestra') { lazy.palestra ||= await import('./palestra.js'); await lazy.palestra.openPalestra(arg, { navigate }); }
+    else if (key === 'community') { lazy.community ||= await import('./community.js'); lazy.community.openCommunity(); }
   } catch (e) {
     console.error(e);
     toast('Qualcosa è andato storto: ' + e.message, 7000);
   }
 }
-let a11yFocus = false;
 
-/* ---------------- scene ---------------- */
-function facts(p, extra = []) {
-  const voci = p.characters?.length || 0;
-  return h('ul.fatti', {},
-    h('li', {}, `${p.lines.length} battute`),
-    h('li', {}, `${Math.round(p.duration)} s`),
-    h('li', {}, voci === 1 ? '1 voce' : `${voci} voci`),
-    p.license ? h('li', {}, p.license) : null,
-    ...extra);
-}
-function progress(project) {
-  if (!project) return null;
-  const done = project.lines.filter((l) => project.takes?.[l.id]?.active).length;
-  if (!done) return null;
-  return [h('div.avanzamento', { role: 'img', 'aria-label': `${done} battute incise su ${project.lines.length}` }, h('i', { style: { width: (done / project.lines.length) * 100 + '%' } })),
-    h('p', { style: { fontSize: '.88rem' } }, `${done} di ${project.lines.length} battute incise`)];
-}
-
-const LIVELLI = { base: 'Per cominciare', intermedio: 'Intermedio', avanzato: 'Avanzato' };
+/* ---------------- la pagina iniziale ---------------- */
 const ORDINE = { base: 0, intermedio: 1, avanzato: 2 };
-const filtro = { q: '', livello: '', tipo: '', voci: '' };
+const filtro = { q: '', livello: '', genere: '', voci: '', tutte: false };
+const PRIME = 12;
+let cat = { film: [], scene: [] }, perId = new Map();
 
-function renderCatalog(byId) {
-  const box = $('#elenco-pack');
-  box.innerHTML = '';
-  const q = filtro.q.trim().toLowerCase();
-  const list = packs.filter((p) => {
-    if (filtro.livello && p.level !== filtro.livello) return false;
-    if (filtro.tipo && p.kind !== filtro.tipo) return false;
-    const nv = p.characters?.length || 0;
+const progettoDi = (s) => { const a = perId.get('cat-' + s.id), b = perId.get('pack-' + s.id); return a && Object.keys(a.takes || {}).length ? a : b || a || null; };
+async function doppia(s) { const p = await apriScena(s); if (p) navigate('#leggio/' + p.id); }
+
+/** Alterna i generi, così le prime scene che si vedono non sono tutte dello stesso film. */
+function mescola(list) {
+  const code = new Map();
+  for (const s of list) { if (!code.has(s.filmId || s.film)) code.set(s.filmId || s.film, []); code.get(s.filmId || s.film).push(s); }
+  const out = [];
+  while (code.size) for (const [k, q] of [...code]) { out.push(q.shift()); if (!q.length) code.delete(k); }
+  return out;
+}
+
+function renderCatalog() {
+  const box = $('#elenco-pack'), q = filtro.q.trim().toLowerCase();
+  let list = cat.scene.filter((s) => {
+    if (filtro.livello && s.level !== filtro.livello) return false;
+    if (filtro.genere && s.genere !== filtro.genere) return false;
+    const nv = s.personaggi.length;
     if (filtro.voci === '1' && nv !== 1) return false;
-    if (filtro.voci === '2' && nv < 2) return false;
-    if (q && ![p.title, p.film, p.summary, ...(p.characters || [])].join(' ').toLowerCase().includes(q)) return false;
-    return true;
-  }).sort((a, b) => (ORDINE[a.level] ?? 9) - (ORDINE[b.level] ?? 9));
-  const n = (k) => (k === 1 ? 'una scena' : `${k} scene`);
-  $('#f-conta').textContent = packs.length ? (list.length === packs.length ? `${n(packs.length).replace(/^u/, 'U')} nel catalogo.` : `${list.length === 1 ? 'Una' : list.length} su ${packs.length}.`) : '';
-  for (const p of list) {
-    const proj = byId.get('pack-' + p.id);
-    const voci = p.characters?.length || 0;
-    box.append(h('article.scena', {},
-      h('div.locandina', {}, p.poster ? h('img', { src: p.poster, alt: '', loading: 'lazy' }) : 'senza immagine'),
-      h('div.corpo', {},
-        h('div.riga', { style: { gap: '.5rem' } }, h('span', { class: 'livello-tag ' + (p.level || '') }, LIVELLI[p.level] || p.level || ''), h('span.mut', { style: { fontSize: '.88rem' } }, p.film || '')),
-        h('h3', {}, p.title),
-        h('p', {}, p.summary || ''),
-        h('ul.fatti', {},
-          h('li', {}, `${p.lines} battute`),
-          h('li', {}, `${Math.round(p.duration)} s`),
-          h('li', {}, voci === 1 ? '1 voce' : `${voci} voci`),
-          p.kind ? h('li', {}, p.kind === 'attori' ? 'attori dal vero' : 'animazione') : null,
-          p.license ? h('li', {}, p.license) : null),
-        progress(proj),
-        h('div.azioni', {},
-          h('button.btn-pieno', { type: 'button', onclick: async (e) => { e.target.disabled = true; try { const pr = await openBuiltin(p); navigate('#leggio/' + pr.id); } catch (err) { toast('Non riesco ad aprire la scena: ' + err.message); e.target.disabled = false; } } }, proj ? 'Continua a doppiare' : 'Doppia questa scena'),
-          proj && Object.keys(proj.takes || {}).length ? h('a.btn', { href: '#regia/' + proj.id }, 'Regia') : null))));
-  }
-  if (!packs.length) box.append(h('p.vuoto', {}, 'Le scene incluse non si caricano: apri il sito da un indirizzo web (GitHub Pages), non come file dal disco.'));
-  else if (!list.length) box.append(h('p.vuoto', {}, 'Nessuna scena con questi filtri. Togline uno.'));
+    if (filtro.voci === '2' && nv !== 2) return false;
+    if (filtro.voci === '3' && nv < 3) return false;
+    return !q || [s.title, s.film, s.summary, ...s.personaggi].join(' ').toLowerCase().includes(q);
+  });
+  const attivo = filtro.livello || filtro.genere || filtro.voci || q;
+  list = attivo ? [...list].sort((a, b) => (ORDINE[a.level] ?? 9) - (ORDINE[b.level] ?? 9)) : mescola(list);
+  $('#f-conta').textContent = !cat.scene.length ? '' : attivo ? (list.length === 1 ? 'Una scena.' : `${list.length} scene.`) : `${cat.scene.length} scene pronte da doppiare.`;
+  const vis = attivo || filtro.tutte ? list : list.slice(0, PRIME);
+  box.replaceChildren(...vis.map((s) => tesseraScena(s, { apri: () => doppia(s), progetto: progettoDi(s) })));
+  if (!cat.scene.length) box.append(h('p.vuoto', {}, 'Le scene non si caricano: apri il sito da un indirizzo web (GitHub Pages), non come file dal disco.'));
+  else if (!list.length) box.append(h('p.vuoto', {}, 'Nessuna scena con questi filtri. Togline uno, oppure cerca nella cineteca.'));
+  $('#f-altre').hidden = vis.length >= list.length;
+  $('#f-altre').textContent = `Mostra tutte le ${list.length} scene`;
 }
 
 let filtriPronti = false;
-function initFiltri(byId) {
+function initFiltri() {
   if (filtriPronti) return;
   filtriPronti = true;
-  $('#f-cerca').addEventListener('input', (e) => { filtro.q = e.target.value; renderCatalog(byIdCache); });
-  $('#f-tipo').addEventListener('change', (e) => { filtro.tipo = e.target.value; renderCatalog(byIdCache); });
-  $('#f-voci').addEventListener('change', (e) => { filtro.voci = e.target.value; renderCatalog(byIdCache); });
+  $('#f-cerca').addEventListener('input', (e) => { filtro.q = e.target.value; renderCatalog(); });
+  $('#f-livello').addEventListener('change', (e) => { filtro.livello = e.target.value; renderCatalog(); });
+  $('#f-voci').addEventListener('change', (e) => { filtro.voci = e.target.value; renderCatalog(); });
+  $('#f-altre').onclick = () => { filtro.tutte = true; renderCatalog(); };
   for (const b of $$('.chips button')) b.addEventListener('click', () => {
-    filtro.livello = b.dataset.livello;
+    filtro.genere = b.dataset.genere;
     for (const x of $$('.chips button')) x.setAttribute('aria-pressed', String(x === b));
-    renderCatalog(byIdCache);
+    renderCatalog();
   });
 }
-let byIdCache = new Map();
+/** Da altre pagine: apre la home già filtrata per livello. */
+export function mostraLivello(lv) { filtro.livello = lv; $('#f-livello').value = lv; navigate('#scene'); setTimeout(() => $('#scene-catalogo').scrollIntoView({ block: 'start' }), 80); }
 
 async function renderHome() {
-  drawGrade($('.vetrina .voto'), 82, 'sincronismo');
-  if (!packs.length) packs = await builtinPacks();
-  const projects = await listProjects();
-  const byId = new Map(projects.map((p) => [p.id, p]));
-  byIdCache = byId;
+  const [c, projects] = await Promise.all([catalogo(), listProjects()]);
+  cat = c;
+  perId = new Map(projects.map((p) => [p.id, p]));
   initFiltri();
-  renderCatalog(byId);
-  const mine = projects.filter((p) => !p.builtin);
-  const m = $('#elenco-mie');
+  renderCatalog();
+  vetrina();
+  // riprendi da dove eri
+  const ultimo = projects.find((p) => { const n = p.lines.filter((l) => p.takes?.[l.id]?.active).length; return n && n < p.lines.length; });
+  const r = $('#riprendi');
+  r.hidden = !ultimo;
+  if (ultimo) r.replaceChildren(h('p', {}, 'Stavi doppiando ', h('b', {}, ultimo.title), '.'), h('a.btn', { href: '#leggio/' + ultimo.id }, 'Riprendi'));
+  const pellicola = $('#elenco-film');
+  if (!pellicola.childElementCount) pellicola.append(...['signora-del-venerdi', 'notte-morti-viventi', 'sciarada', 'cyrano', 'plan-9', 'gulliver', 'sherlock-arma-segreta', 'cosmos-laundromat'].map((id) => cat.filmPerId?.get(id)).filter(Boolean).map((f) => h('a.film', { href: '#cineteca/' + f.id }, h('div.film-foto', {}, h('img', { src: immagine(f), alt: '', loading: 'lazy', onerror: (e) => e.target.remove() })), h('h3', {}, f.title), h('p', {}, String(f.year)))));
+  $('#film-tutti').textContent = cat.film.length ? `Vedi tutti i ${cat.film.length} film` : 'Apri la cineteca';
+  const mine = projects.filter((p) => !p.builtin && !p.catalogo), m = $('#elenco-mie');
   m.innerHTML = '';
-  if (!mine.length) m.append(h('p.vuoto', {}, 'Ancora niente. Crea una scena dal tuo video o apri un pack.'));
+  $('#mie').hidden = !mine.length;
   for (const p of mine) {
-    const poster = h('div.locandina', {}, 'scena tua');
-    m.append(h('article.scena', {},
-      poster,
-      h('div.corpo', {},
-        h('h3', {}, p.title),
-        p.summary ? h('p', {}, p.summary) : null,
-        facts(p),
-        progress(p),
-        h('div.azioni', {},
-          h('a.btn.btn-pieno', { href: '#leggio/' + p.id }, 'Doppia'),
-          h('a.btn', { href: '#regia/' + p.id }, 'Regia'),
-          h('a.btn', { href: '#crea/' + p.id }, 'Modifica'),
-          h('button', { type: 'button', onclick: async (e) => { e.target.disabled = true; try { download(await exportPack(p), slug(p.title) + '.doppiando.zip'); } finally { e.target.disabled = false; } } }, 'Esporta'),
-          confirmButton('Elimina', 'Conferma: elimina', async () => { await deleteProject(p); toast('Scena eliminata da questo browser.'); renderHome(); })))));
-    posterFor(p).then((url) => { if (url) { poster.textContent = ''; poster.append(h('img', { src: url, alt: '' })); } });
+    const poster = h('span.tes-foto', {}, avanzamento(p));
+    m.append(h('article.tessera.mia', {}, h('a', { href: '#leggio/' + p.id, 'aria-label': 'Doppia ' + p.title }, poster),
+      h('div.tes-testo', {},
+        h('a.tes-titolo', { href: '#leggio/' + p.id }, p.title),
+        h('span.tes-riga', {}, `${p.lines.length} battute, ${Math.round(p.duration)} s`),
+        h('div.riga', {},
+          h('a.btn.btn-piccolo', { href: '#leggio/' + p.id }, 'Doppia'),
+          h('a.btn.btn-piccolo', { href: '#crea/' + p.id }, 'Copione'),
+          h('button.btn-piccolo', { type: 'button', onclick: async (e) => { e.target.disabled = true; try { download(await exportPack(p), slug(p.title) + '.doppiando.zip'); } finally { e.target.disabled = false; } } }, 'Esporta'),
+          confirmButton('Elimina', 'Conferma', async () => { await deleteProject(p); toast('Scena eliminata da questo browser.'); renderHome(); })))));
+    posterFor(p).then((url) => { if (url) poster.prepend(h('img', { src: url, alt: '' })); });
   }
+}
+
+/** La scena in apertura cambia a ogni visita. */
+let inVetrina = null;
+function vetrina() {
+  if (inVetrina) return;
+  const scelte = ['notte-barbara', 'cyrano-naso', 'venerdi-anello', 'plan9-profezia', 'sherlock-ago', 'terrore-barone', 'cosmo-incontro'].map((id) => cat.scene.find((s) => s.id === id)).filter(Boolean);
+  inVetrina = scelte[Math.floor(Date.now() / 86400000) % (scelte.length || 1)] || cat.scene[0];
+  if (!inVetrina) return;
+  const l = inVetrina.dati?.lines[0], nome = inVetrina.dati?.characters.find((c) => c.id === l?.char)?.name || inVetrina.personaggi[0] || '';
+  const forte = inVetrina.dati?.lines.find((x) => x.text.length > 24 && x.text.length < 70) || l;
+  const img = $('#vet-img');
+  img.src = inVetrina.poster;
+  img.onerror = () => { img.onerror = null; img.src = 'packs/sintel-guardiano/poster.jpg'; };
+  if (forte) {
+    $('#vet-chi').textContent = inVetrina.dati.characters.find((c) => c.id === forte.char)?.name || nome;
+    $('#vet-battuta').textContent = forte.text.replace(/\s*\/+\s*/g, ' ');
+  }
+  $('#vet-film').textContent = `${inVetrina.film}${inVetrina.anno ? ', ' + inVetrina.anno : ''}`;
+  drawGrade($('.vetrina .voto'), 82, 'sincronismo');
+  $('#prova-subito').onclick = async (e) => { const b = e.currentTarget; b.disabled = true; try { await doppia(inVetrina); } catch (x) { toast('Non riesco ad aprire la scena: ' + x.message, 8000); } b.disabled = false; };
 }
 
 async function posterFor(p) {
@@ -171,7 +180,7 @@ async function openPackFile(file) {
     const p = await importPack(file);
     toast(`Pack «${p.title}» aggiunto alle tue scene.`);
     if (p._duetto) { toast(`Scena in coppia: le battute dell’altra persona sono già incise. ${p.role ? 'Tocca a te con le altre.' : ''}`, 7000); navigate('#leggio/' + p.id); return; }
-    if (!p.builtin && !p.mediaKeys?.video && !p.mediaKeys?.mix && !p.mediaKeys?.bed) navigate('#crea/' + p.id);
+    if (!p.builtin && !p.remoto && !p.mediaKeys?.video && !p.mediaKeys?.mix && !p.mediaKeys?.bed) navigate('#crea/' + p.id);
     else navigate('#leggio/' + p.id);
   } catch (e) {
     toast(e.message, 7000);
@@ -188,12 +197,16 @@ function initSettings() {
     show();
     el.oninput = () => { settings[key] = +el.value; show(); saveSettings(); };
   };
-  bind('#s-pre', 'preroll', (v) => v.toString().replace('.', ',') + ' s');
+  bind('#s-pre', 'preroll', (v) => v.toFixed(1).replace('.', ',') + ' s');
   bind('#s-tail', 'tail', (v) => v.toFixed(1).replace('.', ',') + ' s');
   bind('#s-guida', 'guide', (v) => (v ? Math.round(v * 100) + '%' : 'spento'));
   bind('#s-lat', 'latencyMs', (v) => (v > 0 ? '+' : '') + v + ' ms');
   $('#s-bip').checked = settings.beeps;
   $('#s-bip').onchange = (e) => { settings.beeps = e.target.checked; saveSettings(); };
+  $('#s-altri').checked = settings.altri;
+  $('#s-altri').onchange = (e) => { settings.altri = e.target.checked; saveSettings(); };
+  $('#s-riascolta').checked = settings.riascolta;
+  $('#s-riascolta').onchange = (e) => { settings.riascolta = e.target.checked; saveSettings(); };
   $('#s-mic').onchange = (e) => { settings.micId = e.target.value; saveSettings(); engine.closeMic(); };
   $('#apri-impostazioni').onclick = async () => {
     const sel = $('#s-mic');
@@ -212,16 +225,11 @@ function initSettings() {
 /* ---------------- avvio ---------------- */
 initLeggio({ navigate });
 initSettings();
-$('#prova-subito').onclick = async () => {
-  if (!packs.length) packs = await builtinPacks();
-  if (!packs.length) return toast('Le scene incluse non si caricano: apri il sito da GitHub Pages.');
-  const p = await openBuiltin(packs[0]);
-  navigate('#leggio/' + p.id);
-};
 $('#file-pack').onchange = (e) => { openPackFile(e.target.files[0]); e.target.value = ''; };
 const porta = $('#porta-pack');
 porta.addEventListener('dragover', (e) => { e.preventDefault(); porta.classList.add('trascina'); });
 porta.addEventListener('dragleave', () => porta.classList.remove('trascina'));
 porta.addEventListener('drop', (e) => { e.preventDefault(); porta.classList.remove('trascina'); openPackFile(e.dataTransfer.files[0]); });
-window.addEventListener('hashchange', () => { a11yFocus = true; route(); });
+document.addEventListener('doppiando:livello', (e) => mostraLivello(e.detail));
+window.addEventListener('hashchange', route);
 route();

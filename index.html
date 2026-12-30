@@ -3,12 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Doppiando — la sala di doppiaggio gratuita</title>
-<meta name="description" content="Impara a doppiare nel browser, gratis e senza account: scegli una scena, ascolta la battuta, tre bip e tocca a te. Confronti il tuo take con l’originale, aggiungi effetti, esporti il video. Crea scene nuove dai tuoi video.">
+<title>Doppiando, la sala di doppiaggio libera</title>
+<meta name="description" content="Impara a doppiare nel browser, gratis e senza account. Cinquanta scene pronte, cinquanta film liberi da cui scegliere la tua, un’academy completa. Incidi, riguarda la scena con la tua voce, scarica il video.">
 <meta name="theme-color" content="#ebca62">
+<meta property="og:title" content="Doppiando, la sala di doppiaggio libera">
+<meta property="og:description" content="Scegli una scena, metti la tua voce, riguardala. Gratis, in italiano, nel browser.">
+<meta property="og:image" content="https://gabrielevierti.github.io/doppiando/marchio/anteprima.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="marchio/icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="marchio/icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://upload.wikimedia.org">
 <link rel="stylesheet" href="css/doppiando.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ebca62'/%3E%3Crect x='6' y='21' width='10' height='5' fill='%23d6624f'/%3E%3Crect x='16' y='21' width='10' height='5' fill='%235fb5b2'/%3E%3Ctext x='16' y='18' font-family='Courier New,monospace' font-weight='700' font-size='16' fill='%23121311' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<script type="importmap">{ "imports": { "mediabunny": "./js/vendor/mediabunny.min.mjs" } }</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -19,22 +28,24 @@
   <symbol id="i-cuffie" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
   <symbol id="i-indietro" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-avanti" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-schermo" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M10 8.5v5l4-2.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
   <symbol id="i-regola" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 4v6M10 14v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </svg>
 
 <header class="testata">
   <div class="testata-in">
-    <a class="marchio" href="#scene" aria-label="Doppiando, torna alle scene">Doppiando<span class="matita"></span></a>
+    <a class="marchio" href="#scene"><img src="marchio/doppiando.svg" alt="Doppiando, pagina iniziale" width="136" height="38"></a>
     <nav class="nav" aria-label="Sezioni">
       <a href="#scene">Scene</a>
-      <a href="#crea">Crea una scena</a>
-      <a href="#corso">Percorso</a>
-      <a href="#reel">Il tuo reel</a>
+      <a href="#cineteca">Cineteca</a>
+      <a href="#crea">Importa</a>
+      <a href="#academy">Academy</a>
       <a href="#palestra">Palestra</a>
+      <a href="#reel">Il tuo reel</a>
       <a href="#community">Community</a>
     </nav>
     <span class="spazio"></span>
-    <button class="btn-leggero" id="apri-impostazioni" type="button"><svg class="ico"><use href="#i-regola"/></svg>Microfono e tempi</button>
+    <button class="btn-leggero" id="apri-impostazioni" type="button"><svg class="ico"><use href="#i-regola"/></svg>Microfono</button>
   </div>
 </header>
 
@@ -44,69 +55,84 @@
     <div class="apertura">
       <div>
         <h1 id="t-scene">Doppiando s’impara.</h1>
-        <p class="lead">La sala di doppiaggio gratuita, nel browser. Scegli una scena, ascolta la battuta, aspetta i tre bip e tocca a te. Poi confronti il tuo take con l’originale.</p>
+        <p class="lead">Scegli una scena, ascolta la battuta e mettici la tua voce. Poi riguardi il film doppiato da te. È gratis, è in italiano e funziona tutto qui, nel browser.</p>
         <div class="azioni">
-          <button class="btn-pieno" type="button" id="prova-subito"><svg class="ico"><use href="#i-play"/></svg>Doppia la scena di prova</button>
-          <a class="btn" href="#crea">Crea una scena dal tuo video</a>
+          <button class="btn-pieno btn-grande" type="button" id="prova-subito"><svg class="ico"><use href="#i-play"/></svg>Doppia questa scena</button>
+          <a class="btn btn-grande" href="#crea">Importa un tuo film</a>
         </div>
-        <p class="mut" style="margin-top:1.2rem;font-size:.95rem">Niente account, niente server: la tua voce resta sul tuo computer.</p>
+        <p class="mut nota-privata">Niente account e niente server: la tua voce resta sul tuo computer.</p>
       </div>
-      <figure class="vetrina" style="margin:0">
-        <div class="cornice"><img src="packs/sintel-guardiano/poster.jpg" alt="Sintel, la protagonista della scena di prova, nella capanna dello sciamano" width="720" height="306"></div>
-        <div class="foglio" aria-hidden="true">
-          <div class="personaggio">SCIAMANO <em>(FC)</em></div>
-          <p class="battuta">Questa <u>lama</u> / ha un passato oscuro.</p>
-          <div class="cp-matita" style="min-height:0;margin:0">
-            <ul class="note"><li class="red">Parti tardi di 0,3 s.</li><li class="blue">Chiusura giusta.</li></ul>
-            <div class="voto" data-voto="82"></div>
-          </div>
+      <figure class="vetrina">
+        <div class="cornice"><img id="vet-img" src="packs/sintel-guardiano/poster.jpg" alt="" width="720" height="306"></div>
+        <div class="foglio">
+          <div class="personaggio" id="vet-chi">SCIAMANO</div>
+          <p class="battuta" id="vet-battuta">Questa lama ha un passato oscuro.</p>
+          <div class="foglio-fondo"><p id="vet-film">Sintel, 2010</p><div class="voto" data-voto="82"></div></div>
         </div>
       </figure>
     </div>
 
-    <div class="sezione">
+    <div class="riprendi" id="riprendi" hidden></div>
+
+    <div class="sezione" id="scene-catalogo">
       <div class="sezione-testa">
-        <div><h2>Scene da doppiare</h2><p>Film con licenza libera, già divisi in battute, con la colonna senza voci.</p></div>
+        <div><h2>Scene da doppiare</h2><p>Già divise in battute, adattate in italiano, con le indicazioni del direttore.</p></div>
+      </div>
+      <div class="chips" role="group" aria-label="Genere">
+        <button type="button" data-genere="" aria-pressed="true">Tutte</button>
+        <button type="button" data-genere="commedia" aria-pressed="false">Commedia</button>
+        <button type="button" data-genere="dramma" aria-pressed="false">Dramma</button>
+        <button type="button" data-genere="horror" aria-pressed="false">Horror</button>
+        <button type="button" data-genere="thriller" aria-pressed="false">Thriller</button>
+        <button type="button" data-genere="fantascienza" aria-pressed="false">Fantascienza</button>
+        <button type="button" data-genere="animazione" aria-pressed="false">Animazione</button>
+        <button type="button" data-genere="documentario" aria-pressed="false">Documentario</button>
       </div>
       <div class="filtri" role="search">
         <label class="sr" for="f-cerca">Cerca una scena</label>
         <input type="search" id="f-cerca" placeholder="Cerca per titolo, film o personaggio">
-        <div class="chips" role="group" aria-label="Livello">
-          <button type="button" data-livello="" aria-pressed="true">Tutti i livelli</button>
-          <button type="button" data-livello="base" aria-pressed="false">Per cominciare</button>
-          <button type="button" data-livello="intermedio" aria-pressed="false">Intermedio</button>
-          <button type="button" data-livello="avanzato" aria-pressed="false">Avanzato</button>
-        </div>
-        <label class="sr" for="f-tipo">Tipo di scena</label>
-        <select id="f-tipo"><option value="">Animazione e attori</option><option value="animazione">Solo animazione</option><option value="attori">Solo attori dal vero</option></select>
+        <label class="sr" for="f-livello">Livello</label>
+        <select id="f-livello"><option value="">Tutti i livelli</option><option value="base">Per cominciare</option><option value="intermedio">Intermedio</option><option value="avanzato">Avanzato</option></select>
         <label class="sr" for="f-voci">Numero di voci</label>
-        <select id="f-voci"><option value="">Qualsiasi numero di voci</option><option value="1">Una voce sola</option><option value="2">Due voci o più</option></select>
+        <select id="f-voci"><option value="">Qualsiasi numero di voci</option><option value="1">Una voce sola</option><option value="2">Due voci</option><option value="3">Tre voci o più</option></select>
+        <span class="mut" id="f-conta" aria-live="polite"></span>
       </div>
-      <p class="mut" id="f-conta" aria-live="polite"></p>
       <div class="scene" id="elenco-pack"></div>
+      <button type="button" class="altre" id="f-altre" hidden>Mostra tutte le scene</button>
     </div>
 
     <div class="sezione">
       <div class="sezione-testa">
-        <div><h2>Le tue scene</h2><p>Quello che crei o importi resta in questo browser.</p></div>
+        <div><h2>Oppure scegli una scena da un film intero</h2><p>Nella cineteca apri un film libero, scorri il suo copione e prendi il pezzo che vuoi.</p></div>
+        <a class="btn" href="#cineteca" id="film-tutti">Apri la cineteca</a>
+      </div>
+      <div class="film-striscia" id="elenco-film"></div>
+    </div>
+
+    <div class="sezione" id="mie" hidden>
+      <div class="sezione-testa">
+        <div><h2>Le tue scene</h2><p>Quello che importi resta in questo browser.</p></div>
       </div>
       <div class="scene" id="elenco-mie"></div>
     </div>
 
     <div class="sezione porte">
       <div class="porta">
-        <h3>Crea una scena dal tuo video</h3>
-        <p class="mut">Separa le voci dalla colonna, trascrive le battute, riconosce chi parla. Gira tutto sul tuo computer.</p>
-        <a class="btn btn-pieno" href="#crea">Apri il laboratorio</a>
+        <h3>Importa una scena da un tuo film</h3>
+        <p class="mut">Trascini il file e scegli il pezzo. Voci e colonna si separano da sole, le battute si scrivono da sole.</p>
+        <a class="btn btn-pieno" href="#crea">Importa un film</a>
       </div>
       <div class="porta" id="porta-pack">
         <h3>Apri un pack</h3>
-        <p class="mut">Un file <code>.zip</code> esportato da Doppiando, oppure il solo copione in <code>.json</code>. Puoi anche trascinarlo qui.</p>
+        <p class="mut">Un file <code>.zip</code> esportato da Doppiando, o il solo copione in <code>.json</code>. Puoi anche trascinarlo qui.</p>
         <label class="btn" for="file-pack">Scegli il file</label>
         <input type="file" id="file-pack" accept=".zip,.json,application/zip,application/json" hidden>
       </div>
     </div>
   </section>
+
+  <!-- CINETECA -->
+  <section class="view" id="v-cineteca" aria-labelledby="t-cineteca"></section>
 
   <!-- LEGGIO -->
   <section class="view" id="v-leggio" aria-label="Leggio">
@@ -117,11 +143,10 @@
         <span class="cont" id="l-cont"></span>
         <div class="tacche" id="l-tacche" aria-hidden="true"></div>
         <span class="spazio"></span>
-        <label class="sr" for="l-ruolo">Personaggio da doppiare</label>
-        <select id="l-ruolo"></select>
-        <span class="salvato" id="l-salvato" aria-live="polite"></span>
+        <button type="button" class="btn-piccolo" id="l-copione-b" hidden>Copione</button>
         <button type="button" class="btn-piccolo" id="l-provino" aria-pressed="false">Provino</button>
         <button type="button" class="btn-piccolo" id="l-regia">Regia ed effetti</button>
+        <button type="button" class="btn-piccolo btn-guarda" id="l-guarda"><svg class="ico"><use href="#i-play"/></svg>Guarda la scena</button>
       </div>
       <div class="provino-banda" id="l-provino-banda" hidden>Provino in corso: un solo ascolto e due tentativi per battuta. Le note del direttore arrivano alla fine.</div>
       <div class="sala-corpo">
@@ -130,8 +155,8 @@
           <div class="vuoto-video" id="l-novideo" hidden>Questa scena non ha un video collegato.</div>
           <div class="chi" id="l-chi"></div>
           <div class="tc" id="l-tc">00:00,0</div>
-          <div class="rec" id="l-rec" hidden>REC <span>0,0 s</span></div>
-          <div class="conto" id="l-conto" hidden><span>3</span></div>
+          <div class="rec" id="l-rec" hidden><span>pronto</span></div>
+          <div class="lancio" id="l-lancio" hidden aria-hidden="true"><i></i></div>
         </div>
         <div class="copione" id="l-copione">
           <div class="cp-testa">
@@ -149,10 +174,12 @@
           <div class="cp-legenda"><span><i style="background:var(--blu)"></i>Originale</span><span><i style="background:var(--rosso)"></i>Il tuo take</span><span class="livello" style="margin-left:auto;color:var(--grafite-2)">Microfono <span class="barra" style="background:var(--carta-2)"><i id="l-livello"></i></span></span></div>
         </div>
       </div>
+      <div class="modi-riga"><div class="modi" id="l-modi" role="group" aria-label="Come incidere"></div><span id="l-modo-hint"></span><span class="spazio"></span><span class="salvato" id="l-salvato" aria-live="polite"></span><label class="sr" for="l-ruolo">Personaggio da doppiare</label><select id="l-ruolo"></select></div>
       <div class="comandi">
         <button type="button" class="b-ascolta" id="b-ascolta"><span><svg class="ico"><use href="#i-cuffie"/></svg> Ascolta l’originale</span><small>Tasto A</small></button>
         <button type="button" class="b-incidi" id="b-incidi"><span><svg class="ico"><use href="#i-rec"/></svg> <span id="b-incidi-t">Incidi</span></span><small id="b-incidi-s">Barra spaziatrice</small></button>
         <button type="button" class="b-take" id="b-take"><span><svg class="ico"><use href="#i-play"/></svg> Il tuo take</span><small id="b-take-s">Tasto T</small></button>
+        <button type="button" class="b-finqui" id="b-finqui"><span><svg class="ico"><use href="#i-schermo"/></svg> Guarda fin qui</span><small>Tasto V</small></button>
       </div>
       <div class="riga-nav">
         <button type="button" id="b-prec"><svg class="ico"><use href="#i-indietro"/></svg>Precedente</button>
@@ -247,7 +274,7 @@
         <button type="button" id="x-duetto">Invita a doppiare in coppia</button>
       </div>
       <div id="x-stato" hidden style="margin-top:.8rem"><div class="progresso"><i id="x-barra"></i></div><p class="mut" id="x-msg" style="margin:.4rem 0 0"></p></div>
-      <p class="mut" style="font-size:.9rem;margin:.8rem 0 0">Il video si registra in tempo reale: lascia la scheda aperta e visibile finché non finisce. Il pack completo contiene video e tracce della scena: se il materiale non è libero tienilo per te. Il copione da solo si può condividere.</p>
+      <p class="mut" style="font-size:.9rem;margin:.8rem 0 0">Tieni la scheda aperta finché il video non è pronto. Il pack completo contiene video e tracce della scena: se il materiale non è libero tienilo per te. Il copione da solo si può condividere.</p>
     </div>
   </section>
 
@@ -255,8 +282,8 @@
   <section class="view" id="v-reel" aria-labelledby="t-reel"></section>
   <!-- CREA -->
   <section class="view" id="v-crea" aria-labelledby="t-crea"></section>
-  <!-- CORSO -->
-  <section class="view" id="v-corso" aria-labelledby="t-corso"></section>
+  <!-- ACADEMY -->
+  <section class="view" id="v-academy" aria-labelledby="t-academy"></section>
   <!-- PALESTRA -->
   <section class="view" id="v-palestra" aria-labelledby="t-palestra"></section>
   <!-- COMMUNITY -->
@@ -265,20 +292,24 @@
 
 <footer class="piede">
   <div class="piede-in">
-    <span>Doppiando, la sala di doppiaggio libera. Codice MIT, testi CC BY-SA 4.0, © Gabriele Vierti e chi contribuisce.</span>
+    <span>Doppiando è libero e gratuito. Codice MIT, testi CC BY-SA 4.0, © Gabriele Vierti e chi contribuisce.</span>
     <span><button type="button" class="btn-leggero btn-piccolo" id="apri-crediti">Crediti e licenze</button></span>
   </div>
 </footer>
 
 <dialog id="d-impostazioni" aria-labelledby="d-imp-t">
   <form method="dialog">
-    <h2 id="d-imp-t">Microfono e tempi</h2>
+    <h2 id="d-imp-t">Microfono e registrazione</h2>
     <div class="campo"><label for="s-mic">Microfono</label><select id="s-mic"><option value="">Quello predefinito</option></select><span>Se non vedi i nomi dei microfoni, incidi una volta: il browser li mostra dopo il permesso.</span></div>
-    <div class="campo"><label for="s-pre">Scena prima della battuta: <output id="o-pre"></output></label><input type="range" id="s-pre" min="1" max="6" step="0.5"><span>I tre bip arrivano sempre negli ultimi tre secondi.</span></div>
-    <div class="campo"><label for="s-tail">Margine dopo la battuta: <output id="o-tail"></output></label><input type="range" id="s-tail" min="0.3" max="2" step="0.1"></div>
-    <div class="campo"><label for="s-guida">Originale in cuffia mentre incidi: <output id="o-guida"></output></label><input type="range" id="s-guida" min="0" max="1" step="0.05"><span>Utile per seguire il ritmo. Tienilo a zero se non usi le cuffie.</span></div>
-    <div class="campo"><label for="s-lat">Correzione del ritardo: <output id="o-lat"></output></label><input type="range" id="s-lat" min="-200" max="300" step="5"><span>Se i tuoi take risultano sempre in ritardo anche quando parti a tempo, alza questo valore.</span></div>
-    <div class="campo"><label><input type="checkbox" id="s-bip"> Tre bip prima della battuta</label></div>
+    <div class="campo"><label for="s-pre">Quanto parte prima della battuta: <output id="o-pre"></output></label><input type="range" id="s-pre" min="0.4" max="4" step="0.1"><span>La riga che attraversa lo schermo arriva in fondo nell’istante in cui tocca a te.</span></div>
+    <div class="campo"><label for="s-tail">Quanto resta aperto dopo: <output id="o-tail"></output></label><input type="range" id="s-tail" min="0.3" max="2" step="0.1"><span>Se stai già in silenzio si chiude prima da solo.</span></div>
+    <div class="campo"><label for="s-guida">Originale della tua battuta in cuffia: <output id="o-guida"></output></label><input type="range" id="s-guida" min="0" max="1" step="0.05"><span>Utile per seguire il ritmo. Tienilo a zero se non usi le cuffie.</span></div>
+    <div class="campo"><label for="s-lat">Correzione del ritardo: <output id="o-lat"></output></label><input type="range" id="s-lat" min="-200" max="300" step="5"><span>Se i take risultano sempre in ritardo anche quando parti a tempo, alza questo valore.</span></div>
+    <div class="campo spunte">
+      <label><input type="checkbox" id="s-altri"> Sento le voci originali degli altri personaggi mentre incido</label>
+      <label><input type="checkbox" id="s-riascolta"> Riascolto da solo ogni take appena finito</label>
+      <label><input type="checkbox" id="s-bip"> Un bip appena prima dell’attacco</label>
+    </div>
     <div class="dialog-azioni"><button class="btn-pieno" value="ok">Fatto</button></div>
   </form>
 </dialog>
@@ -286,11 +317,13 @@
 <dialog id="d-crediti" aria-labelledby="d-cred-t">
   <form method="dialog">
     <h2 id="d-cred-t">Crediti e licenze</h2>
+    <p>I crediti di ogni film sono nella sua scheda, in <a href="#cineteca">cineteca</a>, e nei titoli di coda dei video che esporti.</p>
     <ul style="padding-left:1.1rem">
-      <li><b>Sintel</b> (2010) di Colin Levy, © Blender Foundation, <a href="https://durian.blender.org/" target="_blank" rel="noopener">durian.blender.org</a>, licenza CC BY 3.0. Adattamento italiano di Doppiando.</li>
-      <li><b>Separazione voce e colonna</b>: modello UVR-MDX-NET Inst HQ 3 di <a href="https://github.com/Anjok07/ultimatevocalremovergui" target="_blank" rel="noopener">Ultimate Vocal Remover</a> (Anjok07, aufr33), licenza MIT, eseguito con <a href="https://onnxruntime.ai/" target="_blank" rel="noopener">ONNX Runtime Web</a> (MIT).</li>
-      <li><b>Trascrizione</b>: Whisper di OpenAI (MIT) tramite <a href="https://github.com/huggingface/transformers.js" target="_blank" rel="noopener">Transformers.js</a> (Apache 2.0).</li>
-      <li><b>Zip</b>: <a href="https://github.com/101arrowz/fflate" target="_blank" rel="noopener">fflate</a> (MIT).</li>
+      <li><b>Corti animati</b>: Blender Foundation e Blender Studio, licenze Creative Commons.</li>
+      <li><b>Film classici</b>: opere in pubblico dominio, ospitate da <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a>, con i sottotitoli dei suoi volontari.</li>
+      <li><b>Separazione voce e colonna</b>: modello UVR-MDX-NET Inst HQ 3 di <a href="https://github.com/Anjok07/ultimatevocalremovergui" target="_blank" rel="noopener">Ultimate Vocal Remover</a> (MIT), eseguito con <a href="https://onnxruntime.ai/" target="_blank" rel="noopener">ONNX Runtime Web</a> (MIT).</li>
+      <li><b>Trascrizione</b>: Whisper di OpenAI (MIT). <b>Traduzione</b>: Opus-MT dell’Università di Helsinki (CC BY 4.0). Entrambi con <a href="https://github.com/huggingface/transformers.js" target="_blank" rel="noopener">Transformers.js</a> (Apache 2.0).</li>
+      <li><b>Lettura e scrittura dei video</b>: <a href="https://mediabunny.dev/" target="_blank" rel="noopener">Mediabunny</a> (MPL 2.0). <b>Zip</b>: <a href="https://github.com/101arrowz/fflate" target="_blank" rel="noopener">fflate</a> (MIT).</li>
       <li><b>Caratteri</b>: Courier Prime, Titillium Web (Accademia di Belle Arti di Urbino), Kalam, tutti con licenza SIL Open Font.</li>
     </ul>
     <div class="dialog-azioni"><button class="btn-pieno" value="ok">Chiudi</button></div>

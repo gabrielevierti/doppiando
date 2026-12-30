@@ -296,6 +296,9 @@ function smooth(a, r = 3) {
   return o;
 }
 
+/** Distanza con segno di x dall'intervallo [a, b]: zero se ci cade dentro. */
+const scarto = (x, a, b) => (x < a ? x - a : x > b ? x - b : 0);
+
 /**
  * Confronta l'inviluppo dell'originale con quello del take sulla finestra della battuta.
  * Gli inviluppi sono già campionati ogni 10 ms a partire da `from` (secondi di scena).
@@ -315,7 +318,14 @@ export function compareTake({ orig, take, from, line, origPitch, takePitch, hop 
   if (orig && n) {
     const thO = speechThreshold(orig);
     const actO = activity(orig, { hop, threshold: thO, minGap: 0.25, minLen: 0.08, offset: from });
-    if (actO.length) { res.origOnset = actO[0].start; res.origOffset = actO.at(-1).end; }
+    // il riferimento è la voce vera, non solo i segni del copione: un attacco soffiato si sente dopo che la bocca si apre
+    const dentro = actO.filter((x) => x.end > line.start + 0.05 && x.start < line.end);
+    if (dentro.length) {
+      res.origOnset = dentro[0].start; res.origOffset = dentro.at(-1).end;
+      if (res.origOnset > line.start) res.attack = scarto(res.onset, line.start, Math.min(res.origOnset, line.end));
+      if (res.origOffset < line.end) res.release = scarto(res.offset, Math.max(res.origOffset, line.start), line.end);
+      else if (res.origOffset < line.end + 0.4) res.release = scarto(res.offset, line.end, res.origOffset);
+    }
     let inter = 0, uni = 0;
     for (let i = 0; i < n; i++) { const a = orig[i] > thO * 0.7, b = take[i] > thT * 0.7; if (a && b) inter++; if (a || b) uni++; }
     res.overlap = uni ? inter / uni : 0;
@@ -329,7 +339,10 @@ export function compareTake({ orig, take, from, line, origPitch, takePitch, hop 
     // dinamica: quanto varia l'energia nel parlato (in dB)
     const spread = (e, th) => { const v = Array.from(e).filter((q) => q > th).map((q) => 20 * Math.log10(q)); if (v.length < 5) return 0; v.sort((a, b) => a - b); return v[Math.floor(v.length * 0.9)] - v[Math.floor(v.length * 0.1)]; };
     res.dynOrig = spread(orig, thO); res.dynTake = spread(take, thT);
-    res.score = Math.round(100 * Math.max(0, Math.min(1, 0.65 * res.overlap + 0.35 * Math.max(0, res.rhythm))));
+    // attacco e chiusura pesano di più: sono quello che si vede sulla bocca. Poi le pause al posto giusto e l'andamento.
+    const tra01 = (v) => Math.max(0, Math.min(1, v));
+    const att = 1 - tra01((Math.abs(res.attack) - 0.06) / 0.6), chi = 1 - tra01((Math.abs(res.release) - 0.1) / 0.9);
+    res.score = Math.round(100 * (0.35 * att + 0.25 * chi + 0.3 * tra01((res.overlap - 0.25) / 0.5) + 0.1 * tra01(res.rhythm / 0.6)));
   } else {
     const t = 1 - Math.min(1, (Math.abs(res.attack) + Math.max(0, res.release) + Math.max(0, -res.release) * 0.5) / Math.max(0.6, res.target));
     res.score = Math.round(100 * Math.max(0, t));

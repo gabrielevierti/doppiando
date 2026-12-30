@@ -4,10 +4,10 @@ import { prefs } from './store.js';
 
 const WORKLETS = new URL('./worklets.js', import.meta.url).href;
 
-export const settings = Object.assign(
-  { preroll: 3, tail: 0.8, beeps: true, guide: 0, latencyMs: 0, micId: '', karaoke: true },
-  prefs.read('settings', {}),
-);
+// v2: si parte in meno di un secondo e in silenzio. Chi aveva salvato le vecchie impostazioni (tre bip, tre secondi) passa a queste.
+const PREDEFINITE = { v: 2, preroll: 0.8, tail: 0.6, beeps: false, guide: 0, altri: true, riascolta: false, modo: 'una', latencyMs: 0, micId: '', karaoke: true };
+const salvate = prefs.read('settings', {});
+export const settings = Object.assign({}, PREDEFINITE, salvate.v === 2 ? salvate : { latencyMs: salvate.latencyMs || 0, micId: salvate.micId || '', guide: salvate.guide || 0 });
 export const saveSettings = () => prefs.write('settings', settings);
 
 /** Inviluppo per righe: `base` fuori dagli intervalli, `v` dentro, rampe brevi ai bordi. */
@@ -177,13 +177,13 @@ export class Engine {
 
   /* ---------------- trasporto ---------------- */
   /**
-   * Suona la scena da `from` a `to`. L'orologio può partire prima (`clockFrom`), per il conto alla rovescia:
+   * Suona la scena da `from` a `to`. L'orologio può partire prima (`clockFrom`) quando la battuta è all'inizio del video:
    * in quel tempo il video resta fermo sul primo fotogramma.
    */
   async play({ scene, from, to, clockFrom = from, video, videoOffset = 0, onTime, onEnd, replaced, guide = 0, withTakes = true, takes, beepAt = [], mix }) {
     const ctx = await this.ready();
     this.stop();
-    const whenClock = ctx.currentTime + 0.12;
+    const whenClock = ctx.currentTime + 0.05;
     const whenAudio = whenClock + (from - clockFrom);
     const g = sceneGraph(ctx, ctx.destination, {
       media: scene.media, takes: withTakes ? takes || scene.takes : null, lines: scene.lines, zones: scene.zones, mix: mix || scene.mix,
@@ -231,40 +231,57 @@ export class Engine {
   stop() { this.player?.stop(false); }
 
   /**
-   * Incide una battuta: tre bip, la scena che scorre, il microfono aperto.
-   * Restituisce i campioni già riportati al tempo di scena (compensando i ritardi).
+   * Incide una o più battute in un colpo solo. `lines` in ordine di tempo; il microfono resta aperto dall'inizio alla fine
+   * e ogni battuta diventa un take separato, già riportato al tempo di scena.
+   * In cuffia passa solo la colonna: mai i tuoi take, di questa o di altre battute. `mute` = battute il cui originale va zittito,
+   * `takes` = voci da far sentire comunque (per esempio quelle dell'altra persona nelle scene in coppia).
    */
-  async recordLine({ scene, line, video, videoOffset = 0, onTime, onPhase, preroll = settings.preroll, tail = settings.tail }) {
+  async record({ scene, lines, video, videoOffset = 0, onTime, mute, takes = new Map(), preroll = settings.preroll, tail = settings.tail, autoStop = true }) {
     await this.openMic();
-    const lead = 3;
-    const from = Math.max(0, line.start - preroll);
-    const clockFrom = Math.min(from, line.start - lead);
-    const to = Math.min(scene.duration, line.end + tail);
-    const beepAt = settings.beeps ? [line.start - 3, line.start - 2, line.start - 1] : [];
+    const first = lines[0], last = lines.at(-1);
+    const clockFrom = first.start - preroll, from = Math.max(0, clockFrom);
+    const to = Math.min(scene.duration, last.end + tail);
+    const beepAt = settings.beeps ? [first.start - Math.min(0.5, preroll)] : [];
     let resolveEnd;
     const done = new Promise((r) => (resolveEnd = r));
     this.startCapture();
+    let quiet = 0, prevT = null;
     const p = await this.play({
-      scene, from, to, clockFrom, video, videoOffset, beepAt,
-      // il tuo take precedente di questa battuta non deve suonare mentre la rifai
-      takes: new Map([...(scene.takes || [])].filter(([k]) => k !== line.id)),
-      replaced: new Set([...(scene.takes?.keys() || []), line.id]), guide: settings.guide,
-      onTime: (t) => { onTime?.(t); onPhase?.(t < line.start ? 'countdown' : 'rec', t); },
+      scene, from, to, clockFrom, video, videoOffset, beepAt, takes,
+      replaced: mute || new Set(lines.map((l) => l.id)), guide: settings.guide,
+      onTime: (t) => {
+        onTime?.(t);
+        // finita la battuta, appena c'è silenzio si chiude: niente attese inutili
+        if (autoStop && t > last.end + 0.1) {
+          quiet = this.level < 0.012 ? quiet + (t - (prevT ?? t)) : 0;
+          if (quiet > 0.22) this.player?.stop(true);
+        }
+        prevT = t;
+      },
       onEnd: (ended) => resolveEnd(ended),
     });
-    this.recording = p;
     const ended = await done;
-    this.recording = null;
     const cap = await this.stopCapture();
-    if (!cap) return null;
+    if (!cap) return { takes: [], complete: ended };
     const lat = this.outLatency + (this.mic?.inLatency || 0) + settings.latencyMs / 1000;
-    // tempo di scena del primo campione
-    const sceneFirst = p.clockFrom + (cap.ctxTime - p.whenClock) - lat;
-    const keepFrom = Math.max(0, line.start - 0.6), keepTo = to;
-    const a = Math.max(0, Math.round((keepFrom - sceneFirst) * cap.sr));
-    const b = Math.min(cap.data.length, Math.round((keepTo - sceneFirst) * cap.sr));
-    if (b - a < cap.sr * 0.2) return null;
-    return { data: cap.data.slice(a, b), sr: cap.sr, offset: sceneFirst + a / cap.sr, complete: ended };
+    const sceneFirst = p.clockFrom + (cap.ctxTime - p.whenClock) - lat; // tempo di scena del primo campione
+    const capEnd = sceneFirst + cap.data.length / cap.sr;
+    const out = [];
+    lines.forEach((l, i) => {
+      // ogni take tiene un po' di aria prima e dopo, senza rubarla alla battuta vicina
+      const prev = lines[i - 1], next = lines[i + 1];
+      const a = Math.max(0, l.start - 0.5, prev ? Math.max(prev.end + 0.02, (prev.end + l.start) / 2) : 0);
+      const b = Math.min(l.end + Math.max(tail, 0.6), capEnd, next ? Math.max(l.end, (l.end + next.start) / 2) : to);
+      if (capEnd < l.start + 0.15) return; // fermato prima di arrivarci
+      const ia = Math.max(0, Math.round((a - sceneFirst) * cap.sr)), ib = Math.min(cap.data.length, Math.round((b - sceneFirst) * cap.sr));
+      if (ib - ia < cap.sr * 0.15) return;
+      const data = cap.data.slice(ia, ib), n = Math.min(data.length, Math.round(cap.sr * 0.01));
+      for (let k = 0; k < n; k++) { data[k] *= k / n; data[data.length - 1 - k] *= k / n; } // bordi morbidi: niente scatti
+      let peak = 0;
+      for (let k = 0; k < data.length; k++) { const v = Math.abs(data[k]); if (v > peak) peak = v; }
+      out.push({ line: l.id, data, sr: cap.sr, offset: sceneFirst + ia / cap.sr, peak, whole: capEnd >= l.end - 0.05 });
+    });
+    return { takes: out, complete: ended };
   }
 
   /** Mix completo offline, per ascolto e file. */

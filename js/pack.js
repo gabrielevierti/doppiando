@@ -45,6 +45,7 @@ function freshProject(pack, extra) {
     characters: pack.characters, lines: pack.lines, zones: pack.zones || [],
     mix: { bed: 1, orig: 1, voice: 1, ...(pack.mix || {}) },
     role: null, takes: {}, createdAt: Date.now(), updatedAt: Date.now(),
+    ...(pack.remoto ? { remoto: pack.remoto } : {}),
     ...extra,
   };
 }
@@ -69,6 +70,7 @@ async function mediaBlob(project, kind) {
     const name = project.media?.[kind];
     return name ? project.builtin + name : null; // url
   }
+  if (kind === 'video' && project.remoto) return project.remoto; // video che resta in rete (cineteca, senza ritaglio)
   const key = project.mediaKeys?.[kind];
   return key ? db.get('media', key) : null;
 }
@@ -78,7 +80,7 @@ export async function loadMedia(project, onStep) {
   const hit = mediaCache.get(project.id);
   if (hit && hit.stamp === project.mediaStamp) return hit;
   await engine.ready().catch(() => {});
-  const out = { stamp: project.mediaStamp, video: null, poster: null, bed: null, voice: null, mix: null };
+  const out = { stamp: project.mediaStamp, remoto: !!project.remoto, video: null, poster: null, bed: null, voice: null, mix: null };
   const asUrl = (x) => (x == null ? null : typeof x === 'string' ? x : URL.createObjectURL(x));
   out.video = asUrl(await mediaBlob(project, 'video'));
   out.poster = asUrl(await mediaBlob(project, 'poster'));
@@ -89,7 +91,7 @@ export async function loadMedia(project, onStep) {
     const data = typeof src === 'string' ? await (await fetch(src)).arrayBuffer() : await src.arrayBuffer();
     out[kind] = await engine.decode(data);
   }
-  if (!out.bed && !out.mix && out.video && !project.builtin) {
+  if (!out.bed && !out.mix && out.video && !project.builtin && !project.remoto) {
     // scena senza tracce separate: uso l'audio del video
     try { const v = await mediaBlob(project, 'video'); out.mix = await engine.decode(v); } catch { /* video senza audio */ }
   }
@@ -148,7 +150,7 @@ export function packJson(project, files = {}) {
   return {
     format: FORMAT, version: 1, id: project.id, title: project.title, summary: project.summary, level: project.level,
     language: project.language, originalLanguage: project.originalLanguage, duration: project.duration, videoOffset: project.videoOffset || 0,
-    media: files, credits: project.credits, license: project.license, licenseUrl: project.licenseUrl, source: project.source,
+    media: files, remoto: project.remoto || undefined, credits: project.credits, license: project.license, licenseUrl: project.licenseUrl, source: project.source,
     characters: project.characters.map(({ id, name, color }) => ({ id, name, color })),
     lines: project.lines.map(({ id, start, end, char, note, text, original, dir }) => ({ id, start: +start.toFixed(3), end: +end.toFixed(3), char, note: note || undefined, text, original: original || undefined, dir: dir || undefined })),
     zones: project.zones.map(({ id, start, end, preset, mix, fadeIn, fadeOut }) => ({ id, start, end, preset, mix, fadeIn, fadeOut })),
@@ -173,7 +175,7 @@ async function packFiles(project, withMedia) {
   if (withMedia) {
     for (const kind of ['video', 'bed', 'voice', 'mix', 'poster']) {
       const src = await mediaBlob(project, kind);
-      if (!src) continue;
+      if (!src || (kind === 'video' && project.remoto)) continue;
       const blob = typeof src === 'string' ? await (await fetch(src)).blob() : src;
       const name = { video: 'video', bed: 'colonna', voice: 'voce-originale', mix: 'audio-originale', poster: 'poster' }[kind] + '.' + extOf(typeof src === 'string' ? src : blob, kind);
       files[name] = [new Uint8Array(await blob.arrayBuffer()), { level: 0 }];

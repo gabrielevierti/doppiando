@@ -1,5 +1,0 @@
-UVR-MDX-NET-Inst_HQ_3.onnx
-Modello di separazione addestrato da Ultimate Vocal Remover (Anjok07, aufr33).
-https://github.com/Anjok07/ultimatevocalremovergui
-Licenza MIT. Copyright (c) 2022 Anjok07 (Ultimate Vocal Remover).
-Distribuito qui senza modifiche, con il credito richiesto dagli autori.

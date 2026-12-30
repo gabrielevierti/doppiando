@@ -1,41 +1,172 @@
-# Doppiando
+<div align="center">
 
-**Doppiando s’impara.** La sala di doppiaggio gratuita, in italiano, che gira tutta nel browser: niente account, niente server, la voce di chi incide resta sul suo computer.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="marchio/doppiando-su-scuro.svg">
+  <img src="marchio/doppiando.svg" alt="Doppiando" width="420">
+</picture>
 
-## Cosa fa
+**Scegli una scena, mettici la tua voce, riguarda il film doppiato da te.**
 
-- **Leggio**: una battuta alla volta. Ascolti l’originale, tre bip, incidi mentre la scena scorre e la parola da dire si accende. Poi la confronti con l’originale: forme d’onda sovrapposte, intonazione, note a matita (attacco, chiusura, volume, colore) e un voto di sincronismo. Fino a tre take per battuta.
-- **Regia**: la scena intera con le tue voci, il mix (colonna, tua voce, originale dove non hai inciso), gli effetti come zone sulla linea del tempo (telefono, radio, megafono, al microfono, stanza, chiesa, grotta, bagno, da lontano, oltre il muro, eco, pensiero, robot, mostro, folletto) con quantità e dissolvenze. I take si trascinano per correggere il sinc.
-- **Esportazione**: video doppiato (mp4 o webm, con i titoli di coda), audio del mix, solo la tua voce, pack completo, solo copione.
-- **Crea una scena**: dai un video e ottieni una scena pronta. Separa le voci dalla colonna con l’intelligenza artificiale (UVR MDX-Net), trascrive le battute con Whisper, le mette a tempo e riconosce chi parla. Poi rivedi e correggi tutto a mano. Funziona anche su un pack «solo copione»: ricolleghi il video e la scena si ricostruisce.
-- **Catalogo**: scene da film con licenza libera, con livello, numero di voci e note del direttore per ogni battuta. Si cerca e si filtra.
-- **Il direttore**: dopo il primo take propone di rifare la battuta con un’altra intenzione (più sottovoce, con ironia, con paura…).
-- **Provino**: un ascolto e due tentativi per battuta, il voto arriva solo alla fine, come in sala.
-- **Controlla le parole**: trascrive il tuo take e ti dice quali parole hai saltato o cambiato.
-- **Doppiare in coppia**: mandi a un’altra persona un file con le tue battute incise, lei incide le sue.
-- **Il tuo reel**: le battute migliori montate in un video orizzontale o verticale, con il tuo nome in apertura e i crediti in coda, più un demo solo audio.
-- **Percorso** in quattro tappe con le spunte automatiche, nove lezioni, **Palestra** (riscaldamento, scioglilingua, vocali aperte e chiuse, battute a tempo) e **Community**.
+La sala di doppiaggio gratuita, in italiano, che gira tutta nel browser.<br>
+Niente account, niente server: la voce di chi incide resta sul suo computer.
 
-## Pubblicarlo su GitHub Pages
+### [Apri Doppiando](https://gabrielevierti.github.io/doppiando/)
 
-1. In GitHub Desktop: *File → Add local repository* sulla cartella `doppiando`, poi *Publish repository* (pubblico, nome `doppiando`).
-2. Su github.com, nel repository: *Settings → Pages → Build and deployment → Deploy from a branch → main / (root) → Save*.
-3. Dopo un paio di minuti il sito è su `https://<tuo-utente>.github.io/doppiando/`.
-4. *Settings → General → Features*: attiva **Discussions** (la pagina Community ci punta).
+[Cineteca](https://gabrielevierti.github.io/doppiando/#cineteca) &nbsp; [Importa un film](https://gabrielevierti.github.io/doppiando/#crea) &nbsp; [Academy](https://gabrielevierti.github.io/doppiando/#academy) &nbsp; [Palestra](https://gabrielevierti.github.io/doppiando/#palestra)
 
-Se il repository ha un altro nome o un altro proprietario, cambia la costante `REPO` in `js/corso.js`.
+<img src="docs/leggio.jpg" alt="Il leggio: a sinistra la scena, a destra la battuta con le note del direttore e il confronto con la voce originale" width="860">
 
-Il microfono funziona solo su `https://` (GitHub Pages va bene) o su `localhost`. Aprendo `index.html` come file dal disco il sito non carica le scene: per provarlo in locale avvia un server nella cartella, per esempio `npx http-server -c-1`.
+</div>
 
-### Il modello di separazione
+## Come si doppia
 
-`models/UVR-MDX-NET-Inst_HQ_3.onnx` pesa 67 MB. GitHub Desktop avvisa per i file sopra i 50 MB ma li accetta (il limite è 100 MB). Se preferisci non tenerlo nel repository puoi cancellarlo: il sito lo scarica da una copia su Hugging Face (`js/crea.js`, costante `MODELLO`). In entrambi i casi il browser lo salva in cache dopo il primo uso.
+1. **Ascolta** l’originale (tasto <kbd>A</kbd>).
+2. **Incidi** (<kbd>barra</kbd>). Una riga attraversa lo schermo per meno di un secondo: quando tocca il fondo, tocca a te. Niente bip, e in cuffia mai la tua voce di prima: solo la colonna e gli altri personaggi.
+3. **Guarda** la scena con la tua voce sopra (<kbd>V</kbd>), quando vuoi: anche dopo una battuta sola. Finita l’ultima, la proiezione parte da sé.
 
-Il modello di trascrizione (Whisper, 80 o 250 MB) e le librerie di calcolo (ONNX Runtime Web, Transformers.js) si scaricano da Hugging Face e jsDelivr la prima volta che si usa il laboratorio.
+Si può incidere una battuta per volta, di fila senza fermarsi, o tutta la scena in un colpo. A ogni take il direttore ti dice se sei in tempo, se sfori, se sei piatto, e ti propone un’altra intenzione.
 
-## Il formato pack
+## Che cosa c’è dentro
 
-Un pack è uno zip con `pack.json` più, se c’è, video e tracce. Senza media è solo copione: si condivide sempre, chi lo usa ricollega il proprio video.
+<table>
+<tr>
+<td width="50%"><img src="docs/home.jpg" alt="Le scene da doppiare"></td>
+<td width="50%"><img src="docs/proiezione.jpg" alt="La proiezione della scena doppiata"></td>
+</tr>
+<tr>
+<td valign="top"><b>50 scene pronte e 52 film interi.</b> Commedie, horror, noir, fantascienza, animazione: da <i>La notte dei morti viventi</i> a <i>Sciarada</i>. Già divise in battute, adattate in italiano, con le note del direttore. Dai film interi scegli tu il pezzo.</td>
+<td valign="top"><b>La proiezione.</b> La scena a schermo intero con le tue voci, fin dove sei arrivato. Le battute che mancano restano in originale o mute. Un clic e scarichi il video, con i titoli di coda.</td>
+</tr>
+<tr>
+<td><img src="docs/academy.jpg" alt="L’indice dell’academy"></td>
+<td><img src="docs/palestra.jpg" alt="L’allenamento del giorno in palestra"></td>
+</tr>
+<tr>
+<td valign="top"><b>L’academy.</b> 65 lezioni in 10 moduli: fiato, dizione, copione, sinc, recitazione, generi, adattamento, home studio, lavoro. Ogni lezione finisce con qualcosa da fare: una prova al microfono, una domanda, una scena. Più un glossario di 71 voci.</td>
+<td valign="top"><b>La palestra.</b> Riscaldamento, fiato, 18 scioglilingua, vocali e doppie, battute a tempo, una frase in 14 intenzioni, versi e reazioni, letture, copioni a prima vista. Ogni giorno un allenamento diverso.</td>
+</tr>
+</table>
+
+E poi:
+
+- **Regia**: mix, 15 effetti (telefono, radio, chiesa, pensiero…) disegnati sulla linea del tempo, take da trascinare per correggere il sinc.
+- **Provino**: un ascolto, due tentativi, il voto solo alla fine. Come in sala.
+- **In coppia**: mandi un file con le tue battute, l’altra persona incide le sue.
+- **Il tuo reel**: le battute migliori montate in un video, orizzontale o verticale.
+
+## Importare un film tuo
+
+<img src="docs/importa.jpg" alt="La pagina per importare una scena" width="860">
+
+Trascini un film, anche intero, e scegli il pezzo da una striscia di fotogrammi. Il resto lo fa Doppiando:
+
+1. ritaglia la scena, senza caricare niente da nessuna parte;
+2. **separa le voci** da musica ed effetti;
+3. **scrive le battute** e le mette a tempo sulla bocca;
+4. se il film è in inglese prepara la **bozza in italiano**;
+5. riconosce **chi parla** e apre il leggio.
+
+Se hai i sottotitoli (`.srt` o `.vtt`) trascinali insieme al film: le battute vengono perfette e si salta la trascrizione. Hai fretta? «Salta, voglio doppiare subito» apre la scena così com’è. Tutto si corregge dopo, nel copione.
+
+| | |
+|---|---|
+| Formati | mp4, mov, mkv, webm, anche con più tracce audio e con audio Dolby AC-3 |
+| Browser | Chrome o Edge su computer, per avere tutto e andare veloci. Safari e Firefox recenti dovrebbero farcela, più lentamente |
+| La prima volta | si scaricano i modelli (da 250 a 500 MB circa in tutto), poi restano nel browser |
+| Diritti | i film protetti si usano per esercitarsi sul proprio computer: non si pubblicano e non entrano nel catalogo |
+
+## Da dove vengono i film
+
+Da [Wikimedia Commons](https://commons.wikimedia.org): corti della Blender Foundation con licenza Creative Commons e classici americani in pubblico dominio. Il sito legge solo il pezzo che serve, direttamente da Commons. Crediti e licenza di ogni film sono nella sua scheda e nei titoli di coda dei video.
+
+La prima volta che si apre una scena il browser la prepara (qualche minuto), poi resta lì e si apre subito. Per far trovare le scene già pronte a tutti c’è un’azione di GitHub che le costruisce in anticipo: vedi sotto.
+
+## Pubblicarlo
+
+Non c’è niente da compilare: i file del repository *sono* il sito.
+
+1. In GitHub Desktop fai commit e **Push origin**.
+2. Su GitHub: *Settings → Pages → Deploy from a branch → main / (root)*. Si fa una volta sola.
+3. *Settings → General → Features → Discussions*: la pagina Community porta lì.
+
+**Le scene già pronte.** L’azione *Prepara le scene del catalogo* parte da sola al primo push e a ogni modifica del catalogo. Lavora per gruppi di sei e salva man mano; alla fine in GitHub Desktop premi **Fetch origin** e **Pull**. Senza l’azione il sito funziona lo stesso: le scene si preparano nel browser di chi le apre.
+
+> Se nella scheda *Actions* l’azione non c’è, la cartella `.github` è rimasta fuori dal commit: sul Mac è nascosta, si vede nel Finder con <kbd>Cmd</kbd> <kbd>Maiusc</kbd> <kbd>.</kbd> Oppure [creala con un clic][azione] e conferma con *Commit changes*.
+
+**Provarlo in locale.** Il microfono e i moduli vogliono un server, non basta aprire il file:
+
+```sh
+npx http-server -c-1
+```
+
+Se il repository cambia nome o proprietario, aggiorna `REPO` in `js/community.js`.
+
+## Aggiungere cose
+
+<details>
+<summary><b>Una scena</b></summary>
+
+Il modo semplice: apri un film in cineteca, prepara la scena, correggi il copione, poi dalla Regia esporta *Solo il copione*.
+
+Per metterla nel catalogo si aggiunge una voce a `catalogo/scene.json`. I tempi sono in secondi dall’inizio del film.
+
+```json
+{
+  "id": "bottega-apertura", "film": "piccola-bottega", "title": "Skid Row, la mia zona", "level": "base",
+  "in": 19.5, "out": 40,
+  "summary": "La voce fuori campo di un poliziotto che si prende molto sul serio.",
+  "characters": [{ "id": "fink", "name": "Sergente Fink" }],
+  "lines": [{
+    "start": 21.1, "end": 25.0, "char": "fink", "note": "VO",
+    "text": "Mi chiamo sergente Joe Fink. / Turno di ventiquattr’ore, omicidi.",
+    "original": "My name is Sergeant Joe Fink, working a 24 hour shift on a homicide.",
+    "dir": "Piatto. Più è serio, più fa ridere."
+  }]
+}
+```
+
+I tempi bastano approssimativi: le battute si agganciano da sole alla voce vera. Nel testo `/` è una pausa breve, `//` una lunga, le indicazioni vanno tra parentesi come `(RIDE)`.
+</details>
+
+<details>
+<summary><b>Un film</b></summary>
+
+Una voce in `catalogo/film.json`, con il nome del file su Commons, l’indirizzo della versione a 480p, crediti e licenza. Solo film con licenza libera o in pubblico dominio, anche in Europa: un film americano libero negli Stati Uniti può non esserlo qui, se l’autore è europeo.
+</details>
+
+<details>
+<summary><b>Una lezione</b></summary>
+
+Ogni modulo è un file di testo in `academy/`, si modifica anche dal sito di GitHub. Ogni titolo `#` è una lezione, la riga sotto dice quanto dura. I blocchi interattivi:
+
+```text
+# Respirare in basso
+minuti: 5
+
+Testo della lezione, in **Markdown**.
+
+::: prova
+frase: Uno, due, tre, quattro, cinque.
+come: Un solo respiro, volume identico fino in fondo.
+:::
+
+::: quiz
+D: La domanda?
+- Risposta sbagliata
++ Risposta giusta
+> Perché.
+:::
+
+::: scena terrore-barone
+Che cosa allenare in questa scena.
+:::
+```
+</details>
+
+<details>
+<summary><b>Il formato pack</b></summary>
+
+Un pack è uno zip con `pack.json` più, se ci sono, video e tracce. Senza media è solo copione: si condivide sempre, e chi lo riceve ricollega il proprio video.
 
 ```json
 {
@@ -50,55 +181,56 @@ Un pack è uno zip con `pack.json` più, se c’è, video e tracce. Senza media 
 }
 ```
 
-`bed` è la colonna internazionale (musica ed effetti), `voice` la voce originale separata. Nel testo: `/` pausa breve, `//` pausa lunga, tra parentesi le indicazioni come `(RIDE)`.
+`bed` è la colonna internazionale (musica ed effetti), `voice` la voce originale separata.
+</details>
 
-### Il catalogo: costruire le scene
+<details>
+<summary><b>Costruire le scene sul proprio computer</b></summary>
 
-Le scene del catalogo non si preparano a mano. In `catalogo/film.json` ci sono i film con licenza libera e dove scaricarli; in `catalogo/scene.json` ci sono le scene: da che secondo a che secondo, chi parla, l’adattamento italiano di ogni battuta e la nota del direttore. Il resto lo fa `tools/catalogo/costruisci.mjs`: scarica il film, taglia la scena, separa la voce originale dalla colonna (o usa la colonna ufficiale senza voci quando c’è), mette le battute a tempo sulla voce vera e riconosce chi parla. Scrive tutto in `packs/<id>/` e aggiorna `packs/index.json`.
+Servono Node 20 o successivo e ffmpeg.
 
-Si lancia da GitHub, senza installare niente:
-
-1. Su github.com, nel repository, apri **Actions**. La prima volta GitHub chiede di attivarle: conferma.
-2. A sinistra scegli **Costruisci il catalogo**, poi **Run workflow**.
-3. Lascia vuoto il campo delle scene per costruire tutte quelle che mancano, oppure scrivi gli id separati da spazi (per esempio `tos-ponte sintel-cucciolo`). Spunta «Rifai anche le scene che esistono già» solo quando vuoi ricostruirle.
-4. Ci vogliono circa due minuti per scena. Alla fine l’Action fa da sola il commit delle scene nuove: in GitHub Desktop premi **Fetch origin** e poi **Pull** per averle anche sul tuo computer.
-
-Per aggiungere una scena scrivi una voce in `catalogo/scene.json` e rilancia l’Action con il suo id. Nel catalogo entrano solo film con licenza libera o in pubblico dominio, con crediti e licenza compilati.
-
-In locale: `npm install --prefix tools/catalogo` e poi `node tools/catalogo/costruisci.mjs <id…>` (servono Node 20 e ffmpeg).
-
-## Struttura
-
+```sh
+npm ci --prefix tools/catalogo
+node tools/catalogo/costruisci.mjs bottega-apertura   # una scena
+node tools/catalogo/costruisci.mjs --lotto 6          # le prossime sei che mancano
 ```
-index.html            la pagina
-css/doppiando.css     stile
-js/app.js             avvio, navigazione, catalogo
-js/leggio.js          il leggio
-js/regia.js           regia ed esportazione
-js/crea.js            il laboratorio
-js/corso.js           percorso, lezioni, palestra, community
-js/reel.js            il reel
-js/audio.js           motore audio (microfono, trasporto, mix)
-js/fx.js              effetti
-js/dsp.js             calcolo: FFT, inviluppi, intonazione, confronto
-js/mdx.js             separazione voce/colonna
-js/analisi.js         dalla trascrizione alle battute
-js/*.worker.js        separazione e trascrizione in background
-packs/                scene incluse (costruite dall'Action)
-catalogo/             film e scene del catalogo
-tools/catalogo/       il costruttore del catalogo
-.github/workflows/    l'Action «Costruisci il catalogo»
-models/               modello di separazione
-fonts/                caratteri
+</details>
+
+## Com’è fatto
+
+JavaScript senza framework e senza compilazione. Si modifica un file e si pubblica.
+
+```text
+index.html                 le pagine
+css/  fonts/  marchio/     stile, caratteri, logo
+js/app.js                  avvio, navigazione, pagina delle scene
+js/leggio.js               il leggio
+js/audio.js                microfono, trasporto, mix
+js/proiezione.js           rivedere la scena doppiata
+js/regia.js  js/fx.js      regia ed effetti
+js/export.js  js/media.js  video in entrata e in uscita
+js/crea.js  js/scegli.js   importare un film e scegliere il pezzo
+js/preparatore.js          da un pezzo di film a una scena pronta
+js/mdx.js  js/analisi.js   separazione delle voci, battute, chi parla
+js/dsp.js                  confronto tra take e originale
+js/catalogo.js  js/cineteca.js   scene e film
+js/academy.js  js/palestra.js    lezioni ed esercizi
+academy/                   i testi delle lezioni e il glossario
+catalogo/                  i film e le scene
+packs/                     le scene già costruite
+models/                    il modello che separa le voci
+tools/catalogo/            il costruttore delle scene
 ```
 
-Niente passaggi di compilazione: si modifica un file e si pubblica.
+Il modello di separazione pesa 67 MB: GitHub Desktop avvisa, ma il limite è 100. Se lo togli dal repository il sito lo prende da Hugging Face.
 
 ## Licenze e crediti
 
-- Codice: MIT. Testi e lezioni: CC BY-SA 4.0. © Gabriele Vierti e chi contribuisce.
-- *Sintel* (2010), regia di Colin Levy, © Blender Foundation, www.sintel.org, CC BY 3.0. Adattamento italiano di Doppiando.
-- *Tears of Steel* (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org, CC BY 3.0. Adattamento italiano di Doppiando.
-- Modello UVR-MDX-NET Inst HQ 3 di Ultimate Vocal Remover (Anjok07, aufr33), licenza MIT.
-- ONNX Runtime Web (MIT), Transformers.js (Apache 2.0), Whisper (OpenAI, MIT), fflate (MIT).
-- Caratteri Courier Prime, Titillium Web, Kalam: SIL Open Font License 1.1.
+- Codice: [MIT](LICENSE). Lezioni e adattamenti: CC BY-SA 4.0. © Gabriele Vierti e chi contribuisce.
+- Film: ognuno con la sua licenza, in `catalogo/film.json` e nella sua scheda. *Sintel*, *Tears of Steel*, *Cosmos Laundromat*, *Elephants Dream* e *Sprite Fright* sono della [Blender Foundation](https://studio.blender.org).
+- Separazione delle voci: UVR-MDX-NET Inst HQ 3 di Ultimate Vocal Remover (Anjok07, aufr33), MIT.
+- Trascrizione e traduzione: Whisper di OpenAI (MIT) e Opus-MT dell’Università di Helsinki (CC BY 4.0), con Transformers.js (Apache 2.0) e ONNX Runtime Web (MIT).
+- Video: [Mediabunny](https://mediabunny.dev) (MPL 2.0). Zip: fflate (MIT).
+- Caratteri: Courier Prime, Titillium Web, Kalam (SIL Open Font License 1.1).
+
+[azione]: https://github.com/gabrielevierti/doppiando/new/main?filename=.github/workflows/catalogo.yml&value=name%3A%20Prepara%20le%20scene%20del%20catalogo%0A%0A%23%20Facoltativa%20ma%20utile%3A%20costruisce%20in%20anticipo%20le%20scene%20di%20catalogo%2Fscene.json%2C%20cos%C3%AC%20sul%20sito%20si%20aprono%20subito.%0A%23%20Parte%20da%20sola%20quando%20cambia%20il%20catalogo%20%28anche%20al%20primo%20caricamento%29%20e%20si%20pu%C3%B2%20lanciare%20a%20mano%3A%0A%23%20scheda%20Actions%20%E2%86%92%20%C2%ABPrepara%20le%20scene%20del%20catalogo%C2%BB%20%E2%86%92%20Run%20workflow.%0Aon%3A%0A%20%20push%3A%0A%20%20%20%20branches%3A%20%5Bmain%5D%0A%20%20%20%20paths%3A%0A%20%20%20%20%20%20-%20%22catalogo%2Fscene.json%22%0A%20%20%20%20%20%20-%20%22catalogo%2Ffilm.json%22%0A%20%20%20%20%20%20-%20%22tools%2Fcatalogo%2F%2A%2A%22%0A%20%20%20%20%20%20-%20%22.github%2Fworkflows%2Fcatalogo.yml%22%0A%20%20workflow_dispatch%3A%0A%20%20%20%20inputs%3A%0A%20%20%20%20%20%20scene%3A%0A%20%20%20%20%20%20%20%20description%3A%20%22Id%20delle%20scene%20o%20dei%20film%2C%20separati%20da%20spazi.%20Vuoto%20%3D%20tutte%20quelle%20che%20mancano%22%0A%20%20%20%20%20%20%20%20required%3A%20false%0A%20%20%20%20%20%20forza%3A%0A%20%20%20%20%20%20%20%20description%3A%20%22Rifai%20anche%20quelle%20che%20esistono%20gi%C3%A0%22%0A%20%20%20%20%20%20%20%20type%3A%20boolean%0A%20%20%20%20%20%20%20%20default%3A%20false%0A%0Apermissions%3A%0A%20%20contents%3A%20write%0A%20%20pages%3A%20write%0A%0Aconcurrency%3A%0A%20%20group%3A%20catalogo%0A%20%20cancel-in-progress%3A%20false%0A%0Ajobs%3A%0A%20%20prepara%3A%0A%20%20%20%20runs-on%3A%20ubuntu-latest%0A%20%20%20%20timeout-minutes%3A%20340%0A%20%20%20%20steps%3A%0A%20%20%20%20%20%20-%20uses%3A%20actions%2Fcheckout%40v5%0A%20%20%20%20%20%20-%20uses%3A%20actions%2Fsetup-node%40v5%0A%20%20%20%20%20%20%20%20with%3A%0A%20%20%20%20%20%20%20%20%20%20node-version%3A%2022%0A%20%20%20%20%20%20-%20name%3A%20Strumenti%0A%20%20%20%20%20%20%20%20run%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20sudo%20apt-get%20update%20-qq%0A%20%20%20%20%20%20%20%20%20%20sudo%20apt-get%20install%20-y%20-qq%20ffmpeg%0A%20%20%20%20%20%20%20%20%20%20npm%20ci%20--prefix%20tools%2Fcatalogo%0A%20%20%20%20%20%20%20%20%20%20git%20config%20user.name%20%22github-actions%5Bbot%5D%22%0A%20%20%20%20%20%20%20%20%20%20git%20config%20user.email%20%2241898282%2Bgithub-actions%5Bbot%5D%40users.noreply.github.com%22%0A%20%20%20%20%20%20-%20name%3A%20Costruisci%20e%20pubblica%20a%20gruppi%0A%20%20%20%20%20%20%20%20env%3A%0A%20%20%20%20%20%20%20%20%20%20SCENE%3A%20%24%7B%7B%20inputs.scene%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20FORZA%3A%20%24%7B%7B%20inputs.forza%20%7D%7D%0A%20%20%20%20%20%20%20%20%20%20GH_TOKEN%3A%20%24%7B%7B%20github.token%20%7D%7D%0A%20%20%20%20%20%20%20%20run%3A%20%7C%0A%20%20%20%20%20%20%20%20%20%20%23%20sei%20scene%20alla%20volta%3A%20se%20qualcosa%20si%20interrompe%2C%20quelle%20fatte%20restano%0A%20%20%20%20%20%20%20%20%20%20salva%28%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20git%20add%20packs%0A%20%20%20%20%20%20%20%20%20%20%20%20git%20diff%20--cached%20--quiet%20%26%26%20return%201%0A%20%20%20%20%20%20%20%20%20%20%20%20git%20commit%20-q%20-m%20%22Catalogo%3A%20scene%20pronte%22%0A%20%20%20%20%20%20%20%20%20%20%20%20git%20pull%20-q%20--rebase%20--autostash%0A%20%20%20%20%20%20%20%20%20%20%20%20git%20push%20-q%0A%20%20%20%20%20%20%20%20%20%20%20%20gh%20api%20-X%20POST%20%22repos%2F%24GITHUB_REPOSITORY%2Fpages%2Fbuilds%22%20%3E%2Fdev%2Fnull%202%3E%261%20%7C%7C%20true%0A%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20if%20%5B%20-n%20%22%24SCENE%22%20%5D%20%7C%7C%20%5B%20%22%24FORZA%22%20%3D%20%22true%22%20%5D%3B%20then%0A%20%20%20%20%20%20%20%20%20%20%20%20node%20tools%2Fcatalogo%2Fcostruisci.mjs%20%24SCENE%20%24%28%5B%20%22%24FORZA%22%20%3D%20%22true%22%20%5D%20%26%26%20echo%20--forza%29%20%7C%7C%20true%0A%20%20%20%20%20%20%20%20%20%20%20%20salva%20%7C%7C%20true%0A%20%20%20%20%20%20%20%20%20%20%20%20exit%200%0A%20%20%20%20%20%20%20%20%20%20fi%0A%20%20%20%20%20%20%20%20%20%20for%20giro%20in%20%24%28seq%201%2020%29%3B%20do%0A%20%20%20%20%20%20%20%20%20%20%20%20node%20tools%2Fcatalogo%2Fcostruisci.mjs%20--lotto%206%20%7C%7C%20true%0A%20%20%20%20%20%20%20%20%20%20%20%20salva%20%7C%7C%20break%0A%20%20%20%20%20%20%20%20%20%20done%0A

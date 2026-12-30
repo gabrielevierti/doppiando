@@ -1,12 +1,13 @@
-// Doppiando — il leggio: una battuta alla volta, ascolta, tre bip, incidi, confronta.
+// Doppiando — il leggio: ascolta, incidi, confronta. Una battuta alla volta, di fila, o tutta la scena in un colpo solo.
 import { $, h, toast, drawGrade, drawCompare, isTyping } from './ui.js';
-import { engine, settings } from './audio.js';
+import { engine, settings, saveSettings } from './audio.js';
+import { apriProiezione } from './proiezione.js';
 import { loadMedia, liveScene, lineWords, activeTake, cacheTake, takeBuffer, loadProject } from './pack.js';
 import { saveProject, saveTake, db, uid } from './store.js';
-import { envelope, pitchTrack, resample, compareTake, takeNotes, tokenize, fmtTime, fmtSec, HOP } from './dsp.js';
+import { envelope, pitchTrack, resample, compareTake, takeNotes, fmtTime, fmtSec, HOP } from './dsp.js';
 import { PRESETS } from './fx.js';
 
-const S = { project: null, media: null, scene: null, idx: 0, busy: null, analysis: new Map(), opened: null, intention: null, proposta: new Map(), provino: null };
+const S = { project: null, media: null, scene: null, idx: 0, busy: null, analysis: new Map(), opened: null, intention: null, proposta: new Map(), provino: null, run: null, fila: false };
 
 // indicazioni del direttore per rifare la battuta in un altro modo
 const INTENZIONI = [
@@ -22,6 +23,13 @@ const INTENZIONI = [
   ['proiettando la voce', 'come se l’altro fosse in fondo a una sala, senza urlare.'],
 ];
 const MAX_TAKES = 3;
+
+// i tre modi di incidere
+const MODI = {
+  una: ['Battuta per battuta', 'Una battuta, poi ti fermi: riascolti, rifai, vai avanti.'],
+  fila: ['Di fila', 'Finita una battuta parte subito la successiva. Ti fermi quando vuoi.'],
+  scena: ['Tutta la scena', 'La scena scorre senza interruzioni dalla battuta scelta e tu doppi dal vivo. Ogni battuta diventa un take a parte.'],
+};
 let onNavigate = () => {};
 export const leggioState = S;
 
@@ -29,6 +37,13 @@ export function initLeggio({ navigate }) {
   onNavigate = navigate;
   $('#l-esci').onclick = () => { stopAll(); navigate('#scene'); };
   $('#l-regia').onclick = () => { stopAll(); navigate('#regia/' + S.project.id); };
+  $('#l-copione-b').onclick = () => { stopAll(); navigate('#crea/' + S.project.id); };
+  $('#l-guarda').onclick = () => guarda(false);
+  $('#b-finqui').onclick = () => guarda(true);
+  for (const [k, [nome]] of Object.entries(MODI)) {
+    $('#l-modi').append(h('button', { type: 'button', 'data-modo': k, onclick: () => { settings.modo = k; saveSettings(); renderModo(); } }, nome));
+  }
+  renderModo();
   $('#b-ascolta').onclick = ascolta;
   $('#b-incidi').onclick = incidi;
   $('#b-take').onclick = () => playTake();
@@ -54,11 +69,12 @@ export function initLeggio({ navigate }) {
   });
   engine.onLevel = (p) => { const bar = $('#l-livello'); if (bar) { bar.style.width = Math.min(100, p * 110) + '%'; bar.style.background = p > 0.95 ? 'var(--rosso)' : '#5bbf7f'; } };
   document.addEventListener('keydown', (e) => {
-    if (!$('#v-leggio').classList.contains('on') || isTyping(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!$('#v-leggio').classList.contains('on') || document.querySelector('dialog[open]') || isTyping(e) || e.metaKey || e.ctrlKey || e.altKey) return;
     const k = e.key.toLowerCase();
     if (k === ' ' ) { e.preventDefault(); incidi(); }
     else if (k === 'a') ascolta();
     else if (k === 't') playTake();
+    else if (k === 'v') guarda(true);
     else if (k === 'arrowright') step(1);
     else if (k === 'arrowleft') step(-1);
     else if (k === 'escape') stopAll();
@@ -89,6 +105,9 @@ export async function openLeggio(id, lineId) {
   }
   video.hidden = !S.media.video;
   $('#l-novideo').hidden = !!S.media.video;
+  $('#l-copione-b').hidden = !!project.builtin || !!project.catalogo;
+  // se il microfono è già stato concesso lo apro adesso: al primo «Incidi» non si aspetta
+  navigator.permissions?.query({ name: 'microphone' }).then((r) => { if (r.state === 'granted') engine.openMic().catch(() => {}); }).catch(() => {});
   S.scene = await liveScene(project, S.media);
   S.analysis.clear();
   renderRole();
@@ -121,7 +140,7 @@ function renderHead() {
   t.innerHTML = '';
   for (const { l, i } of mine) t.append(h('i', { class: (activeTake(S.project, l.id) ? 'fatta ' : '') + (i === S.idx ? 'qui' : '') }));
   const done = mine.filter(({ l }) => activeTake(S.project, l.id)).length;
-  $('#l-salvato').textContent = done ? `${done} incise, salvate qui` : '';
+  $('#l-salvato').textContent = done ? (done === 1 ? 'Una incisa, salvata qui' : `${done} incise, salvate qui`) : '';
   $('#l-salvato').className = 'salvato' + (done ? ' si' : '');
 }
 
@@ -146,6 +165,15 @@ function renderAnello() {
 /* ---------------- la battuta ---------------- */
 function select(i) {
   stopAll();
+  mostra(i);
+  const l = line(), v = $('#l-video');
+  if (S.media.video) { try { v.currentTime = Math.max(0, l.start - settings.preroll) + (S.project.videoOffset || 0); } catch { /* */ } }
+  $('#l-tc').textContent = fmtTime(l.start);
+  status(activeTake(S.project, l.id) ? 'Hai già un take: riascoltalo, confrontalo o rifallo.' : 'Ascolta l’originale, poi premi Incidi.');
+}
+
+/** Cambia la battuta sul leggio senza toccare quello che sta suonando. */
+function mostra(i) {
   S.idx = Math.max(0, Math.min(S.project.lines.length - 1, i));
   const l = line(), c = charOf(l);
   $('#l-copione').style.setProperty('--c', c.color);
@@ -167,10 +195,12 @@ function select(i) {
   $('#c-effetto').value = z?.preset || '';
   effectHint();
   $('#c-cuffie').hidden = !(settings.guide > 0);
-  const v = $('#l-video');
-  if (S.media.video) { try { v.currentTime = Math.max(0, l.start) + (S.project.videoOffset || 0); } catch { /* */ } }
-  $('#l-tc').textContent = fmtTime(l.start);
-  status(activeTake(S.project, l.id) ? 'Hai già un take: riascoltalo, confrontalo o rifallo.' : 'Ascolta l’originale, poi premi Incidi.');
+}
+
+function renderModo() {
+  for (const b of $('#l-modi').children) b.setAttribute('aria-pressed', String(b.dataset.modo === settings.modo));
+  $('#l-modo-hint').textContent = MODI[settings.modo][1];
+  if (!S.busy) $('#b-incidi-t').textContent = settings.modo === 'una' ? 'Incidi' : settings.modo === 'fila' ? 'Incidi di fila' : 'Incidi la scena';
 }
 
 function renderWords() {
@@ -198,7 +228,7 @@ function karaoke(t) {
 /* ---------------- analisi del take ---------------- */
 function analysisFor(l) {
   const tk = activeTake(S.project, l.id);
-  const from = Math.max(0, l.start - 0.6), to = Math.min(S.project.duration, l.end + settings.tail);
+  const from = Math.max(0, l.start - 0.6), to = Math.min(S.project.duration, l.end + Math.max(0.6, settings.tail));
   const n = Math.max(1, Math.round((to - from) / HOP));
   const key = l.id + '|' + (tk ? tk.id + '|' + (tk.nudge || 0) : '-') + '|' + l.start + '|' + l.end;
   if (S.analysis.has(key)) return S.analysis.get(key);
@@ -265,30 +295,39 @@ function status(s) { $('#l-stato').textContent = s; }
 function setBusy(kind) {
   S.busy = kind;
   $('#sala').classList.toggle('incisione', kind === 'rec');
-  $('#b-incidi-t').textContent = kind === 'rec' ? 'Ferma' : 'Incidi';
   $('#b-incidi').classList.toggle('attivo', kind === 'rec');
   $('#b-incidi-s').textContent = kind === 'rec' ? 'Barra spaziatrice per fermare' : 'Barra spaziatrice';
-  for (const id of ['#b-ascolta', '#b-take', '#b-prec', '#b-succ', '#l-ruolo']) $(id).disabled = !!kind && kind === 'rec';
-  if (!kind) { $('#l-rec').hidden = true; $('#l-conto').hidden = true; renderTake(); }
+  for (const id of ['#b-ascolta', '#b-take', '#b-prec', '#b-succ', '#l-ruolo', '#b-finqui', '#l-guarda', '#l-provino']) $(id).disabled = kind === 'rec';
+  for (const b of $('#l-modi').children) b.disabled = kind === 'rec';
+  if (kind === 'rec') $('#b-incidi-t').textContent = 'Ferma';
+  else { renderModo(); $('#l-rec').hidden = true; $('#l-lancio').hidden = true; }
+  if (!kind) renderTake();
 }
 
-export function stopAll() {
-  if (S.busy === 'rec') { engine.stop(); return; }
-  engine.stop();
-}
+export function stopAll() { S.fila = false; engine.stop(); }
 
 function tick(t, mode) {
+  if (mode === 'rec' && S.run?.length > 1) {
+    // scena intera: il copione passa da solo alla battuta che arriva
+    const cur = S.run.find((l) => l.end + 0.25 > t) || S.run.at(-1);
+    if (cur.id !== line().id) mostra(S.project.lines.indexOf(cur));
+  }
   const l = line();
   $('#l-tc').textContent = fmtTime(Math.max(0, t));
   const at = $('#l-anello-t');
   if (at) at.style.left = (Math.max(0, t) / S.project.duration) * 100 + '%';
   if (settings.karaoke) karaoke(t);
   if (mode === 'rec') {
-    const left = l.start - t;
-    $('#l-conto').hidden = !(left > 0 && left <= 3.05);
-    if (left > 0) $('#l-conto span').textContent = Math.ceil(left);
-    $('#l-rec').hidden = left > 0;
-    if (left <= 0) $('#l-rec span').textContent = fmtSec(-left);
+    // il lancio: una riga che attraversa lo schermo e arriva in fondo nell'istante dell'attacco
+    const left = l.start - t, lead = Math.min(settings.preroll, 1.2), el = $('#l-lancio');
+    const su = left > 0 && left <= lead;
+    el.hidden = !(su || (left <= 0 && left > -0.12));
+    el.classList.toggle('via', left <= 0);
+    if (su) el.firstElementChild.style.left = (1 - left / lead) * 100 + '%';
+    const dentro = t >= l.start && t <= l.end + settings.tail;
+    $('#l-rec').hidden = false;
+    $('#l-rec').classList.toggle('pronto', !dentro);
+    $('#l-rec span').textContent = dentro ? fmtSec(t - l.start) : 'pronto';
   }
   drawWave(t, mode === 'rec');
 }
@@ -307,10 +346,6 @@ async function listenRange(from, to, opts = {}) {
   });
 }
 
-function othersReplaced(exclude) {
-  return new Set([...S.scene.takes.keys()].filter((k) => k !== exclude));
-}
-
 function ascolta() {
   const l = line();
   if (S.busy === 'play') return stopAll();
@@ -319,8 +354,7 @@ function ascolta() {
     S.provino.ascolti.add(l.id);
   }
   status('Ascolta come la dice l’originale.');
-  const takes = new Map([...S.scene.takes].filter(([k]) => k !== l.id));
-  return listenRange(Math.max(0, l.start - 1.2), Math.min(S.project.duration, l.end + 0.6), { takes, replaced: othersReplaced(l.id) });
+  return listenRange(Math.max(0, l.start - 1), Math.min(S.project.duration, l.end + 0.5), { withTakes: false, replaced: new Set() });
 }
 
 function playTake() {
@@ -343,50 +377,123 @@ function soloTu() {
   return listenRange(Math.max(0, l.start - 0.3), l.end + 0.5, { replaced: new Set(S.scene.takes.keys()), mix: { bed: 0, orig: 0, voice: 1 } });
 }
 
+/** Le battute i cui originali restano muti in cuffia, e le voci dell'altra persona nelle scene in coppia. */
+function cuffia() {
+  const mie = new Set(myLines().map(({ l }) => l.id));
+  const mute = settings.altri ? mie : new Set(S.project.lines.map((l) => l.id));
+  const takes = new Map();
+  for (const l of S.project.lines) {
+    if (mie.has(l.id) || activeTake(S.project, l.id)?.from !== 'coppia') continue;
+    const tk = S.scene.takes.get(l.id);
+    if (tk) { takes.set(l.id, tk); mute.add(l.id); }
+  }
+  return { mute, takes };
+}
+
+const completa = () => { const m = myLines(); return m.length > 0 && m.every(({ l }) => activeTake(S.project, l.id)); };
+
 async function incidi() {
-  if (S.busy === 'rec') { engine.stop(); return; }
+  if (S.busy === 'rec') { S.fila = false; engine.stop(); return; }
+  if (S.fila) { S.fila = false; status('Fermo qui. Riparti quando vuoi.'); return; } // tra una battuta e l'altra
   if (S.busy) stopAll();
-  const l = line();
-  if (S.provino && (S.provino.prove.get(l.id) || 0) >= 2) { status('Due tentativi fatti su questa battuta: passa alla successiva.'); return; }
+  const modo = S.provino ? 'una' : settings.modo;
+  const l0 = line();
+  if (S.provino && (S.provino.prove.get(l0.id) || 0) >= 2) { status('Due tentativi fatti su questa battuta: passa alla successiva.'); return; }
+  const mie = myLines();
+  if (S.project.role && l0.char !== S.project.role) { const n = mie.find(({ i }) => i > S.idx) || mie[0]; if (n) mostra(n.i); }
+  const prima = completa();
+  S.fila = modo === 'fila';
+  let esito = 'ok';
+  do {
+    const l = line();
+    S.run = modo === 'scena' ? mie.filter(({ i }) => i >= S.idx).map(({ l: x }) => x) : [l];
+    esito = await incidiBattute(S.run);
+    S.run = null;
+    if (esito !== 'ok' || !S.fila) break;
+    // di fila: la prossima ancora da incidere; se le hai già tutte, quella dopo
+    const da = S.idx, dopo = mie.filter(({ i }) => i > da);
+    const next = dopo.find(({ l: x }) => !activeTake(S.project, x.id)) || (prima ? dopo[0] : null);
+    if (!next) break;
+    mostra(next.i);
+    status('Pronto per la prossima…');
+    await new Promise((r) => setTimeout(r, 250));
+  } while (S.fila);
+  S.fila = false;
+  if (S.busy) setBusy(null);
+  if (esito === 'errore') return;
+  if (S.provino) {
+    if (myLines().every(({ l: x }) => S.provino.prove.get(x.id))) return endProvino(true);
+    return;
+  }
+  if (!prima && completa()) return guarda(false, true);
+  if (modo === 'scena' && esito === 'ok') return guarda(false);
+  if (modo === 'una' && esito === 'ok' && settings.riascolta) playTake();
+}
+
+async function incidiBattute(lines) {
   setBusy('rec');
-  status('Tre, due, uno… Al quarto tempo tocca a te.');
-  let rec;
+  status(lines.length > 1 ? 'La scena scorre: doppia ogni battuta quando arriva.' : 'Attento all’attacco: parti quando la riga arriva in fondo.');
+  let res;
   try {
-    rec = await engine.recordLine({
-      scene: S.scene, line: l, video: S.media.video ? $('#l-video') : null, videoOffset: S.project.videoOffset || 0,
+    const { mute, takes } = cuffia();
+    for (const l of lines) mute.add(l.id);
+    res = await engine.record({
+      scene: S.scene, lines, mute, takes, video: S.media.video ? $('#l-video') : null, videoOffset: S.project.videoOffset || 0,
       onTime: (t) => tick(t, 'rec'),
-      onPhase: (ph) => { if (ph === 'rec' && S.busy === 'rec') status('Registro: recita la battuta.'); },
     });
   } catch (e) {
     setBusy(null);
     status(e.message);
     toast(e.message, 7000);
-    return;
+    return 'errore';
   }
-  if (!rec) { setBusy(null); status('Incisione interrotta prima della battuta: niente take.'); return; }
-  const id = uid('t-');
-  await saveTake(id, rec.data, rec.sr);
-  cacheTake(id, rec.data, rec.sr);
-  const slot = (S.project.takes[l.id] ||= { active: null, list: [] });
-  slot.list.push({ id, at: Date.now(), offset: +rec.offset.toFixed(4), sr: rec.sr, len: rec.data.length, nudge: 0, intention: S.intention || undefined, provino: S.provino ? S.provino.id : undefined });
-  if (S.intention) S.proposta.delete(l.id);
+  // nella scena intera le battute rimaste mute non diventano take vuoti
+  const buoni = lines.length > 1 ? res.takes.filter((t) => t.peak > 0.02) : res.takes;
+  if (!buoni.length) { setBusy(null); status(res.complete ? 'Non ho sentito niente: controlla il microfono.' : 'Fermato prima della battuta: niente take.'); return res.complete ? 'ok' : 'fermo'; }
+  for (const r of buoni) {
+    const id = uid('t-');
+    await saveTake(id, r.data, r.sr);
+    cacheTake(id, r.data, r.sr);
+    const slot = (S.project.takes[r.line] ||= { active: null, list: [] });
+    slot.list.push({ id, at: Date.now(), offset: +r.offset.toFixed(4), sr: r.sr, len: r.data.length, nudge: 0, intention: S.intention || undefined, provino: S.provino ? S.provino.id : undefined });
+    slot.active = id;
+    while (slot.list.length > MAX_TAKES) { const old = slot.list.shift(); await db.del('takes', old.id); }
+    if (S.provino) S.provino.prove.set(r.line, (S.provino.prove.get(r.line) || 0) + 1);
+    if (S.intention) S.proposta.delete(r.line);
+  }
   S.intention = null;
-  if (S.provino) S.provino.prove.set(l.id, (S.provino.prove.get(l.id) || 0) + 1);
-  slot.active = id;
-  while (slot.list.length > MAX_TAKES) { const old = slot.list.shift(); await db.del('takes', old.id); }
   await refreshTakes();
-  const a = analysisFor(l);
-  const entry = slot.list.find((t) => t.id === id);
-  entry.score = a.m?.score ?? null;
+  for (const r of buoni) {
+    const l = S.project.lines.find((x) => x.id === r.line);
+    S.project.takes[r.line].list.at(-1).score = analysisFor(l).m?.score ?? null;
+  }
   await persist();
   setBusy(null);
-  status(S.provino ? 'Fatto. Passa alla successiva quando sei pronto.' : rec.complete ? 'Take salvato. Riascoltalo o passa alla successiva.' : 'Take fermato a metà, salvato lo stesso.');
-  const mine = myLines();
-  if (S.provino && mine.every(({ l: x }) => S.provino.prove.get(x.id))) return endProvino(true);
-  if (mine.length && mine.every(({ l: x }) => activeTake(S.project, x.id))) {
-    status('Hai inciso tutte le battute. Guarda la scena intera in regia.');
-    toast('Scena completa: in «Regia ed effetti» la guardi intera e la esporti.', 6000);
+  renderHead(); renderAnello();
+  const saltate = lines.length - buoni.length;
+  status(S.provino ? 'Fatto. Passa alla successiva quando sei pronto.'
+    : lines.length > 1 ? `${buoni.length === 1 ? 'Una battuta incisa' : buoni.length + ' battute incise'}${saltate && res.complete ? `, ${saltate} rimaste senza voce` : ''}.`
+      : res.complete ? 'Take salvato. Riascoltalo o passa alla successiva.' : 'Take fermato a metà, salvato lo stesso.');
+  return res.complete ? 'ok' : 'fermo';
+}
+
+/* ---------------- rivedere la scena ---------------- */
+/** Apre la proiezione: tutta la scena, oppure dall'inizio fino alla battuta corrente. */
+async function guarda(finQui, fine = false) {
+  if (S.busy === 'rec') return;
+  if (S.provino) { status('Durante il provino la scena non si riguarda: arriva tutto alla fine.'); return; }
+  stopAll();
+  const l = line();
+  let to = S.project.duration;
+  if (finQui) {
+    // fino a qui = la battuta che hai davanti; se non l'hai ancora incisa, l'ultima incisa prima di lei
+    const prima = S.project.lines.slice(0, S.idx + 1).filter((x) => activeTake(S.project, x.id));
+    to = Math.min(S.project.duration, (prima.at(-1) || l).end + 0.7);
   }
+  await apriProiezione({
+    project: S.project, media: S.media, scene: S.scene, from: 0, to, fine, finQui,
+    onNavigate, onBattuta: (id) => select(S.project.lines.findIndex((x) => x.id === id)),
+  });
 }
 
 async function refreshTakes() {
@@ -465,7 +572,9 @@ function renderProposta() {
   if (box.hidden) return;
   if (!S.proposta.has(l.id)) S.proposta.set(l.id, nextIntention(null));
   const [what, how] = INTENZIONI.find((x) => x[0] === S.proposta.get(l.id));
-  $('#c-proposta-t').textContent = `buona. Ora rifalla ${what}: ${how}`;
+  // con i tempi ancora da sistemare non chiedo un'altra intenzione come se il take fosse già buono
+  const voto = analysisFor(l).m?.score ?? 100;
+  $('#c-proposta-t').textContent = voto < 50 ? `i tempi sono ancora da sistemare. Riascolta l’originale e rifalla; se vuoi, provala ${what}: ${how}` : `buona. Ora rifalla ${what}: ${how}`;
 }
 
 /* ---------------- provino ---------------- */
@@ -510,7 +619,7 @@ async function endProvino(completo) {
   const d = $('#d-provino');
   d.returnValue = '';
   d.showModal();
-  d.onclose = () => { if (d.returnValue === 'regia') onNavigate('#regia/' + S.project.id); else { S.analysis.clear(); select(ord.at(-1).i); } };
+  d.onclose = () => { S.analysis.clear(); select(ord.at(-1).i); if (d.returnValue === 'regia') guarda(false); };
 }
 
 /* ---------------- controllo delle parole ---------------- */
@@ -546,7 +655,7 @@ async function checkWords() {
     const res = await new Promise((resolve, reject) => {
       parolaio.onmessage = (e) => { const m = e.data; if (m.type === 'progress') st.textContent = m.note; else if (m.type === 'done') resolve(m); else reject(new Error(m.message)); };
       parolaio.onerror = (e) => reject(new Error(e.message || 'la trascrizione non parte'));
-      parolaio.postMessage({ audio, language: 'italian', model: 'Xenova/whisper-base' });
+      parolaio.postMessage({ audio, language: 'it', model: 'base' });
     });
     const sentito = (res.text || '').trim();
     const diff = confronta(l.text, sentito);
@@ -559,6 +668,3 @@ async function checkWords() {
     st.textContent = 'Non riesco a trascrivere: ' + e.message;
   } finally { $('#c-parole').disabled = false; }
 }
-
-export function tokensFor(text) { return tokenize(text); }
-export async function reloadTakeBuffer(id) { return takeBuffer(id); }
