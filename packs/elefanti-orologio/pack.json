@@ -1,0 +1,103 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "elefanti-orologio",
+  "title": "Elephants Dream, come un orologio",
+  "summary": "Emo è stanco, Proog è innamorato della macchina. Un ragazzo che non riesce a finire una frase, un vecchio che non lo sente.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Elephants Dream",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 27.3,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Elephants Dream (2006), regia di Bassam Kurdali, © Blender Foundation / Netherlands Media Art Institute, orange.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_%282006%29.webm",
+  "characters": [
+    {
+      "id": "emo",
+      "name": "Emo",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "proog",
+      "name": "Proog",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.42,
+      "end": 3.79,
+      "char": "emo",
+      "text": "Ma tu non ti stanchi mai di tutto questo?",
+      "original": "Well, don't you ever get tired of this?"
+    },
+    {
+      "id": "l02",
+      "start": 4.11,
+      "end": 5.59,
+      "char": "proog",
+      "text": "Stancarmi?!",
+      "original": "Tired?!",
+      "dir": "Scandalizzato."
+    },
+    {
+      "id": "l03",
+      "start": 5.61,
+      "end": 9.79,
+      "char": "proog",
+      "text": "Emo, la macchina è come… / come un orologio!",
+      "original": "Emo, the machine is like… like clockwork!"
+    },
+    {
+      "id": "l04",
+      "start": 9.81,
+      "end": 14.18,
+      "char": "proog",
+      "text": "Una mossa sbagliata… / e finisci in poltiglia.",
+      "original": "One move out of place… and you're ground to a pulp."
+    },
+    {
+      "id": "l05",
+      "start": 15.92,
+      "end": 16.59,
+      "char": "emo",
+      "text": "Ma non è…",
+      "original": "But isn't it—"
+    },
+    {
+      "id": "l06",
+      "start": 16.61,
+      "end": 20.78,
+      "char": "proog",
+      "text": "Poltiglia, Emo! / È questo che vuoi? Poltiglia?",
+      "original": "Pulp, Emo! Is that what you want? Pulp?"
+    },
+    {
+      "id": "l07",
+      "start": 22.12,
+      "end": 26.21,
+      "char": "proog",
+      "text": "Emo, lo scopo della tua vita… // è la poltiglia?!",
+      "original": "Emo, your goal in life… pulp?!",
+      "dir": "Sale fino all’assurdo, serissimo."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

@@ -856,5 +856,41 @@
     "license": "CC BY 2.5",
     "poster": "packs/elefanti-telefono/poster.jpg",
     "summary": "Un vecchio guida un ragazzo dentro una macchina infinita. Proog spiega con tono da maestro, ma ha paura."
+  },
+  {
+    "id": "elefanti-orologio",
+    "path": "packs/elefanti-orologio/",
+    "title": "Elephants Dream, come un orologio",
+    "film": "Elephants Dream",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "intermedio",
+    "duration": 27.3,
+    "lines": 7,
+    "characters": [
+      "Emo",
+      "Proog"
+    ],
+    "license": "CC BY 2.5",
+    "poster": "packs/elefanti-orologio/poster.jpg",
+    "summary": "Emo è stanco, Proog è innamorato della macchina. Un ragazzo che non riesce a finire una frase, un vecchio che non lo sente."
+  },
+  {
+    "id": "elefanti-trappola",
+    "path": "packs/elefanti-trappola/",
+    "title": "Elephants Dream, non c’è niente",
+    "film": "Elephants Dream",
+    "kind": "animazione",
+    "genere": "animazione",
+    "level": "avanzato",
+    "duration": 75,
+    "lines": 18,
+    "characters": [
+      "Emo",
+      "Proog"
+    ],
+    "license": "CC BY 2.5",
+    "poster": "packs/elefanti-trappola/poster.jpg",
+    "summary": "La scena madre: Emo smette di crederci e si ribella. Dalla supplica alla rabbia al sarcasmo, in un minuto."
   }
 ]

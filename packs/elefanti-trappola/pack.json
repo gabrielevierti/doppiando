@@ -1,0 +1,193 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "elefanti-trappola",
+  "title": "Elephants Dream, non c’è niente",
+  "summary": "La scena madre: Emo smette di crederci e si ribella. Dalla supplica alla rabbia al sarcasmo, in un minuto.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "Elephants Dream",
+  "kind": "animazione",
+  "genere": "animazione",
+  "duration": 75,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Elephants Dream (2006), regia di Bassam Kurdali, © Blender Foundation / Netherlands Media Art Institute, orange.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Elephants_Dream_%282006%29.webm",
+  "characters": [
+    {
+      "id": "emo",
+      "name": "Emo",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "proog",
+      "name": "Proog",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 1.5,
+      "end": 5.09,
+      "char": "proog",
+      "text": "Emo? // Emo, perché?!",
+      "original": "Emo? Emo, why?!"
+    },
+    {
+      "id": "l02",
+      "start": 5.11,
+      "end": 12.59,
+      "char": "proog",
+      "text": "Perché non riesci a vedere / la bellezza di questo posto? / Il modo in cui funziona.",
+      "original": "Emo, why…? Why can't you see the beauty of this place? The way it works.",
+      "dir": "Supplica."
+    },
+    {
+      "id": "l03",
+      "start": 12.61,
+      "end": 15.5,
+      "char": "proog",
+      "text": "Quanto… / quanto è perfetto.",
+      "original": "How… How perfect it is."
+    },
+    {
+      "id": "l04",
+      "start": 16.5,
+      "end": 21.65,
+      "char": "emo",
+      "text": "No, Proog, non la vedo. // Non la vedo perché lì non c’è niente.",
+      "original": "No, Proog, I don't see. I don't see because there's nothing there."
+    },
+    {
+      "id": "l05",
+      "start": 23.34,
+      "end": 26.82,
+      "char": "emo",
+      "text": "E perché dovrei affidare la mia vita / a una cosa che non esiste?",
+      "original": "And why should I trust my life to something that isn't there?"
+    },
+    {
+      "id": "l06",
+      "start": 27.63,
+      "end": 28.59,
+      "char": "emo",
+      "text": "Me lo sai dire?",
+      "original": "Well, can you tell me that?"
+    },
+    {
+      "id": "l07",
+      "start": 28.61,
+      "end": 29.39,
+      "char": "proog",
+      "text": "Emo…",
+      "original": "Emo…"
+    },
+    {
+      "id": "l08",
+      "start": 29.41,
+      "end": 30.15,
+      "char": "emo",
+      "text": "Rispondimi!",
+      "original": "Answer me!",
+      "dir": "La prima volta che alza la voce in tutto il film."
+    },
+    {
+      "id": "l09",
+      "start": 35.7,
+      "end": 38.89,
+      "char": "emo",
+      "text": "Proog… // tu sei malato!",
+      "original": "Proog… you're a sick man!"
+    },
+    {
+      "id": "l10",
+      "start": 38.91,
+      "end": 40.97,
+      "char": "emo",
+      "text": "Stammi lontano!",
+      "original": "Stay away from me!"
+    },
+    {
+      "id": "l11",
+      "start": 43.75,
+      "end": 47.14,
+      "char": "proog",
+      "text": "No! Emo! È una trappola!",
+      "original": "No! Emo! It's a trap!"
+    },
+    {
+      "id": "l12",
+      "start": 47.16,
+      "end": 48.99,
+      "char": "emo",
+      "text": "Ah, «è una trappola!»",
+      "original": "Hah, \"it's a trap!\"",
+      "dir": "Gli rifà il verso."
+    },
+    {
+      "id": "l13",
+      "start": 49.01,
+      "end": 53.59,
+      "char": "emo",
+      "text": "Alla vostra sinistra potete ammirare / i giardini pensili di Babilonia!",
+      "original": "At the left side you can see the Hanging Gardens of Babylon!",
+      "dir": "Guida turistica crudele."
+    },
+    {
+      "id": "l14",
+      "start": 53.61,
+      "end": 56.56,
+      "char": "emo",
+      "text": "Che ne dici, come trappola?",
+      "original": "How's that for a trap?"
+    },
+    {
+      "id": "l15",
+      "start": 57.37,
+      "end": 59.6,
+      "char": "proog",
+      "text": "No, Emo.",
+      "original": "No, Emo."
+    },
+    {
+      "id": "l16",
+      "start": 60.55,
+      "end": 66.99,
+      "char": "emo",
+      "text": "E alla vostra destra, indovinate un po’… // il Colosso di Rodi!",
+      "original": "At the right side you can see—well guess what… the Colossus of Rhodes!"
+    },
+    {
+      "id": "l17",
+      "start": 67.01,
+      "end": 68.39,
+      "char": "proog",
+      "text": "No!",
+      "original": "No!"
+    },
+    {
+      "id": "l18",
+      "start": 68.41,
+      "end": 73.9,
+      "char": "emo",
+      "text": "Il Colosso di Rodi! / Ed è qui apposta per te, Proog. / Solo per te!",
+      "original": "The Colossus of Rhodes! And it is here just for you, Proog. Just for you!"
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "separata con il modello UVR-MDX-NET Inst HQ 3",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}
