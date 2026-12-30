@@ -1,0 +1,171 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "tos-cuore",
+  "title": "Tears of Steel, il cuore spezzato",
+  "summary": "Thom, ormai vecchio, davanti a Celia diventata un robot gigante. Scuse, rimpianti e una minaccia: la scena più recitata del film.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Tears of Steel",
+  "kind": "attori",
+  "genere": "fantascienza",
+  "duration": 59,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Tears of Steel (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+  "licenseNote": "La colonna sonora pubblicata a parte (Joram Letwory) ha licenza CC BY-ND 3.0: nel pack resta com'è nel film, senza modifiche.",
+  "characters": [
+    {
+      "id": "thom",
+      "name": "Thom",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "celia",
+      "name": "Celia",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.93,
+      "end": 4.91,
+      "char": "thom",
+      "text": "Ascolta, Celia, ero giovane…",
+      "original": "Listen Celia, I was young...",
+      "dir": "Voce di un uomo anziano: stanca, sincera."
+    },
+    {
+      "id": "l02",
+      "start": 5.78,
+      "end": 6.99,
+      "char": "thom",
+      "text": "…e un idiota.",
+      "original": "...and a dick."
+    },
+    {
+      "id": "l03",
+      "start": 7.01,
+      "end": 9.06,
+      "char": "thom",
+      "text": "Ma non serve distruggere il mondo.",
+      "original": "But that's no reason to destroy the world."
+    },
+    {
+      "id": "l04",
+      "start": 11.12,
+      "end": 11.86,
+      "char": "celia",
+      "text": "Perché fa così?",
+      "original": "Why does he do this?"
+    },
+    {
+      "id": "l05",
+      "start": 13.13,
+      "end": 14.49,
+      "char": "celia",
+      "text": "Questa l’abbiamo già provata!",
+      "original": "We already tried that one!"
+    },
+    {
+      "id": "l06",
+      "start": 17.05,
+      "end": 18.74,
+      "char": "celia",
+      "text": "Annullare!",
+      "original": "Abort!"
+    },
+    {
+      "id": "l07",
+      "start": 18.76,
+      "end": 20.7,
+      "char": "celia",
+      "text": "Stop!",
+      "original": "Cut!"
+    },
+    {
+      "id": "l08",
+      "start": 28.55,
+      "end": 31.49,
+      "char": "celia",
+      "text": "Mi hai spezzato il cuore.",
+      "original": "You broke my heart.",
+      "dir": "Enorme e fragile insieme."
+    },
+    {
+      "id": "l09",
+      "start": 31.55,
+      "end": 32.99,
+      "char": "thom",
+      "text": "Lo so.",
+      "original": "I know."
+    },
+    {
+      "id": "l10",
+      "start": 33.01,
+      "end": 34.99,
+      "char": "celia",
+      "text": "Mi hai lasciata sulla Terra.",
+      "original": "You forgot me on earth."
+    },
+    {
+      "id": "l11",
+      "start": 35.01,
+      "end": 36.24,
+      "char": "thom",
+      "text": "Lo so.",
+      "original": "I know.",
+      "dir": "Diverso dal primo «lo so»: più colpevole."
+    },
+    {
+      "id": "l12",
+      "start": 36.26,
+      "end": 39.4,
+      "char": "celia",
+      "text": "Dovrei schiacciarti e basta.",
+      "original": "I should just crush you."
+    },
+    {
+      "id": "l13",
+      "start": 42.17,
+      "end": 43.34,
+      "char": "thom",
+      "text": "Io-",
+      "original": "I'm-"
+    },
+    {
+      "id": "l14",
+      "start": 53.17,
+      "end": 54.61,
+      "char": "thom",
+      "text": "Mi dispiace.",
+      "original": "I'm sorry.",
+      "dir": "Dopo un lungo silenzio. Piccolo."
+    },
+    {
+      "id": "l15",
+      "start": 55.55,
+      "end": 57.31,
+      "char": "thom",
+      "text": "Bella improvvisazione.",
+      "original": "Good ad-lib.",
+      "dir": "Fuori campo, sottovoce, ammirato."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "tos-colpa",
+  "title": "Tears of Steel, non è colpa mia",
+  "summary": "Tre battute brevi, sparse, in un’atmosfera sospesa. Buona per lavorare sugli attacchi.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Per cominciare",
+  "levelKey": "base",
+  "film": "Tears of Steel",
+  "kind": "attori",
+  "genere": "fantascienza",
+  "duration": 27,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Tears of Steel (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+  "licenseNote": "La colonna sonora pubblicata a parte (Joram Letwory) ha licenza CC BY-ND 3.0: nel pack resta com'è nel film, senza modifiche.",
+  "characters": [
+    {
+      "id": "voce-a",
+      "name": "Voce femminile A",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "voce-b",
+      "name": "Voce maschile B",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.55,
+      "end": 5.26,
+      "char": "voce-a",
+      "text": "Non dovresti essere laggiù?",
+      "original": "Shouldn't you be down there?",
+      "dir": "Domanda che è già un rimprovero."
+    },
+    {
+      "id": "l02",
+      "start": 17.39,
+      "end": 18.88,
+      "char": "voce-b",
+      "text": "Vi ho sentiti parlare, ieri sera.",
+      "original": "I heard you guys talking last night.",
+      "dir": "Senza guardare in faccia."
+    },
+    {
+      "id": "l03",
+      "start": 22.58,
+      "end": 24.53,
+      "char": "voce-b",
+      "text": "Non è colpa mia, sai.",
+      "original": "It's not my fault, you know.",
+      "dir": "Si difende prima che qualcuno l’accusi."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": [
+      "Voce femminile A",
+      "Voce maschile B"
+    ]
+  }
+}

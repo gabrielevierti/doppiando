@@ -1,0 +1,121 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "tos-comando",
+  "title": "Tears of Steel, tutti ai posti",
+  "summary": "Sala di comando, conto alla rovescia, ordini urlati. Più voci, ritmo serrato, battute che si accavallano.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "Tears of Steel",
+  "kind": "attori",
+  "genere": "fantascienza",
+  "duration": 30,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Tears of Steel (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+  "licenseNote": "La colonna sonora pubblicata a parte (Joram Letwory) ha licenza CC BY-ND 3.0: nel pack resta com'è nel film, senza modifiche.",
+  "characters": [
+    {
+      "id": "capitano",
+      "name": "Capitano",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "barley",
+      "name": "Barley",
+      "color": "#8A4FA8"
+    },
+    {
+      "id": "voce-a",
+      "name": "Voce femminile A",
+      "color": "#A86A12"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.45,
+      "end": 3.08,
+      "char": "capitano",
+      "text": "Sei pronto?",
+      "original": "Are you ready?"
+    },
+    {
+      "id": "l02",
+      "start": 3.76,
+      "end": 6.46,
+      "char": "capitano",
+      "text": "Ma certo che sei pronto, sei una rockstar.",
+      "original": "Of course you're ready, you're a rockstar.",
+      "dir": "Lo carica, ironico."
+    },
+    {
+      "id": "l03",
+      "start": 8.15,
+      "end": 9.29,
+      "char": "capitano",
+      "text": "Come siamo messi, Barley?",
+      "original": "How's it looking, Barley?"
+    },
+    {
+      "id": "l04",
+      "start": 9.86,
+      "end": 12.24,
+      "char": "barley",
+      "text": "Dovremmo avere una decina di minuti…",
+      "original": "We should have about ten minutes...",
+      "dir": "Tecnico, concentrato sullo schermo."
+    },
+    {
+      "id": "l05",
+      "start": 12.26,
+      "end": 13.8,
+      "char": "capitano",
+      "text": "Be’, perfetto.",
+      "original": "Well that's perfect."
+    },
+    {
+      "id": "l06",
+      "start": 14.67,
+      "end": 18.2,
+      "char": "voce-a",
+      "text": "In onda tra uno! Sistemi pronti! / Sì, tu, vai!",
+      "original": "We're on in one! All systems go! Yeah you, go!",
+      "dir": "Ordini secchi, a voce piena."
+    },
+    {
+      "id": "l07",
+      "start": 18.55,
+      "end": 23.49,
+      "char": "voce-a",
+      "text": "Via! Muovetevi! Via, via, via!",
+      "original": "Go! Move your asses! Go go go!",
+      "dir": "Urlato sopra il rumore: proietta, non gridare in gola."
+    },
+    {
+      "id": "l08",
+      "start": 23.55,
+      "end": 28.7,
+      "char": "voce-a",
+      "text": "Mi piace! Forza, via!",
+      "original": "I love it! Come on, go!"
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": [
+      "Voce femminile A"
+    ]
+  }
+}

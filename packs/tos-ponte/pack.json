@@ -1,0 +1,127 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "tos-ponte",
+  "title": "Tears of Steel, il ponte",
+  "summary": "Amsterdam, un ponte, due ragazzi che si lasciano. Attori veri e labiale in primo piano: qui il sinc si vede tutto.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Intermedio",
+  "levelKey": "intermedio",
+  "film": "Tears of Steel",
+  "kind": "attori",
+  "genere": "fantascienza",
+  "duration": 27,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Tears of Steel (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+  "licenseNote": "La colonna sonora pubblicata a parte (Joram Letwory) ha licenza CC BY-ND 3.0: nel pack resta com'è nel film, senza modifiche.",
+  "characters": [
+    {
+      "id": "celia",
+      "name": "Celia",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "thom",
+      "name": "Thom",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 3.26,
+      "end": 4.74,
+      "char": "celia",
+      "text": "Sei un cretino, Thom.",
+      "original": "You're a jerk, Thom.",
+      "dir": "Ferita più che arrabbiata."
+    },
+    {
+      "id": "l02",
+      "start": 4.76,
+      "end": 6.99,
+      "char": "thom",
+      "text": "Senti, Celia, / ognuno ha le sue passioni;",
+      "original": "Look Celia, we have to follow our passions;",
+      "dir": "Si giustifica, troppo sicuro di sé."
+    },
+    {
+      "id": "l03",
+      "start": 7.01,
+      "end": 10.64,
+      "char": "thom",
+      "text": "…tu hai la tua robotica, / io voglio solo spaccare nello spazio.",
+      "original": "...you have your robotics, and I just want to be awesome in space.",
+      "dir": "L’ultima parte gli sembra una gran frase: la dice con orgoglio."
+    },
+    {
+      "id": "l04",
+      "start": 10.66,
+      "end": 14.24,
+      "char": "celia",
+      "text": "Perché non ammetti che la mia mano robotica ti spaventa?",
+      "original": "Why don't you just admit that you're freaked out by my robot hand?",
+      "dir": "Lo smaschera. Lenta all’inizio, affonda su «ti spaventa»."
+    },
+    {
+      "id": "l05",
+      "start": 14.26,
+      "end": 16.01,
+      "char": "thom",
+      "text": "Non mi spaventa la- è che…",
+      "original": "I'm not freaked out by- it's...",
+      "dir": "Si interrompe da solo: la frase non regge."
+    },
+    {
+      "id": "l06",
+      "start": 17.66,
+      "end": 17.99,
+      "char": "thom",
+      "text": "…e va bene! D’accordo!",
+      "original": "...alright! Fine!",
+      "dir": "Esplode."
+    },
+    {
+      "id": "l07",
+      "start": 18.01,
+      "end": 20.99,
+      "char": "thom",
+      "text": "Mi spaventa! Ho degli incubi / in cui mi inseguono…",
+      "original": "I'm freaked out! I have nightmares that I'm being chased...",
+      "dir": "Confessione a raffica, quasi comica."
+    },
+    {
+      "id": "l08",
+      "start": 21.01,
+      "end": 22.09,
+      "char": "thom",
+      "text": "…enormi artigli di morte…",
+      "original": "...by these giant robotic claws of death...",
+      "dir": "Si rende conto di quanto suona male mentre lo dice."
+    },
+    {
+      "id": "l09",
+      "start": 22.11,
+      "end": 25.7,
+      "char": "celia",
+      "text": "Come vuoi, Thom. / È finita.",
+      "original": "Whatever, Thom. We're done.",
+      "dir": "Gelida. La pausa è la decisione."
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

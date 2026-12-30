@@ -1,0 +1,144 @@
+{
+  "format": "doppiando-pack",
+  "version": 1,
+  "id": "tos-ciak",
+  "title": "Tears of Steel, azione!",
+  "summary": "La scena del ponte rifatta come su un set, con la squadra che incalza. Molte voci, molti toni, un robot gigante.",
+  "language": "it",
+  "originalLanguage": "en",
+  "level": "Avanzato",
+  "levelKey": "avanzato",
+  "film": "Tears of Steel",
+  "kind": "attori",
+  "genere": "fantascienza",
+  "duration": 62,
+  "media": {
+    "video": "video.mp4",
+    "bed": "colonna.flac",
+    "voice": "voce-originale.flac",
+    "poster": "poster.jpg"
+  },
+  "credits": "Tears of Steel (2012), scritto e diretto da Ian Hubert, © Blender Foundation, mango.blender.org. Adattamento italiano a cura di Doppiando.",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0/deed.it",
+  "source": "https://commons.wikimedia.org/wiki/File:Tears_of_Steel_in_4k_-_Official_Blender_Foundation_release.webm",
+  "licenseNote": "La colonna sonora pubblicata a parte (Joram Letwory) ha licenza CC BY-ND 3.0: nel pack resta com'è nel film, senza modifiche.",
+  "characters": [
+    {
+      "id": "thom",
+      "name": "Thom",
+      "color": "#3E63A8"
+    },
+    {
+      "id": "celia",
+      "name": "Celia",
+      "color": "#8A4FA8"
+    }
+  ],
+  "lines": [
+    {
+      "id": "l01",
+      "start": 2.81,
+      "end": 5.35,
+      "char": "celia",
+      "text": "…e, azione!",
+      "original": "...and, action!",
+      "dir": "Come un vero ciak: secco."
+    },
+    {
+      "id": "l02",
+      "start": 6.84,
+      "end": 8.37,
+      "char": "celia",
+      "text": "Memoria in riscrittura!",
+      "original": "Memory overwrite in progress!"
+    },
+    {
+      "id": "l03",
+      "start": 9.14,
+      "end": 11.7,
+      "char": "celia",
+      "text": "Sei un cretino, Thom!",
+      "original": "You're a jerk, Thom!"
+    },
+    {
+      "id": "l04",
+      "start": 12.05,
+      "end": 15.38,
+      "char": "celia",
+      "text": "Oh- scusa! Scusa.",
+      "original": "Ohp- Sorry! Sorry."
+    },
+    {
+      "id": "l05",
+      "start": 26.06,
+      "end": 26.74,
+      "char": "thom",
+      "text": "Senti, Celia.",
+      "original": "Look Celia."
+    },
+    {
+      "id": "l06",
+      "start": 28.42,
+      "end": 30.3,
+      "char": "thom",
+      "text": "Ognuno ha le sue passioni.",
+      "original": "We have to follow our passions.",
+      "dir": "Recitato a memoria, troppo impostato: è voluto."
+    },
+    {
+      "id": "l07",
+      "start": 31.44,
+      "end": 32.8,
+      "char": "thom",
+      "text": "Tu hai la tua robotica…",
+      "original": "You have your robotics..."
+    },
+    {
+      "id": "l08",
+      "start": 35.24,
+      "end": 37.77,
+      "char": "thom",
+      "text": "…io voglio solo spaccare nello spazio.",
+      "original": "...and I just want to be awesome in space."
+    },
+    {
+      "id": "l09",
+      "start": 48.55,
+      "end": 51.7,
+      "char": "celia",
+      "text": "Ok, arrivano. Due minuti!",
+      "original": "Okay, they're coming. Two minutes left!"
+    },
+    {
+      "id": "l10",
+      "start": 52.55,
+      "end": 54.26,
+      "char": "celia",
+      "text": "Più veloce, Thom!",
+      "original": "Speed it up, Thom!"
+    },
+    {
+      "id": "l11",
+      "start": 54.65,
+      "end": 56.49,
+      "char": "celia",
+      "text": "Vivacissimo!",
+      "original": "Vivacissimo!"
+    },
+    {
+      "id": "l12",
+      "start": 56.55,
+      "end": 60,
+      "char": "celia",
+      "text": "Perché non ammetti che la mia mano robotica ti spaventa?",
+      "original": "Why don't you just admit that you're freaked out by my robot hand?"
+    }
+  ],
+  "zones": [],
+  "_costruzione": {
+    "colonna": "colonna ufficiale senza voci della Blender Foundation",
+    "data": "2026-12-30",
+    "personaggiAutomatici": []
+  }
+}

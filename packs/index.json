@@ -102,5 +102,114 @@
     "license": "CC BY 3.0",
     "poster": "packs/sintel-finale/poster.jpg",
     "summary": "La scena più dura del film: due volte lo stesso nome, con dentro tutto. Attenzione, svela il finale."
+  },
+  {
+    "id": "tos-ponte",
+    "path": "packs/tos-ponte/",
+    "title": "Tears of Steel, il ponte",
+    "film": "Tears of Steel",
+    "kind": "attori",
+    "genere": "fantascienza",
+    "level": "intermedio",
+    "duration": 27,
+    "lines": 9,
+    "characters": [
+      "Celia",
+      "Thom"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/tos-ponte/poster.jpg",
+    "summary": "Amsterdam, un ponte, due ragazzi che si lasciano. Attori veri e labiale in primo piano: qui il sinc si vede tutto."
+  },
+  {
+    "id": "tos-colpa",
+    "path": "packs/tos-colpa/",
+    "title": "Tears of Steel, non è colpa mia",
+    "film": "Tears of Steel",
+    "kind": "attori",
+    "genere": "fantascienza",
+    "level": "base",
+    "duration": 27,
+    "lines": 3,
+    "characters": [
+      "Voce femminile A",
+      "Voce maschile B"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/tos-colpa/poster.jpg",
+    "summary": "Tre battute brevi, sparse, in un’atmosfera sospesa. Buona per lavorare sugli attacchi."
+  },
+  {
+    "id": "tos-comando",
+    "path": "packs/tos-comando/",
+    "title": "Tears of Steel, tutti ai posti",
+    "film": "Tears of Steel",
+    "kind": "attori",
+    "genere": "fantascienza",
+    "level": "avanzato",
+    "duration": 30,
+    "lines": 8,
+    "characters": [
+      "Capitano",
+      "Barley",
+      "Voce femminile A"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/tos-comando/poster.jpg",
+    "summary": "Sala di comando, conto alla rovescia, ordini urlati. Più voci, ritmo serrato, battute che si accavallano."
+  },
+  {
+    "id": "tos-passione",
+    "path": "packs/tos-passione/",
+    "title": "Tears of Steel, la tua passione",
+    "film": "Tears of Steel",
+    "kind": "attori",
+    "genere": "fantascienza",
+    "level": "intermedio",
+    "duration": 29,
+    "lines": 10,
+    "characters": [
+      "Voce femminile A",
+      "Voce maschile B"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/tos-passione/poster.jpg",
+    "summary": "Qualcuno guida Thom passo passo prima del momento decisivo. Battute brevissime: ogni attacco deve essere preciso."
+  },
+  {
+    "id": "tos-ciak",
+    "path": "packs/tos-ciak/",
+    "title": "Tears of Steel, azione!",
+    "film": "Tears of Steel",
+    "kind": "attori",
+    "genere": "fantascienza",
+    "level": "avanzato",
+    "duration": 62,
+    "lines": 12,
+    "characters": [
+      "Thom",
+      "Celia"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/tos-ciak/poster.jpg",
+    "summary": "La scena del ponte rifatta come su un set, con la squadra che incalza. Molte voci, molti toni, un robot gigante."
+  },
+  {
+    "id": "tos-cuore",
+    "path": "packs/tos-cuore/",
+    "title": "Tears of Steel, il cuore spezzato",
+    "film": "Tears of Steel",
+    "kind": "attori",
+    "genere": "fantascienza",
+    "level": "intermedio",
+    "duration": 59,
+    "lines": 15,
+    "characters": [
+      "Thom",
+      "Celia"
+    ],
+    "license": "CC BY 3.0",
+    "poster": "packs/tos-cuore/poster.jpg",
+    "summary": "Thom, ormai vecchio, davanti a Celia diventata un robot gigante. Scuse, rimpianti e una minaccia: la scena più recitata del film."
   }
 ]
